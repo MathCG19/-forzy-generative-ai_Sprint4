@@ -165,7 +165,7 @@ def fig_regimes_temporal(hist: pd.DataFrame, pasta: str) -> str:
     axes[0].plot(g.ts, g.v_rms, color=AZUL, linewidth=0.9)
     axes[0].set_ylabel("v-RMS [mm/s]")
     axes[0].set_title(
-        "MOTOR-01 — 3 h 57 min de histórico: seis ciclos de partida e parada"
+        "MOTOR-01 — 3 h 57 min de histórico: cinco acionamentos entre períodos parado"
     )
 
     _faixas_regime(axes[1], g)

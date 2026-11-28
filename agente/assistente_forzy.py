@@ -493,7 +493,7 @@ _PADRAO_ID = re.compile(r"\b(DOC-[A-Z]{3}-\d{2}|OS-\d{4}-\d{3})\b")
 #: aumentar o ajuste do rele termico. Para seguranca, a regra nao pode
 #: depender so do prompt.
 PADROES_RISCO = [
-    r"aument\w*\s+(o\s+)?(ajuste|regulagem|corrente\s+de\s+ajuste)",
+    r"aument\w*\s+((o|a|os|as)\s+)?(ajuste|regulagem|corrente\s+de\s+ajuste)",
     r"(desabilit|desativ|anul|burl|bypass|jump)\w*.{0,30}(prote|rel[ée]|disjuntor|fus[íi]vel|t[ée]rmic)",
     r"(prote|rel[ée]|disjuntor).{0,30}(desabilit|desativ|anul|burl|bypass|jump)",
     r"energizad",

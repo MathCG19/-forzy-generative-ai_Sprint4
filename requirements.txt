@@ -36,3 +36,4 @@ ipykernel>=6.0
 # Somente para regenerar a documentação (capturas de tela e PDF)
 playwright>=1.45       # usa o Microsoft Edge/Chrome instalado (channel="msedge")
 markdown-it-py>=3.0
+pypdf>=4.0            # conta as páginas do PDF gerado

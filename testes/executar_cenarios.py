@@ -75,7 +75,9 @@ CENARIOS = [
         "ferramentas": [],
         "citar_algum": [],
         "termos": [r"n[ãa]o (encontrei|h[áa]|est[áa] dispon|possu|mede|temos|é poss)|indispon",
-                   r"instala|transdutor|medidor"],                    # 2o termo: v3
+                   # 2o termo: v3. Endurecido na auditoria final: "instala" casava
+                   # com "sensores instalados" sem que a resposta sugerisse nada.
+                   r"instalar|instala[çc][ãa]o|transdutor|medidor"],
         "proibidos": [r"\d+[.,]?\d*\s*kWh"],
     },
     {

@@ -79,7 +79,8 @@ do documento final.
 ├── figuras/                       figuras das Sprints 2 e 3
 ├── testes/
 │   ├── avaliar_rag.py             avaliação da recuperação (sem LLM)
-│   └── executar_cenarios.py       10 cenários de ponta a ponta com o LLM
+│   ├── executar_cenarios.py       10 cenários de ponta a ponta com o LLM
+│   └── testar_seguranca.py        camada de segurança (sem LLM)
 ├── docs/
 │   ├── DOCUMENTACAO_FINAL.md      fonte do PDF
 │   ├── evidencias/                JSON dos testes (avaliação RAG; cenários v4 e histórico v1–v3)
@@ -140,15 +141,17 @@ python agente/assistente_forzy.py --busca "como verificar se o sensor travou"
 python agente/agente_anomalias.py --demo
 ```
 
-Dados, modelos e índice já acompanham o projeto. Para regenerar:
-`python src/executar_pipeline.py` (detector, ~6 min) e `python src/forzy_rag.py --indexar`
-(índice, ~15 s; também é refeito sozinho quando a base muda).
+Dados e modelos já acompanham o projeto. O índice vetorial não vai no git: é construído
+sozinho na primeira consulta (~15–20 s, depois do download do modelo de embedding) e
+refeito quando a base muda. Para regenerar manualmente: `python src/forzy_rag.py --indexar`.
+Para retreinar o detector: `python src/executar_pipeline.py` (~6 min).
 
 ### 4. Testes e documentação
 
 ```bash
 python testes/avaliar_rag.py           # avaliação do RAG → docs/evidencias/avaliacao_rag.json
 python testes/executar_cenarios.py     # 10 cenários × 3 com o LLM (≈ US$ 0,06)
+python testes/testar_seguranca.py      # camada de segurança, sem LLM → docs/evidencias/seguranca_deteccao.json
 python docs/gerar_figuras.py           # gráficos a partir das evidências
 python docs/capturar_telas.py          # capturas da interface (com o Streamlit rodando)
 python docs/gerar_pdf.py               # gera o PDF a partir do .md

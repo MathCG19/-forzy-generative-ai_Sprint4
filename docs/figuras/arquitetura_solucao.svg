@@ -75,7 +75,7 @@
   <rect class="caixa" x="394" y="218" width="359" height="78" rx="6"/>
   <text class="tit" x="404" y="240">Indexador RAG · src/forzy_rag.py</text>
   <text class="sub" x="404" y="258">fatiamento por seção + metadados (ativo, período,</text>
-  <text class="sub" x="404" y="274">tipo, simulado) · 94 trechos</text>
+  <text class="sub" x="404" y="274">tipo, simulado) · 95 trechos</text>
   <text class="sub" x="404" y="290">embeddings multilingual-e5-small (384 dim)</text>
 
   <rect class="caixa" x="394" y="320" width="359" height="80" rx="6"/>

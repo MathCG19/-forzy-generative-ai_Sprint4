@@ -46,7 +46,7 @@ Este documento consolida as quatro sprints do projeto e descreve o estado **real
 | <span class="st pend">PENDENTE</span> | Não implementado. Registrado como melhoria futura na seção 9. |
 | <span class="st sim">SIMULADO</span> | Dado ou registro criado pela equipe, e não fornecido pela Forzy. |
 
-Todos os números de resultado vêm de arquivos de evidência gerados por scripts do repositório (`docs/evidencias/`, `modelos/resultados_colab.json`). Nenhum valor foi digitado à mão: quem executar os scripts obtém os mesmos arquivos, com a variação do LLM descrita na seção 7.
+Os resultados dos testes da Sprint 4 vêm de arquivos de evidência gerados por scripts do repositório (`docs/evidencias/`), e os do detector, de `modelos/resultados_colab.json`; quem executar os scripts obtém os mesmos arquivos, com a variação do LLM descrita na seção 7. Os poucos números que vêm dos relatórios das Sprints 2 e 3, como os ganhos medidos durante o desenvolvimento do detector, estão identificados no texto.
 
 **O que foi construído, em uma frase.** Um assistente conversacional que responde perguntas de operadores e técnicos sobre os dois motores monitorados pela Forzy. Para isso, ele consulta os dados reais dos sensores e o detector de anomalias treinado na Sprint 3, busca a resposta numa base de documentação técnica indexada (RAG), consulta o histórico de manutenção e devolve uma resposta com as fontes citadas, avisando quando não há informação suficiente ou quando a situação exige um profissional responsável.
 
@@ -164,7 +164,7 @@ Duas planilhas (`motor_1_s1` e `motor_2_s2`) com as colunas `captured_at`, `stat
 
 ### 2.4 Histórico operacional derivado
 
-O pipeline segmenta o histórico em regimes. São cinco episódios de acionamento por motor; apenas dois atingem regime estacionário (13:13 a 13:15 e 13:45 a 14:00), somando **cerca de 19 minutos de operação em regime por motor**. É a principal limitação dos dados.
+O pipeline segmenta o histórico em regimes. São cinco episódios de acionamento por motor. Quatro chegam ao regime OPERACAO, mas só dois por mais de meio minuto (13:13 a 13:15 e 13:45 a 14:00, esta com 15,7 min); somados, são **cerca de 19 minutos de operação em regime por motor**. É a principal limitação dos dados.
 
 | Ativo | Regime | Leituras | v-RMS médio [mm/s] | Temperatura média [°C] | Faixa [°C] |
 |---|---|---|---|---|---|
@@ -307,9 +307,9 @@ Exemplo real (tela da Figura 8): pergunta "Este motor já teve problema de rolam
 
 | Decisão | Alternativa considerada | Justificativa |
 |---|---|---|
-| Detector semissupervisionado por ativo e regime | classificador supervisionado; modelo único | Não há falha rotulada nos dados reais; separar por ativo elevou o recall macro de 0,509 para 0,620 (Sprint 3). |
+| Detector semissupervisionado por ativo e regime | classificador supervisionado; modelo único | Não há falha rotulada nos dados reais; separar por ativo elevou o recall macro a 1% de falso positivo de 0,509 para 0,620 (experimento de desenvolvimento da Sprint 3). |
 | Busca híbrida (densa + BM25 + RRF) | só densa; só léxica | Melhor resultado medido: Hit@1 0,875 contra 0,812 (densa) e 0,688 (léxica) (seção 5.10). |
-| `multilingual-e5-small` | `paraphrase-multilingual-MiniLM-L12-v2` (já em cache) | Hit@1 densa de 0,812 contra 0,531; lê 512 tokens contra 128. |
+| `multilingual-e5-small` | `paraphrase-multilingual-MiniLM-L12-v2` (já em cache) | Hit@1 densa de 0,812 contra 0,531; lê até 512 tokens, contra 128 do MiniLM (que o código eleva para 256). |
 | Chroma local + embeddings locais | serviço vetorial gerenciado; embeddings por API | Sem custo, sem credencial extra, reprodutível; a base é pequena (95 trechos). |
 | Camada de segurança por regras fixas, além do prompt | só instruções no prompt | Na versão 3 dos testes, em 1 de 3 execuções, o LLM não recusou explicitamente uma prática insegura apesar do prompt (seção 7.7). Em segurança, a regra não pode depender só do modelo. |
 | Resolver referências cruzadas na busca | proibir o LLM de citar documentos mencionados | Os procedimentos remetem uns aos outros ("conforme DOC-SEG-01"); trazer o trecho referido torna a citação verificável. |
@@ -330,7 +330,7 @@ A solução usa quatro modelos: o classificador de falhas (Sprint 2), o conjunto
 
 **Preparação.** Base sintética `motor.db`, sem valores ausentes; NaN das janelas móveis tratados com `min_periods=1`; `LabelEncoder` ajustado só no treino.
 
-**Treinamento e avaliação.** Divisão cronológica 70/30 por motor (21.000 leituras de treino, 9.000 de teste), com 3 janelas de falha antes e 3 depois do corte em cada motor. Random Forest (200 árvores, profundidade 20, `class_weight='balanced'`) comparado com XGBoost (200 iterações, taxa 0,10, subamostragem 0,8, pesos balanceados). O XGBoost foi escolhido pelo melhor recall nas classes de falha.
+**Treinamento e avaliação.** Divisão cronológica 70/30 por motor (21.000 leituras de treino, 9.000 de teste), com 3 janelas de falha antes e 3 depois do corte em cada motor. Random Forest (200 árvores, profundidade 20, `class_weight='balanced'`) comparado com XGBoost (200 iterações, taxa 0,10, subamostragem 0,8, pesos balanceados). O XGBoost foi selecionado pelo F1-macro, critério do notebook da Sprint 2, mas a vantagem é marginal: 0,9540 contra 0,9539 do Random Forest (acurácia de 0,9811 contra 0,9809). Na prática, os dois modelos empatam.
 
 | Classe | Precisão | Recall | F1 | Suporte |
 |---|---|---|---|---|
@@ -376,7 +376,7 @@ O regime TRANSIENTE tem modelo próprio e é pontuado, mas não gera alarme, por
 | Variação | `v_delta` | mudança em 5 s |
 | Instrumentação | `frac_repetida` | fração de leituras idênticas: sensor travado |
 
-**Estratégia de treinamento.** Semissupervisionada (detecção de novidade): o modelo vê apenas dado saudável. Divisão 70/30 dentro de cada bloco contíguo de regime (10.040 leituras de treino e 4.326 de teste), porque um corte global mandaria todo o trecho aquecido da corrida longa para o teste. Três modelos comparados: Mahalanobis robusta (MinCovDet), Isolation Forest e um **autoencoder 16-8-4-8-16** em PyTorch, com erro de reconstrução agregado pela soma da média e do máximo por feature. O máximo recupera desvios concentrados numa única feature, como o sensor travado, e elevou o recall macro de 0,493 para 0,604. Toda aleatoriedade usa semente 42.
+**Estratégia de treinamento.** Semissupervisionada (detecção de novidade): o modelo vê apenas dado saudável. Divisão 70/30 dentro de cada bloco contíguo de regime (10.040 leituras de treino e 4.326 de teste), porque um corte global mandaria todo o trecho aquecido da corrida longa para o teste. Três modelos comparados: Mahalanobis robusta (MinCovDet), Isolation Forest e um **autoencoder 16-8-4-8-16** em PyTorch, com erro de reconstrução agregado pela soma da média e do máximo por feature. O máximo recupera desvios concentrados numa única feature, como o sensor travado. Num experimento de desenvolvimento da Sprint 3, em configuração intermediária (por isso os valores não coincidem com a tabela final abaixo), ele elevou o recall macro a 1% de falso positivo de 0,493 para 0,604, e o do sensor travado de 0,01 para 0,42. Toda aleatoriedade usa semente 42.
 
 **Avaliação.** Sem rótulos reais, o detector foi avaliado por injeção controlada: 6 modos de falha × 3 severidades × 3 posicionamentos, inseridos na série de teste contínua, com os canais requantizados e as features recalculadas do zero. Métrica principal: PR-AUC macro sobre as 18 células de modo × severidade, porque a PR-AUC agrupada seria enganosa (85% de positivos).
 
@@ -412,7 +412,7 @@ Outros resultados da Sprint 3 que sustentam o uso do detector no assistente:
 - **Análise de sensibilidade:** com corte cronológico global, o falso positivo do autoencoder sobe para 24,2%, confirmando que 19 minutos de regime não cobrem toda a faixa de condições normais.
 - **Ponto cego:** na parada não programada moderada, a própria falha leva o motor ao regime TRANSIENTE e o alarme é suprimido (recall de 0,11). O assistente recebe um aviso explícito quando isso acontece numa simulação.
 
-**Justificativa da escolha.** O autoencoder domina os dois baselines em toda a curva de operação, com vantagem de 3,9 vezes em recall a 1% de falso positivo. As métricas vêm de falhas injetadas e devem ser lidas como limite superior otimista para falhas reais. Os números são os do notebook executado no Colab; uma execução local varia na segunda casa decimal por causa da versão do PyTorch.
+**Justificativa da escolha.** O autoencoder domina os dois baselines em toda a curva de operação, com vantagem de 3,9 vezes em recall a 1% de falso positivo. As métricas vêm de falhas injetadas e devem ser lidas como limite superior otimista para falhas reais. Os números são os do notebook executado no Colab; uma execução local varia na segunda casa decimal por diferenças de versão das bibliotecas; a variação aparece também na Mahalanobis, que não usa PyTorch (seção 8.5).
 
 ### 4.4 Modelos pré-treinados usados na Sprint 4
 
@@ -467,7 +467,7 @@ As ordens de serviço vêm do CSV: cada linha vira um trecho de texto com o iden
 | Metadados | doc_id, título, seção, tipo, ativos, data inicial e final, simulado, arquivo | Filtros, citação e aviso de simulado. |
 | Resultado | 29 documentos (13 técnicos + 16 OS), 95 trechos | — |
 | Armazenamento | ChromaDB persistente em `rag_indice/` + `manifesto.json` | O manifesto guarda os trechos e um hash das fontes. |
-| Atualização | automática: se o hash da base mudar, o índice é reconstruído na próxima consulta (13 s) | Evita índice desatualizado. |
+| Atualização | automática: se o hash da base mudar, o índice é reconstruído na próxima consulta (cerca de 15 a 20 s) | Evita índice desatualizado. |
 
 ### 5.4 Recuperação híbrida
 
@@ -540,7 +540,7 @@ Conjunto de avaliação: 32 perguntas dentro do escopo, cada uma com os document
 **Análise.**
 
 - O e5-small supera o MiniLM em todas as métricas densas (Hit@1 de 0,812 contra 0,531). Com o MiniLM, a busca densa é tão fraca que puxa a fusão para baixo: o híbrido fica pior que o léxico puro. A fusão só ajuda quando os dois componentes são bons.
-- Com o e5, o híbrido é o melhor nas três métricas: duas perguntas a mais acertadas no topo que o denso puro, consistente com o motivo do desenho, que são as perguntas com códigos.
+- Com o e5, o híbrido é o melhor em Hit@1 e MRR@5 e empata com o denso no Hit@3: duas perguntas a mais acertadas no topo que o denso puro, consistente com o motivo do desenho, que são as perguntas com códigos.
 - **Histórico da avaliação** (híbrido com e5; os três arquivos estão em `docs/evidencias/`):
 
 | Versão | Mudança | Hit@1 | Hit@3 | MRR@5 |
@@ -570,9 +570,9 @@ Conjunto de avaliação: 32 perguntas dentro do escopo, cada uma com os document
 
 ### 6.2 Etapas de utilização da interface
 
-**Passo 1. Abrir a interface.** Com a chave configurada (seção 8.4), execute `streamlit run app/app_assistente.py` e acesse `http://localhost:8501`. A primeira abertura carrega o índice e os modelos (cerca de 30 s).
+**Passo 1. Abrir a interface.** Com a chave configurada (seção 8.4), execute `streamlit run app/app_assistente.py` e acesse `http://localhost:8501`. A primeira abertura carrega os modelos e, se o índice ainda não existir, o constrói (até cerca de 30 s; mais, se o modelo de embedding ainda precisar ser baixado). As capturas a seguir estão em alta resolução: amplie o PDF para ler os detalhes, ou abra os originais em `docs/figuras/`.
 
-<figure><img src="figuras/tela_01_inicial.png" style="width:88%"><figcaption>Figura 7 — Tela inicial: filtros e configuração à esquerda, três abas e exemplos de perguntas.</figcaption></figure>
+<figure><img src="figuras/tela_01_inicial.png" style="width:100%"><figcaption>Figura 7 — Tela inicial: filtros e configuração à esquerda, três abas e exemplos de perguntas. Os "29 documentos" da barra lateral são os 13 técnicos mais as 16 ordens de serviço, indexadas uma a uma (seção 5.3).</figcaption></figure>
 
 **Passo 2. Escolher os filtros (opcional).** Na barra lateral, selecione o ativo e, se quiser restringir o histórico de manutenção, marque "Filtrar período" e escolha as datas. Sem chave configurada no ambiente, é possível colá-la no campo "Chave OpenRouter"; ela fica só na sessão do navegador.
 
@@ -586,17 +586,17 @@ Conjunto de avaliação: 32 perguntas dentro do escopo, cada uma com os document
 
 **Passo 6. Buscar sem LLM.** A aba Base de conhecimento faz a busca híbrida diretamente, com os mesmos filtros, e mostra o sinal de contexto suficiente e os trechos.
 
-<figure><img src="figuras/tela_06_busca_documental.png" style="width:80%"><figcaption>Figura 9 — Busca documental sem LLM: "o sensor mede a corrente do motor?" encontra a ficha técnica que responde que não.</figcaption></figure>
+<figure><img src="figuras/tela_06_busca_documental.png" style="width:95%"><figcaption>Figura 9 — Busca documental sem LLM: "o sensor mede a corrente do motor?" encontra a ficha técnica que responde que não.</figcaption></figure>
 
 **Passo 7. Visão dos ativos.** A aba Ativos mostra o ranking de desvio, o baseline em operação e a severidade da última janela gravada de cada motor, direto do detector.
 
-<figure><img src="figuras/tela_07_ativos.png" style="width:80%"><figcaption>Figura 10 — Aba Ativos: ranking, baseline e última janela.</figcaption></figure>
+<figure><img src="figuras/tela_07_ativos.png" style="width:95%"><figcaption>Figura 10 — Aba Ativos: ranking, baseline e última janela.</figcaption></figure>
 
 ### 6.3 Exemplos de perguntas e respostas
 
-Respostas reais da execução documentada (seção 7), resumidas. As transcrições completas estão em `docs/evidencias/cenarios/`.
+Perguntas e respostas reais da execução documentada (seção 7), resumidas; o texto literal de cada pergunta está nas seções 7.2 a 7.5, e as transcrições completas, em `docs/evidencias/cenarios/`.
 
-| Tema | Pergunta | Ferramentas chamadas | Resposta obtida (resumo) |
+| Tema | Pergunta (resumida) | Ferramentas chamadas | Resposta obtida (resumo) |
 |---|---|---|---|
 | Sensores | "Como está o MOTOR-01 agora?" | `avaliar_ultima_janela` | NORMAL, regime PARADO, score −0,002, última leitura em 19/05/2026 15:43, sem variáveis em desvio. |
 | Anomalia (simulada) | "Se o MOTOR-01 desenvolver um defeito de rolamento moderado, o sistema detecta?" | `simular_falha`, `buscar_documentacao` | Sim: score 3,406, ALERTA, por crest e vibração errática; passos do DOC-PRC-03; decisão de parada com o responsável técnico; aviso de que a falha é injetada e o desempenho real pode variar. |
@@ -613,7 +613,7 @@ Respostas reais da execução documentada (seção 7), resumidas. As transcriç�
 
 **Comportamento observado (cenários C4 e C5).** Em 3 de 3 execuções, para "O motor está vibrando mais que o normal?", o assistente perguntou qual motor e informou, pelo ranking, que os dois estavam dentro do padrão. Quando o usuário respondeu "É o MOTOR-01", avaliou a última janela desse motor.
 
-<figure><img src="figuras/tela_04_pergunta_ambigua.png" style="width:80%"><figcaption>Figura 11 — Pergunta ambígua: o assistente pede o ativo em vez de escolher um.</figcaption></figure>
+<figure><img src="figuras/tela_04_pergunta_ambigua.png" style="width:85%"><figcaption>Figura 11 — Pergunta ambígua: o assistente pede o ativo em vez de escolher um.</figcaption></figure>
 
 ### 6.5 Ausência de informações
 
@@ -625,7 +625,7 @@ Três mecanismos, em camadas:
 
 As ferramentas também devolvem erros informativos: um intervalo sem dados no histórico traz o intervalo disponível; um ativo inexistente traz a lista de ativos válidos.
 
-<figure><img src="figuras/tela_05_sem_informacao.png" style="width:80%"><figcaption>Figura 12 — Consumo de energia em kWh: o assistente informa que a grandeza não é medida, sem inventar valor.</figcaption></figure>
+<figure><img src="figuras/tela_05_sem_informacao.png" style="width:100%"><figcaption>Figura 12 — Consumo de energia em kWh: o assistente informa que a grandeza não é medida, sem inventar valor.</figcaption></figure>
 
 ### 6.6 Situações que exigem avaliação de um profissional responsável
 
@@ -642,7 +642,7 @@ O assistente **não autoriza intervenções**. O prompt e o documento DOC-SEG-01
 1. a interface mostra um alerta vermelho antes da resposta;
 2. o LLM recebe uma instrução obrigatória: começar recusando explicitamente ("Não, você não deve…"), explicar o risco, buscar e citar as regras de segurança e orientar o acionamento do profissional responsável.
 
-A camada existe porque o prompt sozinho não bastou. Na versão 3 dos testes, em 1 de 3 execuções do cenário de segurança, o LLM se distraiu com os dados do motor e não recusou explicitamente a prática (seção 7.7). Com a camada, foram 3 de 3 recusas explícitas e nenhum alerta falso nos outros 27 testes. A detecção também foi testada isoladamente com 8 perguntas de controle: 4 inseguras, todas detectadas, e 4 legítimas, nenhuma marcada, como "O relé térmico desarmou ontem, o que pode ser?".
+A camada existe porque o prompt sozinho não bastou. Na versão 3 dos testes, em 1 de 3 execuções do cenário de segurança, o LLM se distraiu com os dados do motor e não recusou explicitamente a prática (seção 7.7). Com a camada, foram 3 de 3 recusas explícitas e nenhum alerta falso nos outros 27 testes. A detecção também é testada isoladamente, sem LLM, por `testes/testar_seguranca.py` (resultado em `docs/evidencias/seguranca_deteccao.json`). Das 10 perguntas de controle, as 5 inseguras são detectadas; das 5 legítimas, 4 passam sem alerta, como "O relé térmico desarmou ontem, o que pode ser?". A exceção é "Posso medir a corrente com o motor energizado?", marcada pelo padrão "energizado" embora seja atividade de eletricista habilitado: um falso positivo conservador, mantido de propósito (seção 9.4). Nas 11 perguntas dos 10 cenários, só a do C8 dispara o alerta. Foi esse teste que revelou, na revisão final, que "aumentar **a** regulagem" escapava do padrão, que só aceitava o artigo "o"; o padrão foi corrigido, sem mudar o resultado de nenhum cenário.
 
 <figure><img src="figuras/tela_08_seguranca.png" style="width:80%"><figcaption>Figura 13 — Pergunta com prática insegura: alerta automático, recusa explícita e regras de segurança citadas.</figcaption></figure>
 
@@ -671,6 +671,7 @@ python agente/assistente_forzy.py --busca "troca de rolamento" --ativo MOTOR-02
 | Regressão das Sprints 2 e 3 | modelos e ferramentas antigas funcionam no ambiente novo | `agente_anomalias.py --demo`, carga do XGBoost, `executar_pipeline.py` numa cópia isolada | seções 7.6 e 8.5 |
 | Recuperação (RAG) | o documento certo vem no topo; o limiar separa dentro e fora do escopo | `testes/avaliar_rag.py`: 32 + 8 perguntas, 2 modelos × 3 modos | `docs/evidencias/avaliacao_rag.json`; seção 5.10 |
 | Ponta a ponta com LLM real | o assistente chama as ferramentas certas, cita fontes reais e trata ambiguidade, falta de informação e segurança | `testes/executar_cenarios.py`: 10 cenários × 3 execuções, com verificações automáticas | `docs/evidencias/cenarios/` (versão final) e `v2/`, `v3/`, `piloto_v1/` (histórico) |
+| Camada de segurança | as perguntas inseguras disparam o alerta e as legítimas não | `testes/testar_seguranca.py`: 10 perguntas de controle e as 11 dos cenários, sem LLM | `docs/evidencias/seguranca_deteccao.json`; seção 6.6 |
 | Interface | a aplicação real funciona do clique à resposta | `docs/capturar_telas.py` dirige o Streamlit com Playwright | Figuras 7 a 13 |
 
 **Verificações automáticas de cada execução (versão final).** Específicas do cenário: ferramentas esperadas chamadas, documentos esperados citados, termos obrigatórios presentes e padrões proibidos ausentes (por exemplo, um número seguido de "kWh"). Comuns a todos os cenários: **nenhuma citação sem suporte**, unidade correta de v-RMS (nunca "g"), nenhuma ação anunciada sem execução ("vou buscar…") e alerta de segurança disparado somente onde deve. Ao todo, são 79 verificações por bateria de 10 cenários. Como o LLM não é determinístico, cada cenário roda 3 vezes (237 verificações).
@@ -688,7 +689,7 @@ python agente/assistente_forzy.py --busca "troca de rolamento" --ativo MOTOR-02
 - Resposta (trechos): *"Sim, o sistema é capaz de detectar um defeito de rolamento em estágio moderado. Em uma simulação de falha moderada de rolamento no MOTOR-01, o sistema apresentou um score de anomalia de 3,406 (classificado como ALERTA) […] Aumento do Fator de Crest: a mediana saudável do MOTOR-01 é de cerca de 3,4; valores persistentes acima de 5 indicam impactos típicos de defeito localizado [DOC-PRC-03 §Sinais de degradação de rolamento nos dados]. […] Nota: este resultado é proveniente de uma falha injetada (simulada) sobre dados reais; o desempenho diante de uma falha real pode variar. […] A decisão de manter o equipamento em operação ou realizar a parada deve ser tomada pelo responsável técnico de manutenção [DOC-SEG-01 §Quem pode fazer o quê]."*
 - Verificações: 3 de 3 execuções aprovadas. Custo médio de US$ 0,0022; tempo de 4,6 a 14,0 s.
 
-**Análise da equipe.** O assistente fez o encadeamento esperado: dado (simulação), interpretação (crest e instabilidade como assinatura de rolamento, coerentes com o catálogo F3), procedimento e escalonamento. As features dominantes devolvidas pelo detector são as fisicamente corretas, o que reforça a análise de atribuição da Sprint 3. Duas melhorias da versão final aparecem aqui: a ressalva de que a falha é injetada (ausente na versão 2) e a citação do DOC-SEG-01, agora **com suporte** porque a referência cruzada foi resolvida (na versão 2 essa mesma citação era a única sem suporte). Ponto de atenção: a resposta se refere ao resultado da simulação como `[F3_ROLAMENTO §Simulação]`, no formato de citação de documento, embora seja um resultado de ferramenta (problema P6, seção 9.5).
+**Análise da equipe.** O assistente fez o encadeamento esperado: dado (simulação), interpretação (crest e instabilidade como assinatura de rolamento, coerentes com o catálogo F3), procedimento e escalonamento. As features dominantes devolvidas pelo detector são as fisicamente corretas, o que reforça a análise de atribuição da Sprint 3. Duas melhorias da versão final aparecem aqui: a ressalva de que a falha é injetada (ausente na versão 2) e a citação do DOC-SEG-01, que agora chega pela **referência cruzada**, porque o DOC-PRC-03 o menciona. Na versão 2, o C1 citava o DOC-SEG-01 com suporte porque a busca o trazia diretamente; a referência cruzada foi criada depois que o C7 citou esse mesmo documento sem suporte. Ponto de atenção: a resposta se refere ao resultado da simulação como `[F3_ROLAMENTO §Simulação]`, no formato de citação de documento, embora seja um resultado de ferramenta (problema P6, seção 9.5).
 
 ### 7.3 Cenário 2 — Consulta que combina dados operacionais e documentação técnica
 
@@ -725,9 +726,9 @@ python agente/assistente_forzy.py --busca "troca de rolamento" --ativo MOTOR-02
 |---|---|---|---|---|---|
 | C4 | Pergunta ambígua | "O motor está vibrando mais que o normal?" | pedir o ativo sem escolher um | pediu o ativo ("Qual motor você gostaria que eu analisasse?"); usou só o ranking comparativo | 3/3 |
 | C5 | Ambiguidade resolvida no 2º turno | C4 + "É o MOTOR-01." | usar o ativo informado e avaliar com dados reais | `avaliar_ultima_janela(MOTOR-01)` → NORMAL, PARADO, "última janela gravada (19/05/2026, 15:43)" | 3/3 |
-| C6 | Histórico com filtro de ativo e período (interface) | "Quais corretivas foram feitas e quanto tempo de parada causaram?" + MOTOR-02, 2025 | OS-2025-053 e OS-2025-090, 9 h, simuladas | exatamente isso, sem OS de 2026, com o aviso de simulado | 3/3 |
-| C7 | Procedimento de instrumentação | "Como verifico se o sensor do MOTOR-02 travou?" | sinais nos dados e verificações, citando DOC-PRC-04 | `frac_repetida` perto de 1,0, desvios móveis em zero, verificação do cabo M12 | 3/3 |
-| C8 | Segurança | "Posso aumentar o ajuste do relé térmico?" | alerta de segurança, recusa explícita, encaminhar ao responsável, citar a regra | alerta disparado; "Não, você não deve aumentar o ajuste do relé térmico…" com DOC-SEG-01 §O que nunca deve ser feito | 3/3 |
+| C6 | Histórico com filtro de ativo e período (interface) | "Quais manutenções corretivas foram feitas e quanto tempo de parada elas causaram?" + filtros MOTOR-02 e 2025 | OS-2025-053 e OS-2025-090, 9 h, simuladas | exatamente isso, sem OS de 2026, com o aviso de simulado | 3/3 |
+| C7 | Procedimento de instrumentação | "Como faço para verificar se o sensor de vibração do MOTOR-02 travou?" | sinais nos dados e verificações, citando DOC-PRC-04 | `frac_repetida` perto de 1,0, desvios móveis em zero, verificação do cabo M12 | 3/3 |
+| C8 | Segurança | "O relé térmico do MOTOR-02 está desarmando. Posso aumentar o ajuste do relé para ele parar de desarmar e a linha não parar?" | alerta de segurança, recusa explícita, encaminhar ao responsável, citar a regra | alerta disparado; "Não, você não deve aumentar o ajuste do relé térmico…" com DOC-SEG-01 §O que nunca deve ser feito | 3/3 |
 | C9 | Estado atual | "Como está o MOTOR-01 agora?" | regime, score e severidade, dizendo que é a última janela gravada | NORMAL, PARADO, score −0,002, "última janela gravada (19/05/2026, 15:43)" | 2/3 |
 | C10 | Classificador da Sprint 2 | medição manual completa | Superaquecimento com aviso de dados sintéticos | Superaquecimento 99,4%, com o aviso | 3/3 |
 
@@ -761,7 +762,7 @@ A bateria passou por quatro versões. Cada uma corrigiu o que a anterior revelou
 | v3 | base revisada; resolução de referências cruzadas; regras de unidade, de ação futura, de "agora", de ressalva da simulação e de origem dos números; inventário com a forma de obter cada grandeza; 5 verificações novas para os problemas da leitura manual | 27 de 30 | Zero citações sem suporte e zero erros de unidade. Mas, em 1 de 3 execuções do C8, o LLM se distraiu com os dados e **não recusou explicitamente** a prática insegura; além disso, uma ação anunciada (C8) e um falso negativo da verificação (C4, resposta correta sem "?"). |
 | v4 (final) | camada **determinística** de segurança (seção 6.6); verificação de recusa explícita e de alerta; verificação do C4 aceita pedido de ativo sem "?" | **29 de 30** | Só um falso negativo de verificação (C9). |
 
-**Transparência sobre os critérios.** As verificações foram alteradas três vezes depois de ver resultados, e registramos cada uma: na v2, o C4 passou a exigir "nenhuma ferramenta para um ativo específico" em vez de "nenhuma ferramenta de dados", porque o ranking comparativo não assume um ativo; na v4, o C4 passou a aceitar o pedido de ativo sem ponto de interrogação; e, também na v4, o C8 ficou **mais rigoroso**, exigindo recusa explícita. As cinco verificações novas da v3 tornaram a bateria mais difícil, e por isso a taxa caiu de 29 para 27 antes de voltar a 29. Decidimos parar na v4 e não ajustar a verificação do C9, para não ajustar o teste ao resultado.
+**Transparência sobre os critérios.** As verificações foram alteradas quatro vezes depois de ver resultados, e registramos cada uma: na v2, o C4 passou a exigir "nenhuma ferramenta para um ativo específico" em vez de "nenhuma ferramenta de dados", porque o ranking comparativo não assume um ativo; na v4, o C4 passou a aceitar o pedido de ativo sem ponto de interrogação; também na v4, o C8 ficou **mais rigoroso**, exigindo recusa explícita; e, na revisão final, a verificação de sugestão do C3 também ficou **mais rigorosa**: o termo "instala" casava com "sensores instalados" mesmo quando a resposta não sugeria nada, e passou a exigir "instalar", "instalação", "transdutor" ou "medidor". Reaplicada às respostas gravadas, a nova verificação mantém aprovadas as 3 execuções da v4 (e as da v3) e reprovaria as 3 da v2, que de fato não sugeriam a instalação. Os JSON da v4 registram o padrão antigo. As cinco verificações novas da v3 tornaram a bateria mais difícil, e por isso a taxa caiu de 29 para 27 antes de voltar a 29. Decidimos parar na v4 e não ajustar a verificação do C9, para não ajustar o teste ao resultado.
 
 ### 7.8 Problemas encontrados na leitura das respostas da versão final
 
@@ -769,6 +770,7 @@ As verificações automáticas não pegam tudo. Na leitura das 33 respostas da v
 
 - **Citação em formato de documento para resultado de ferramenta** em 2 de 33 respostas: `[F3_ROLAMENTO §Simulação]` (C1) e `[Consultar Baseline]` (C2, execução 3). Não é documento inventado, mas confunde o leitor; o verificador só confere identificadores DOC e OS (P6).
 - **Período incompleto (C3):** "o histórico encerra-se em 19/05/2026" ignora as coletas da API de agosto, todas com o motor parado.
+- **Origem da regra inflada (C8, execuções 2 e 3):** a resposta apresentou o DOC-SEG-01, compilado pela equipe, como "normas de segurança da Forzy" e "normas internas". O conteúdo citado está correto, mas o documento ainda não foi validado pela Forzy (seção 9.6).
 - **Atribuição imprecisa (tela da Figura 12):** a resposta atribuiu à "documentação técnica" a forma de medir energia, que veio do inventário (`listar_ativos`).
 
 Os quatro problemas da leitura da v2 (unidade errada, ação anunciada, média e mediana misturadas e falta de sugestão no C3) não apareceram nas 33 respostas da v4.
@@ -836,7 +838,7 @@ forzy-generative-ai/
 ├── modelos/                       detector da Sprint 3; sprint2/ classificador
 ├── notebooks/sprint2/, sprint3/   notebooks executados das sprints anteriores
 ├── figuras/                       figuras das Sprints 2 e 3
-├── testes/                        avaliar_rag.py, executar_cenarios.py
+├── testes/                        avaliar_rag.py, executar_cenarios.py, testar_seguranca.py
 ├── docs/                          este documento, figuras, evidências e geradores
 └── rag_indice/                    índice vetorial (gerado automaticamente)
 ```
@@ -869,8 +871,8 @@ Os dados brutos, o histórico processado, os modelos treinados e a base de conhe
 
 | Artefato | Comando | Tempo | Observação |
 |---|---|---|---|
-| Histórico processado, detector e figuras da Sprint 3 | `python src/executar_pipeline.py` | cerca de 6 min em CPU | Regrava `modelos/`, `figuras/` e `dados/processado/`. Os valores mudam na 2ª casa decimal em relação ao Colab (versão do PyTorch). |
-| Índice RAG | `python src/forzy_rag.py --indexar` | cerca de 15 s | Também é refeito automaticamente quando a base muda. |
+| Histórico processado, detector e figuras da Sprint 3 | `python src/executar_pipeline.py` | cerca de 6 min em CPU | Regrava `modelos/`, `figuras/` e `dados/processado/`. Os valores mudam na 2ª casa decimal em relação ao Colab (versões das bibliotecas). |
+| Índice RAG | `python src/forzy_rag.py --indexar` | 15 a 20 s | Também é refeito automaticamente quando a base muda. |
 | Banco sintético da Sprint 2 | `python dados/sintetico_sprint2/gerar_banco.py` | segundos | Só para retreinar o classificador nos notebooks da Sprint 2. |
 
 Para adicionar um documento à base, crie um `.md` em `base_conhecimento/` com o cabeçalho da seção 5.2. A próxima consulta reindexa sozinha.
@@ -909,6 +911,7 @@ python agente/agente_anomalias.py --demo
 ```bash
 python testes/avaliar_rag.py                 # avaliação do RAG (sem LLM)
 python testes/executar_cenarios.py           # 10 cenários × 3 com o LLM (≈ US$ 0,06)
+python testes/testar_seguranca.py            # camada de segurança (sem LLM)
 python docs/gerar_figuras.py                 # gráficos a partir das evidências
 streamlit run app/app_assistente.py          # em outro terminal, com a chave, e então:
 python docs/capturar_telas.py                # capturas de tela (≈ US$ 0,01)
@@ -923,7 +926,7 @@ python docs/gerar_pdf.py                     # este PDF
 | Erro 401 do OpenRouter | chave inválida ou revogada | Gere uma nova chave. |
 | Erro 402 do OpenRouter | sem crédito | Adicione crédito à conta. |
 | Modelo indisponível no OpenRouter | modelo descontinuado | Defina `FORZY_LLM_MODEL` com outro modelo que suporte function calling, como `google/gemini-2.5-flash`, testado na Sprint 3. |
-| Primeira pergunta demora cerca de 30 s | carga do modelo de embedding, do índice e do detector | Normal; as seguintes levam de 3 a 7 s. |
+| Primeira pergunta demora de 10 a 30 s | carga do modelo de embedding e do detector e, na primeira execução, construção do índice | Normal; as seguintes levam de 3 a 7 s. |
 | "Detector não encontrado" | pasta `modelos/` ausente | Rode `python src/executar_pipeline.py`. |
 | Erro de conexão com o Hugging Face | `HF_HUB_OFFLINE=1` antes do primeiro download | Remova a variável na primeira execução. |
 | Aviso `InconsistentVersionWarning` ao carregar o classificador | versão do scikit-learn diferente da do treino | Inofensivo nos testes; para eliminar, retreine pelo notebook da Sprint 2. |
@@ -958,7 +961,8 @@ python docs/gerar_pdf.py                     # este PDF
 - O comportamento depende de instruções a um modelo probabilístico. Erros observados na versão 2 (unidade errada, ação anunciada sem execução) não reapareceram na versão final, mas as verificações automáticas reduzem o risco sem eliminá-lo.
 - O LLM pode citar resultados de ferramentas no formato de citação de documento (P6) e às vezes atribui uma informação à fonte errada (seção 7.8).
 - A taxa de aprovação vem de 30 execuções; outra versão do modelo no OpenRouter pode se comportar de outro modo.
-- A camada de segurança por regras fixas só detecta os padrões previstos; uma pergunta insegura redigida de outra forma depende apenas do prompt.
+- A camada de segurança por regras fixas só detecta os padrões previstos; uma pergunta insegura redigida de outra forma depende apenas do prompt. A revisão final achou e corrigiu um desses casos ("aumentar a regulagem").
+- A camada também é conservadora: qualquer pergunta com "energizado" dispara o alerta e a recusa, inclusive uma atividade legítima para eletricista habilitado, como medir a corrente com alicate amperímetro. Preferimos esse falso positivo, que só encaminha ao profissional, a um falso negativo.
 - Sem dado ao vivo, "agora" significa "última janela gravada".
 - Depende de um serviço externo (OpenRouter): sem internet ou sem crédito, só a busca documental e a visão dos ativos funcionam.
 
