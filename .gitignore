@@ -1,0 +1,22 @@
+# Credenciais
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Índice RAG: regenerado automaticamente a partir de base_conhecimento/
+rag_indice/
+
+# Pacotes das sprints anteriores (o conteúdo já está extraído no projeto)
+Sprint2passada.zip
+Sprint3passada.zip
+
+# Sistema
+.DS_Store
+Thumbs.db
+docs/DOCUMENTACAO_FINAL.html
