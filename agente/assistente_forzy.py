@@ -96,7 +96,7 @@ MAX_TOKENS = 2500
 MAX_RODADAS = 8
 
 CABECALHOS = {
-    "HTTP-Referer": "https://github.com/MathCG19/forzy-generative-ai",
+    "HTTP-Referer": "https://github.com/MathCG19/-forzy-generative-ai_Sprint4",
     "X-Title": "Forzy Promon - Assistente de Manutencao (FIAP Sprint 4)",
 }
 

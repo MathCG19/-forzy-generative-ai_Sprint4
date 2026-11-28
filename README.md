@@ -11,7 +11,7 @@
 📄 **Documento final:** [`Sprint4_Forzy_Promon_Documentacao_Final.pdf`](Sprint4_Forzy_Promon_Documentacao_Final.pdf)
 (fonte em [`docs/DOCUMENTACAO_FINAL.md`](docs/DOCUMENTACAO_FINAL.md))
 
-🔗 **Repositório:** https://github.com/MathCG19/forzy-generative-ai
+🔗 **Repositório:** https://github.com/MathCG19/-forzy-generative-ai_Sprint4
 
 ---
 
@@ -95,7 +95,7 @@ do documento final.
 ### 1. Instalar
 
 ```bash
-git clone https://github.com/MathCG19/forzy-generative-ai.git
+git clone https://github.com/MathCG19/-forzy-generative-ai_Sprint4.git forzy-generative-ai
 cd forzy-generative-ai
 python -m venv .venv
 .venv\Scripts\activate          # Windows   (Linux/macOS: source .venv/bin/activate)

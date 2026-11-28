@@ -12,7 +12,7 @@ Caique Signorelli e Sousa Salerno — RM 563621<br>
 Lucas Fuliaro Gambini — RM 564750<br>
 William Stahl Sanches Furquim Garcia — RM 562800</p>
 </div>
-<p class="repo-capa">Repositório: <a href="https://github.com/MathCG19/forzy-generative-ai">github.com/MathCG19/forzy-generative-ai</a></p>
+<p class="repo-capa">Repositório: <a href="https://github.com/MathCG19/-forzy-generative-ai_Sprint4">github.com/MathCG19/-forzy-generative-ai_Sprint4</a></p>
 <p class="data-capa">São Paulo, novembro de 2026</p>
 </div>
 
@@ -800,7 +800,7 @@ Os quatro problemas da leitura da v2 (unidade errada, ação anunciada, média e
 
 ```bash
 # 1. Clonar o repositório (ou descompactar a pasta entregue) e entrar nela
-git clone https://github.com/MathCG19/forzy-generative-ai.git
+git clone https://github.com/MathCG19/-forzy-generative-ai_Sprint4.git forzy-generative-ai
 cd forzy-generative-ai
 
 # 2. Criar e ativar um ambiente virtual
@@ -1003,7 +1003,7 @@ python docs/gerar_pdf.py                     # este PDF
 
 | Item | Local |
 |---|---|
-| Repositório público do projeto | https://github.com/MathCG19/forzy-generative-ai |
+| Repositório público do projeto | <https://github.com/MathCG19/-forzy-generative-ai_Sprint4> |
 | Documento final em PDF | `Sprint4_Forzy_Promon_Documentacao_Final.pdf` (raiz) |
 | Fonte do documento | `docs/DOCUMENTACAO_FINAL.md`, gerado em PDF por `docs/gerar_pdf.py` |
 | README com visão geral, estrutura e execução | `README.md` (raiz) |
@@ -1029,15 +1029,15 @@ python docs/gerar_pdf.py                     # este PDF
 
 ### 10.3 Links
 
-**Repositório da Sprint 4 (código, dados, modelos, evidências e este documento):** https://github.com/MathCG19/forzy-generative-ai
+**Repositório da Sprint 4 (código, dados, modelos, evidências e este documento):** <https://github.com/MathCG19/-forzy-generative-ai_Sprint4>
 
 Notebooks executados no Google Colab das sprints anteriores (cópias em `notebooks/`):
 
-- Sprint 2, análise exploratória: https://colab.research.google.com/drive/15rUfXs6OoNMW4ww_9GTcghrgYiR9Uqdu?usp=sharing
-- Sprint 2, treinamento e agente: https://colab.research.google.com/drive/1nEECX9PYRS1XmpQyKUY3yxgJ6Y4-Gk8r?usp=sharing
-- Sprint 3, análise exploratória: https://colab.research.google.com/drive/1iMR5hiXchhtDxoxiK0y-AZZUvJhdCaCe?usp=sharing
-- Sprint 3, baseline e detecção de anomalias: https://colab.research.google.com/drive/1LlwsyOW7EuvPUxIjglWvqepJfdwS5npP?usp=sharing
-- Sprint 3, agente conversacional: https://colab.research.google.com/drive/17l2V-9MK1gev62Tu7UFvnZW_x2rSFUXT?usp=sharing
+- Sprint 2, análise exploratória: <https://colab.research.google.com/drive/15rUfXs6OoNMW4ww_9GTcghrgYiR9Uqdu?usp=sharing>
+- Sprint 2, treinamento e agente: <https://colab.research.google.com/drive/1nEECX9PYRS1XmpQyKUY3yxgJ6Y4-Gk8r?usp=sharing>
+- Sprint 3, análise exploratória: <https://colab.research.google.com/drive/1iMR5hiXchhtDxoxiK0y-AZZUvJhdCaCe?usp=sharing>
+- Sprint 3, baseline e detecção de anomalias: <https://colab.research.google.com/drive/1LlwsyOW7EuvPUxIjglWvqepJfdwS5npP?usp=sharing>
+- Sprint 3, agente conversacional: <https://colab.research.google.com/drive/17l2V-9MK1gev62Tu7UFvnZW_x2rSFUXT?usp=sharing>
 
 O mesmo conteúdo do repositório acompanha este documento na pasta do projeto. O índice vetorial (`rag_indice/`) não é versionado: ele é gerado automaticamente na primeira execução.
 
