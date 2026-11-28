@@ -1,0 +1,15 @@
+# Configuracao do Streamlit para o Assistente Forzy.
+# address = localhost: a interface fica acessivel apenas nesta maquina. Como o
+# servidor carrega a chave do OpenRouter, expor a porta na rede permitiria que
+# outras pessoas usassem o assistente (e o credito da chave).
+[server]
+address = "localhost"
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#C2410C"
