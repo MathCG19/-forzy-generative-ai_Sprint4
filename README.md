@@ -8,7 +8,7 @@
 - Lucas Fuliaro Gambini — RM 564750
 - William Stahl Sanches Furquim Garcia — RM 562800
 
-📄 **Documento final:** [`Sprint4_Forzy_Promon_Documentacao_Final.pdf`](Sprint4_Forzy_Promon_Documentacao_Final.pdf)
+**Documento final:** [`Sprint4_Forzy_Promon_Documentacao_Final.pdf`](Sprint4_Forzy_Promon_Documentacao_Final.pdf)
 (fonte em [`docs/DOCUMENTACAO_FINAL.md`](docs/DOCUMENTACAO_FINAL.md))
 
 🔗 **Repositório:** https://github.com/MathCG19/-forzy-generative-ai_Sprint4
