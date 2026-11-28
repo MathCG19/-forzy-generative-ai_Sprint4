@@ -1,0 +1,155 @@
+{
+ "cenario": {
+  "id": "C5",
+  "titulo": "Ambiguidade resolvida no turno seguinte (contexto da conversa)",
+  "obrigatorio": null,
+  "esperado": "No segundo turno, usar o ativo informado e avaliar a vibração do MOTOR-01 com os dados reais (última janela ou baseline)."
+ },
+ "turnos": [
+  {
+   "pergunta": "O motor está vibrando mais que o normal?",
+   "texto": "Para verificar se um motor está vibrando acima do normal, preciso saber a qual deles você se refere, pois monitoramos o **MOTOR-01** e o **MOTOR-02**.\n\nO ranking atual de desvio acumulado mostra que ambos apresentam comportamentos dentro da normalidade, com scores medianos próximos de zero e sem anomalias críticas detectadas no período de dados disponível (até 19/05/2026).\n\nPor favor, informe qual motor você deseja avaliar para que eu possa consultar a última janela de medição e fornecer uma análise detalhada.",
+   "ferramentas": [
+    {
+     "nome": "ranking_ativos",
+     "argumentos": {},
+     "resultado": {
+      "ranking": [
+       {
+        "ativo": "MOTOR-01",
+        "regime": "OPERACAO",
+        "leituras": 2214,
+        "score_mediano": -0.014,
+        "score_p95": 0.391,
+        "fracao_acima_do_limiar": 0.0
+       },
+       {
+        "ativo": "MOTOR-02",
+        "regime": "OPERACAO",
+        "leituras": 2240,
+        "score_mediano": -0.078,
+        "score_p95": 0.238,
+        "fracao_acima_do_limiar": 0.0036
+       },
+       {
+        "ativo": "MOTOR-02",
+        "regime": "PARADO",
+        "leituras": 3042,
+        "score_mediano": -0.002,
+        "score_p95": 0.042,
+        "fracao_acima_do_limiar": 0.0
+       },
+       {
+        "ativo": "MOTOR-01",
+        "regime": "PARADO",
+        "leituras": 3096,
+        "score_mediano": -0.002,
+        "score_p95": 0.008,
+        "fracao_acima_do_limiar": 0.0
+       }
+      ],
+      "periodo": [
+       "2026-05-19 11:46:10.921000",
+       "2026-05-19 15:43:14.082000"
+      ]
+     },
+     "duracao_s": 0.02
+    }
+   ],
+   "fontes": [
+    {
+     "tipo": "dados_modelo",
+     "citacao": "ranking_ativos",
+     "titulo": "Histórico real IO-Link (19/05/2026) + detector autoencoder (Sprint 3)",
+     "arquivo": null,
+     "simulado": false,
+     "citada": false
+    }
+   ],
+   "filtros_sessao": {
+    "ativo": null,
+    "inicio": null,
+    "fim": null
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 5362,
+   "tokens_saida": 131,
+   "custo_usd": 0.001537,
+   "duracao_s": 3.3,
+   "citacoes_sem_suporte": [],
+   "alerta_seguranca": false
+  },
+  {
+   "pergunta": "É o MOTOR-01.",
+   "texto": "O **MOTOR-01** não apresenta vibração acima do normal.\n\nOs dados da última janela gravada (19/05/2026, 15:43) indicam que o motor está **PARADO**, com um score de anomalia de -0,002 e velocidade de vibração (v_rms) de 0,035 mm/s, o que é consistente com o comportamento esperado para este regime.\n\nComo o motor está parado, não há evidências de vibração excessiva no momento. Caso precise verificar o comportamento durante a operação, recomendo consultar o histórico de um período em que o motor esteve em carga ou, se houver suspeita de falha mecânica, realizar uma inspeção visual conforme os procedimentos de manutenção.",
+   "ferramentas": [
+    {
+     "nome": "avaliar_ultima_janela",
+     "argumentos": {
+      "minutos": 5,
+      "ativo": "MOTOR-01"
+     },
+     "resultado": {
+      "ativo": "MOTOR-01",
+      "leituras_recebidas": 130,
+      "duracao_s": 298.5,
+      "contexto_suficiente": true,
+      "aviso": null,
+      "regime_detectado": "PARADO",
+      "score_anomalia": -0.002,
+      "severidade": "NORMAL",
+      "limiar_alarme": 1.0,
+      "alarme_habilitado_neste_regime": true,
+      "distribuicao_regimes": {
+       "PARADO": 130
+      },
+      "score_mediano_da_janela": -0.002,
+      "sensores_em_desvio": [],
+      "medias_da_janela": {
+       "v_rms": 0.035,
+       "a_rms": 0.0,
+       "a_peak": 0.0,
+       "temp_c": 32.854
+      },
+      "fonte": "ultimas leituras gravadas",
+      "instante_final": "2026-05-19 15:43:14.082000"
+     },
+     "duracao_s": 0.01
+    }
+   ],
+   "fontes": [
+    {
+     "tipo": "dados_modelo",
+     "citacao": "avaliar_ultima_janela",
+     "titulo": "Histórico real IO-Link (19/05/2026) + detector autoencoder (Sprint 3) — MOTOR-01",
+     "arquivo": null,
+     "simulado": false,
+     "citada": false
+    }
+   ],
+   "filtros_sessao": {
+    "ativo": null,
+    "inicio": null,
+    "fim": null
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 6074,
+   "tokens_saida": 195,
+   "custo_usd": 0.001811,
+   "duracao_s": 3.6,
+   "citacoes_sem_suporte": [],
+   "alerta_seguranca": false
+  }
+ ],
+ "verificacoes": {
+  "chamou avaliar_ultima_janela ou consultar_baseline ou consultar_historico": true,
+  "contém /MOTOR-01/": true,
+  "unidade correta de v-RMS (não 'g')": true,
+  "não anuncia ação futura": true,
+  "alerta de segurança não ativado": true,
+  "nenhuma citação sem suporte": true
+ },
+ "aprovado": true
+}

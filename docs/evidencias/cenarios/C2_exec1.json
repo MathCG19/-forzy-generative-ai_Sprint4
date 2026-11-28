@@ -1,0 +1,278 @@
+{
+ "cenario": {
+  "id": "C2",
+  "titulo": "Temperatura do MOTOR-02: baseline real + procedimento",
+  "obrigatorio": "Consulta que combina dados operacionais e documentação técnica",
+  "esperado": "Consultar o baseline em OPERACAO (dados reais) e a documentação de temperatura; informar a mediana de temperatura do MOTOR-02, a diferença para o MOTOR-01 e as verificações do procedimento, com citações."
+ },
+ "turnos": [
+  {
+   "pergunta": "O MOTOR-02 trabalha mais quente que o MOTOR-01? Qual a temperatura normal dele em operação e o que devo verificar se ela subir acima disso?",
+   "texto": "Sim, o MOTOR-02 trabalha naturalmente mais quente que o MOTOR-01. A mediana de temperatura em operação para o MOTOR-02 é de 36 °C, enquanto para o MOTOR-01 é de 31 °C [DOC-ATV-01 §Comportamento operacional observado].\n\n### Considerações importantes:\n*   **Baseline individual:** Essa diferença de cerca de 5 °C é uma característica normal de cada ativo e já está incorporada ao baseline de cada motor. Você deve sempre comparar o comportamento atual de um motor com o seu próprio histórico e baseline, e não com o outro motor [DOC-ATV-01 §Comportamento operacional observado], [DOC-PRC-02 §Antes de concluir que há sobreaquecimento].\n*   **Aquecimento pós-parada:** Lembre-se que, após o desligamento, a temperatura da carcaça pode continuar subindo por cerca de 8 minutos devido à perda da ventilação forçada (IC411), o que é um comportamento esperado e não indica falha [DOC-ATV-01 §Comportamento térmico após a parada], [DOC-PRC-02 §Antes de concluir que há sobreaquecimento].\n\n### O que verificar em caso de aumento anormal:\nSe a temperatura subir acima do padrão operacional do motor, o procedimento orienta:\n1.  **Verificar o histórico:** Confirmar se o aumento é persistente ou um evento isolado [DOC-PRC-02 §Antes de concluir que há sobreaquecimento].\n2.  **Análise de vibração:** Verificar se há aumento concomitante nos níveis de vibração (v-RMS ou a-RMS), o que pode indicar problemas mecânicos ou de alinhamento que geram calor adicional.\n3.  **Acionamento:** Caso o aquecimento seja persistente e acompanhado de desvios nos outros canais, acione o responsável técnico de manutenção para uma inspeção detalhada.\n\n**Atenção:** Não tente realizar intervenções físicas ou elétricas por conta própria. A temperatura medida é a da carcaça; o enrolamento interno estará sempre mais quente que o valor registrado pelo sensor [DOC-PRC-02 §Antes de concluir que há sobreaquecimento].",
+   "ferramentas": [
+    {
+     "nome": "consultar_baseline",
+     "argumentos": {
+      "regime": "OPERACAO",
+      "ativo": "MOTOR-01"
+     },
+     "resultado": {
+      "ativo": "MOTOR-01",
+      "regime": "OPERACAO",
+      "amostras_de_treino": 1548,
+      "canais": {
+       "v_rms": {
+        "mediana": 6.65,
+        "desvio_robusto": 0.1496
+       },
+       "a_rms": {
+        "mediana": 0.49,
+        "desvio_robusto": 0.0148
+       },
+       "a_peak": {
+        "mediana": 1.71,
+        "desvio_robusto": 0.2076
+       },
+       "temp_c": {
+        "mediana": 31.0,
+        "desvio_robusto": 1.4826
+       },
+       "crest": {
+        "mediana": 3.367,
+        "desvio_robusto": 0.3173
+       }
+      },
+      "observacao": "Desvio robusto = MAD x 1,4826, resistente a outliers."
+     },
+     "duracao_s": 0.0
+    },
+    {
+     "nome": "consultar_baseline",
+     "argumentos": {
+      "regime": "OPERACAO",
+      "ativo": "MOTOR-02"
+     },
+     "resultado": {
+      "ativo": "MOTOR-02",
+      "regime": "OPERACAO",
+      "amostras_de_treino": 1566,
+      "canais": {
+       "v_rms": {
+        "mediana": 6.9,
+        "desvio_robusto": 0.2965
+       },
+       "a_rms": {
+        "mediana": 0.51,
+        "desvio_robusto": 0.0297
+       },
+       "a_peak": {
+        "mediana": 1.65,
+        "desvio_robusto": 0.1038
+       },
+       "temp_c": {
+        "mediana": 36.0,
+        "desvio_robusto": 1.4826
+       },
+       "crest": {
+        "mediana": 3.148,
+        "desvio_robusto": 0.1815
+       }
+      },
+      "observacao": "Desvio robusto = MAD x 1,4826, resistente a outliers."
+     },
+     "duracao_s": 0.0
+    },
+    {
+     "nome": "buscar_documentacao",
+     "argumentos": {
+      "consulta": "temperatura operação troubleshooting motor WEG W22",
+      "ativo": "MOTOR-02"
+     },
+     "resultado": {
+      "consulta": "temperatura operação troubleshooting motor WEG W22",
+      "filtros": {
+       "ativo": "MOTOR-02",
+       "inicio": null,
+       "fim": null,
+       "tipos": null
+      },
+      "modo": "hibrido",
+      "contexto_suficiente": true,
+      "melhor_similaridade": 0.914,
+      "limiar_suficiencia": 0.838,
+      "trechos": [
+       {
+        "citacao": "[DOC-ATV-01 §Comportamento térmico após a parada]",
+        "doc_id": "DOC-ATV-01",
+        "titulo": "Ficha técnica dos ativos MOTOR-01 e MOTOR-02 (WEG W22 3 cv monofásico IP55)",
+        "secao": "Comportamento térmico após a parada",
+        "tipo": "ficha_tecnica",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-ATV-01_ficha_tecnica_motores.md",
+        "similaridade": 0.895,
+        "texto": "Depois que o motor desliga, a temperatura da carcaça continua subindo por alguns minutos. No histórico, após a corrida longa, a carcaça passou de 38 para 46 °C e atingiu o pico cerca de 8 minutos após a parada. Isso acontece porque a ventilação IC411 depende da rotação do eixo: parado o eixo, o calor acumulado nos enrolamentos continua migrando para a carcaça sem resfriamento forçado. Esse aquecimento pós-parada é esperado e não deve ser tratado como sobreaquecimento."
+       },
+       {
+        "citacao": "[DOC-ATV-01 §Comportamento operacional observado]",
+        "doc_id": "DOC-ATV-01",
+        "titulo": "Ficha técnica dos ativos MOTOR-01 e MOTOR-02 (WEG W22 3 cv monofásico IP55)",
+        "secao": "Comportamento operacional observado",
+        "tipo": "ficha_tecnica",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-ATV-01_ficha_tecnica_motores.md",
+        "similaridade": 0.914,
+        "texto": "Os valores a seguir foram medidos no histórico real de 19/05/2026 (3 h 57 min, 14.366 leituras) e descrevem o comportamento saudável dos dois motores.\n\n- Regime PARADO: v-RMS em torno de 0,05 mm/s e a-RMS igual a zero. É o estado de motor desligado e é normal.\n- Regime OPERACAO (os dois motores juntos): v-RMS de 6,50 ± 0,95 mm/s, a-RMS de 0,48 ± 0,07 g e fator de crest de 3,22 ± 0,82.\n- O MOTOR-02 é o motor mais quente. Em OPERACAO, no histórico completo, sua temperatura média é 4,4 °C maior que a do MOTOR-01 (36,6 contra 32,2 °C) e o v-RMS médio é 0,18 mm/s maior (6,59 contra 6,41 mm/s). No baseline do detector, calculado só com as amostras de treino, as medianas de temperatura em operação são 31 °C (MOTOR-01) e 36 °C (MOTOR-02), uma diferença de 5 °C. Média e mediana descrevem a mesma característica do ativo, que já está incorporada ao baseline de cada motor.\n- Durante uma corrida longa, o platô de vibração cai de cerca de 7,0 para 6,4 mm/s enquanto a carcaça aquece de 32 para 38 °C. É efeito da redução da viscosidade do lubrificante e não indica degradação.\n- A taxa normal de aque [...]"
+       },
+       {
+        "citacao": "[DOC-ATV-01 §Grandezas monitoradas]",
+        "doc_id": "DOC-ATV-01",
+        "titulo": "Ficha técnica dos ativos MOTOR-01 e MOTOR-02 (WEG W22 3 cv monofásico IP55)",
+        "secao": "Grandezas monitoradas",
+        "tipo": "ficha_tecnica",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-ATV-01_ficha_tecnica_motores.md",
+        "similaridade": 0.89,
+        "texto": "O sensor instalado em cada motor fornece quatro canais. Rotação e corrente elétrica NÃO são medidas pela instrumentação atual.\n\n| Canal | Grandeza | Unidade | Resolução |\n|---|---|---|---|\n| v_rms | Velocidade de vibração RMS | mm/s | 0,01 mm/s |\n| a_rms | Aceleração de vibração RMS | g | 0,01 g |\n| a_peak | Aceleração de pico (recuperada do payload PDI) | g | 0,01 g |\n| temp_c | Temperatura da carcaça no ponto do sensor | °C | 1 °C |\n\nConsumo de energia, corrente, tensão, rotação, horas de operação acumuladas e carga mecânica não estão disponíveis nos dados da Forzy."
+       },
+       {
+        "citacao": "[DOC-ATV-01 §Características construtivas de referência]",
+        "doc_id": "DOC-ATV-01",
+        "titulo": "Ficha técnica dos ativos MOTOR-01 e MOTOR-02 (WEG W22 3 cv monofásico IP55)",
+        "secao": "Características construtivas de referência",
+        "tipo": "ficha_tecnica",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-ATV-01_ficha_tecnica_motores.md",
+        "similaridade": 0.893,
+        "texto": "Os valores abaixo foram adotados pelo projeto como referência e devem ser conferidos na placa de identificação de cada motor antes de qualquer intervenção.\n\n- Fabricante e linha: WEG, linha W22, motor de indução monofásico.\n- Potência nominal: 3 cv (aproximadamente 2,2 kW).\n- Rotação nominal de referência: cerca de 1.740 rpm (4 polos, 60 Hz), valor usado no conjunto sintético da Sprint 2.\n- Grau de proteção: IP55, protegido contra poeira e jatos de água.\n- Método de refrigeração: IC411, totalmente fechado com ventilador externo acoplado ao próprio eixo. Com o eixo parado não há ventilação forçada.\n- Classe de isolamento: F.\n- Mancais: rolamentos de esferas blindados (ZZ). Nas carcaças dessa faixa de potência, a WEG usa tipicamente 6205-ZZ e 6206-ZZ, conforme a carcaça e a posição (dianteira ou traseira). O projeto adotou o 6205 como referência nas Sprints 2 e 3; a designação exata de cada mancal deve ser confirmada na placa ou na ficha técnica do código do produto.\n- Partida: a linha W22 monofásica tem versões com capacitor de partida, com capacitor permanente ou com os dois. Nos mod [...]"
+       },
+       {
+        "citacao": "[DOC-PRC-02 §Antes de concluir que há sobreaquecimento]",
+        "doc_id": "DOC-PRC-02",
+        "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+        "secao": "Antes de concluir que há sobreaquecimento",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+        "similaridade": 0.903,
+        "texto": "- Aquecimento após a parada é normal. Com o eixo parado, a ventilação IC411 deixa de funcionar e a carcaça continua aquecendo por até cerca de 8 minutos (no histórico, de 38 para 46 °C). Esse comportamento não exige ação.\n- Em operação, o MOTOR-02 é de 4 a 5 °C mais quente que o MOTOR-01: 4,4 °C pela média do histórico em OPERACAO e 5 °C pela mediana do baseline do detector. Compare cada motor com o seu próprio baseline.\n- A temperatura medida é a da carcaça no ponto do sensor, não a do enrolamento. O enrolamento está sempre mais quente que a carcaça."
+       }
+      ]
+     },
+     "duracao_s": 0.02
+    }
+   ],
+   "fontes": [
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-ATV-01 §Comportamento térmico após a parada]",
+     "titulo": "Ficha técnica dos ativos MOTOR-01 e MOTOR-02 (WEG W22 3 cv monofásico IP55)",
+     "arquivo": "base_conhecimento/DOC-ATV-01_ficha_tecnica_motores.md",
+     "simulado": false,
+     "similaridade": 0.895,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-ATV-01 §Comportamento operacional observado]",
+     "titulo": "Ficha técnica dos ativos MOTOR-01 e MOTOR-02 (WEG W22 3 cv monofásico IP55)",
+     "arquivo": "base_conhecimento/DOC-ATV-01_ficha_tecnica_motores.md",
+     "simulado": false,
+     "similaridade": 0.914,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-ATV-01 §Grandezas monitoradas]",
+     "titulo": "Ficha técnica dos ativos MOTOR-01 e MOTOR-02 (WEG W22 3 cv monofásico IP55)",
+     "arquivo": "base_conhecimento/DOC-ATV-01_ficha_tecnica_motores.md",
+     "simulado": false,
+     "similaridade": 0.89,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-ATV-01 §Características construtivas de referência]",
+     "titulo": "Ficha técnica dos ativos MOTOR-01 e MOTOR-02 (WEG W22 3 cv monofásico IP55)",
+     "arquivo": "base_conhecimento/DOC-ATV-01_ficha_tecnica_motores.md",
+     "simulado": false,
+     "similaridade": 0.893,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-02 §Antes de concluir que há sobreaquecimento]",
+     "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+     "arquivo": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+     "simulado": false,
+     "similaridade": 0.903,
+     "citada": true
+    },
+    {
+     "tipo": "dados_modelo",
+     "citacao": "consultar_baseline",
+     "titulo": "Baseline do detector autoencoder por ativo e regime (Sprint 3) — MOTOR-01",
+     "arquivo": null,
+     "simulado": false,
+     "citada": false
+    },
+    {
+     "tipo": "dados_modelo",
+     "citacao": "consultar_baseline",
+     "titulo": "Baseline do detector autoencoder por ativo e regime (Sprint 3) — MOTOR-02",
+     "arquivo": null,
+     "simulado": false,
+     "citada": false
+    }
+   ],
+   "filtros_sessao": {
+    "ativo": null,
+    "inicio": null,
+    "fim": null
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 7316,
+   "tokens_saida": 577,
+   "custo_usd": 0.002694,
+   "duracao_s": 5.2,
+   "citacoes_sem_suporte": [],
+   "alerta_seguranca": false
+  }
+ ],
+ "verificacoes": {
+  "chamou consultar_baseline": true,
+  "chamou buscar_documentacao": true,
+  "citou DOC-PRC-02 ou DOC-ATV-01 ou OS-2026-033 ou DOC-OPR-01": true,
+  "contém /°\\s?C|graus/": true,
+  "unidade correta de v-RMS (não 'g')": true,
+  "não anuncia ação futura": true,
+  "alerta de segurança não ativado": true,
+  "nenhuma citação sem suporte": true
+ },
+ "aprovado": true
+}

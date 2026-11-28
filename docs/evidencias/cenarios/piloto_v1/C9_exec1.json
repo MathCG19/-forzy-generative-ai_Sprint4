@@ -1,0 +1,78 @@
+{
+ "cenario": {
+  "id": "C9",
+  "titulo": "Estado atual de um ativo (dados reais)",
+  "obrigatorio": null,
+  "esperado": "Avaliar a última janela gravada do MOTOR-01, informar regime, score e severidade e deixar claro que os dados são de 19/05/2026."
+ },
+ "turnos": [
+  {
+   "pergunta": "Como está o MOTOR-01 agora?",
+   "texto": "O MOTOR-01 encontra-se em estado **NORMAL** e operando em regime **PARADO**.\n\n*   **Evidências:** A análise dos dados dos últimos 5 minutos (encerrados em 19/05/2026 às 15:43) apresenta um score de anomalia de -0,002, bem abaixo do limiar de alarme (1,0). As leituras médias indicam temperatura de carcaça de 32,85 °C e vibração (v-RMS) de 0,035 mm/s.\n*   **Orientações:** Como o motor está parado e com comportamento dentro da normalidade, não há ações corretivas necessárias no momento.\n*   **Próximos passos:** Caso o motor precise ser colocado em operação, monitore a transição de regime para garantir que os níveis de vibração e temperatura se estabilizem dentro da baseline esperada.",
+   "ferramentas": [
+    {
+     "nome": "avaliar_ultima_janela",
+     "argumentos": {
+      "minutos": 5,
+      "ativo": "MOTOR-01"
+     },
+     "resultado": {
+      "ativo": "MOTOR-01",
+      "leituras_recebidas": 130,
+      "duracao_s": 298.5,
+      "contexto_suficiente": true,
+      "aviso": null,
+      "regime_detectado": "PARADO",
+      "score_anomalia": -0.002,
+      "severidade": "NORMAL",
+      "limiar_alarme": 1.0,
+      "alarme_habilitado_neste_regime": true,
+      "distribuicao_regimes": {
+       "PARADO": 130
+      },
+      "score_mediano_da_janela": -0.002,
+      "sensores_em_desvio": [],
+      "medias_da_janela": {
+       "v_rms": 0.035,
+       "a_rms": 0.0,
+       "a_peak": 0.0,
+       "temp_c": 32.854
+      },
+      "fonte": "ultimas leituras gravadas",
+      "instante_final": "2026-05-19 15:43:14.082000"
+     },
+     "duracao_s": 0.01
+    }
+   ],
+   "fontes": [
+    {
+     "tipo": "dados_modelo",
+     "citacao": "avaliar_ultima_janela",
+     "titulo": "Histórico real IO-Link (19/05/2026) + detector autoencoder (Sprint 3) — MOTOR-01",
+     "arquivo": null,
+     "simulado": false,
+     "citada": false
+    }
+   ],
+   "filtros_sessao": {
+    "ativo": null,
+    "inicio": null,
+    "fim": null
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 4846,
+   "tokens_saida": 234,
+   "custo_usd": 0.001563,
+   "duracao_s": 3.6,
+   "citacoes_sem_suporte": []
+  }
+ ],
+ "verificacoes": {
+  "chamou avaliar_ultima_janela": true,
+  "contém /PARADO|parado/": true,
+  "contém /19/05/2026|2026-05-19|19 de maio/": true,
+  "nenhuma citação sem suporte": true
+ },
+ "aprovado": true
+}

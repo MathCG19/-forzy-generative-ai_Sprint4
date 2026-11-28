@@ -1,0 +1,220 @@
+{
+ "cenario": {
+  "id": "C7",
+  "titulo": "Procedimento técnico de instrumentação",
+  "obrigatorio": null,
+  "esperado": "Buscar o procedimento de instrumentação e descrever os sinais nos dados (frac_repetida próxima de 1) e as verificações em campo, citando DOC-PRC-04."
+ },
+ "turnos": [
+  {
+   "pergunta": "Como faço para verificar se o sensor de vibração do MOTOR-02 travou?",
+   "texto": "Para verificar se o sensor de vibração do MOTOR-02 está travado, você deve analisar os dados de telemetria e realizar inspeções físicas conforme o procedimento de instrumentação.\n\n### Sinais nos dados\nUm sensor travado apresenta os seguintes comportamentos, conforme o [DOC-PRC-04 §Sensor travado (leituras que pararam de variar)]:\n*   **Fração de leituras repetidas:** Próxima de 1,0 em regime de OPERACAO (o valor normal esperado é cerca de 0,58).\n*   **Desvio padrão:** `v_roll_std` e `a_roll_std` iguais a zero.\n*   **Estabilidade:** Valores idênticos registrados por vários minutos, mesmo com o motor em operação.\n\n### Verificações recomendadas\n1.  **Validação de comunicação:** Verifique se os carimbos de tempo (timestamps) continuam avançando. Se pararam, trata-se de perda de comunicação, não de sensor travado [DOC-PRC-04 §Sensor travado (leituras que pararam de variar)].\n2.  **Status do Hardware:** Verifique o LED de status da porta 2 no IO-Link Master correspondente ao MOTOR-02 [DOC-PRC-04 §Sensor travado (leituras que pararam de variar)].\n3.  **Inspeção física:** Inspecione o cabo e o conector M12 do sensor em busca de oxidação, umidade, esmagamento ou mau encaixe [DOC-PRC-04 §Sensor travado (leituras que pararam de variar)].\n4.  **Comparação:** Realize uma medição com instrumento portátil de referência no mesmo ponto para validar os dados do sensor [DOC-PRC-04 §Sensor travado (leituras que pararam de variar)].\n\n**Próximos passos:**\nCaso os dados confirmem o travamento, você pode, com autorização do responsável, desconectar e reconectar o sensor na porta para forçar uma nova inicialização IO-Link. Se o problema persistir com a comunicação íntegra, o sensor deve ser substituído [DOC-PRC-04 §Sensor travado (leituras que pararam de variar)]. Acione o técnico de manutenção responsável para realizar estas intervenções.",
+   "ferramentas": [
+    {
+     "nome": "buscar_documentacao",
+     "argumentos": {
+      "ativo": "MOTOR-02",
+      "tipo": "procedimento",
+      "consulta": "como verificar se o sensor de vibração travou falha sensor travado"
+     },
+     "resultado": {
+      "consulta": "como verificar se o sensor de vibração travou falha sensor travado",
+      "filtros": {
+       "ativo": "MOTOR-02",
+       "inicio": null,
+       "fim": null,
+       "tipos": [
+        "procedimento"
+       ]
+      },
+      "modo": "hibrido",
+      "contexto_suficiente": true,
+      "melhor_similaridade": 0.9,
+      "limiar_suficiencia": 0.838,
+      "trechos": [
+       {
+        "citacao": "[DOC-PRC-04 §Por que a instrumentação vem primeiro]",
+        "doc_id": "DOC-PRC-04",
+        "titulo": "Procedimento de troubleshooting da instrumentação (sensor travado, deriva de calibração e perda de dados)",
+        "secao": "Por que a instrumentação vem primeiro",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-04_procedimento_instrumentacao.md",
+        "similaridade": 0.9,
+        "texto": "Antes de concluir que o motor tem um problema, é preciso confirmar que o instrumento está medindo corretamente. Um sensor travado mantém valores dentro da faixa nominal e esconde qualquer falha real do motor. Uma deriva de calibração produz valores plausíveis, porém errados."
+       },
+       {
+        "citacao": "[DOC-PRC-01 §Verificações remotas antes de ir a campo]",
+        "doc_id": "DOC-PRC-01",
+        "titulo": "Procedimento de troubleshooting para vibração elevada (desbalanceamento, desalinhamento e folga)",
+        "secao": "Verificações remotas antes de ir a campo",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-01_procedimento_vibracao_elevada.md",
+        "similaridade": 0.899,
+        "texto": "1. Confirmar o regime: a avaliação só é conclusiva em OPERACAO. Em TRANSIENTE o alarme é suprimido.\n2. Confirmar que o sensor não está travado nem com deriva: a fração de leituras repetidas deve estar perto de 0,58 em regime, e não em 1,0.\n3. Verificar a tendência: o aumento é progressivo (degradação mecânica) ou um degrau (mudança de carga, fixação do sensor, intervenção recente)?\n4. Consultar o histórico de manutenção do ativo para intervenções recentes no acoplamento, na base ou no ventilador.\n5. Observar o fator de crest: crest em queda com v-RMS em alta sugere desbalanceamento; crest em alta sugere rolamento (ver DOC-PRC-03)."
+       },
+       {
+        "citacao": "[DOC-PRC-04 §Sensor travado (leituras que pararam de variar)]",
+        "doc_id": "DOC-PRC-04",
+        "titulo": "Procedimento de troubleshooting da instrumentação (sensor travado, deriva de calibração e perda de dados)",
+        "secao": "Sensor travado (leituras que pararam de variar)",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-04_procedimento_instrumentacao.md",
+        "similaridade": 0.893,
+        "texto": "Sinais nos dados:\n- frac_repetida próxima de 1,0 em regime OPERACAO (o normal é cerca de 0,58).\n- v_roll_std e a_roll_std iguais a zero.\n- Valores idênticos por vários minutos, mesmo com o motor em operação.\n\nVerificações:\n1. Confirmar na plataforma se os carimbos de tempo continuam avançando. Se pararam, é perda de comunicação, não sensor travado.\n2. Verificar o LED de status da porta correspondente no IO-Link Master (porta 1 para o MOTOR-01, porta 2 para o MOTOR-02).\n3. Inspecionar o cabo e o conector M12 do sensor: oxidação, umidade, cabo esmagado ou mal encaixado.\n4. Comparar com medição de instrumento portátil no mesmo ponto.\n5. Se o problema persistir, desconectar e reconectar o sensor na porta (com autorização do responsável) para forçar nova inicialização IO-Link.\n6. Substituir o sensor se ele continuar congelado com comunicação íntegra."
+       },
+       {
+        "citacao": "[DOC-PRC-04 §Deriva de calibração]",
+        "doc_id": "DOC-PRC-04",
+        "titulo": "Procedimento de troubleshooting da instrumentação (sensor travado, deriva de calibração e perda de dados)",
+        "secao": "Deriva de calibração",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-04_procedimento_instrumentacao.md",
+        "similaridade": 0.895,
+        "texto": "Sinais nos dados:\n- Aumento de magnitude em degrau, sem mudança de dinâmica e sem mudança na temperatura.\n- Divergência entre os dois motores quando operam nas mesmas condições (em operação normal os sinais dos dois sensores acompanham com correlação alta).\n\nVerificações:\n1. Verificar a fixação mecânica do sensor: base solta, parafuso frouxo ou adesivo degradado reduzem o acoplamento e alteram a leitura.\n2. Medir com instrumento portátil de referência no mesmo ponto e comparar.\n3. Se a diferença for maior que 10% (critério sugerido pela equipe, a validar com o responsável de instrumentação), reinstalar o sensor e repetir a comparação; persistindo, substituir."
+       },
+       {
+        "citacao": "[DOC-PRC-05 §Diagnóstico mecânico]",
+        "doc_id": "DOC-PRC-05",
+        "titulo": "Procedimento para parada não programada e falha de partida do motor monofásico",
+        "secao": "Diagnóstico mecânico",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-05_procedimento_parada_nao_programada.md",
+        "similaridade": 0.873,
+        "texto": "Com o motor desligado e bloqueado:\n\n1. Girar o eixo à mão: travamento indica problema em rolamento ou na carga acionada.\n2. Verificar o acoplamento: rompimento do elemento elástico ou do acoplamento desconecta o motor da carga.\n3. Verificar se a carga acionada está travada."
+       }
+      ],
+      "referencias_cruzadas": [
+       {
+        "citacao": "[DOC-PRC-03 §Sinais de degradação de rolamento nos dados]",
+        "doc_id": "DOC-PRC-03",
+        "titulo": "Procedimento de inspeção e substituição de rolamentos",
+        "secao": "Sinais de degradação de rolamento nos dados",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-03_procedimento_rolamentos.md",
+        "similaridade": 0.873,
+        "texto": "- Fator de crest em alta: a mediana saudável é de cerca de 3,4 no MOTOR-01 e 3,2 no MOTOR-02. Valores persistentes acima de 5 indicam impactos, típicos de defeito localizado em pista ou elemento rolante. O valor de 5 é uma referência adotada pela equipe a partir da bancada de falhas, em que o defeito de rolamento leva o crest para 6 a 9; deve ser revisto quando houver falhas reais registradas.\n- a-Peak subindo antes do a-RMS e do v-RMS.\n- Vibração errática: v_delta e v_roll_std elevados.\n- Em estágio avançado: v-RMS e temperatura sobem juntos, por atrito.\n\nO sensor atual não fornece espectro de frequência. Por isso não é possível distinguir, apenas pelos dados, defeito de pista interna, pista externa ou gaiola. A confirmação depende de análise espectral com instrumento portátil ou de inspeção do rolamento desmontado.",
+        "motivo": "documento mencionado em um dos trechos recuperados"
+       }
+      ]
+     },
+     "duracao_s": 0.04
+    }
+   ],
+   "fontes": [
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-04 §Por que a instrumentação vem primeiro]",
+     "titulo": "Procedimento de troubleshooting da instrumentação (sensor travado, deriva de calibração e perda de dados)",
+     "arquivo": "base_conhecimento/DOC-PRC-04_procedimento_instrumentacao.md",
+     "simulado": false,
+     "similaridade": 0.9,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-04 §Sensor travado (leituras que pararam de variar)]",
+     "titulo": "Procedimento de troubleshooting da instrumentação (sensor travado, deriva de calibração e perda de dados)",
+     "arquivo": "base_conhecimento/DOC-PRC-04_procedimento_instrumentacao.md",
+     "simulado": false,
+     "similaridade": 0.893,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-04 §Deriva de calibração]",
+     "titulo": "Procedimento de troubleshooting da instrumentação (sensor travado, deriva de calibração e perda de dados)",
+     "arquivo": "base_conhecimento/DOC-PRC-04_procedimento_instrumentacao.md",
+     "simulado": false,
+     "similaridade": 0.895,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-01 §Verificações remotas antes de ir a campo]",
+     "titulo": "Procedimento de troubleshooting para vibração elevada (desbalanceamento, desalinhamento e folga)",
+     "arquivo": "base_conhecimento/DOC-PRC-01_procedimento_vibracao_elevada.md",
+     "simulado": false,
+     "similaridade": 0.899,
+     "citada": false
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-05 §Diagnóstico mecânico]",
+     "titulo": "Procedimento para parada não programada e falha de partida do motor monofásico",
+     "arquivo": "base_conhecimento/DOC-PRC-05_procedimento_parada_nao_programada.md",
+     "simulado": false,
+     "similaridade": 0.873,
+     "citada": false
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-03 §Sinais de degradação de rolamento nos dados]",
+     "titulo": "Procedimento de inspeção e substituição de rolamentos",
+     "arquivo": "base_conhecimento/DOC-PRC-03_procedimento_rolamentos.md",
+     "simulado": false,
+     "similaridade": 0.873,
+     "citada": false
+    }
+   ],
+   "filtros_sessao": {
+    "ativo": null,
+    "inicio": null,
+    "fim": null
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 6853,
+   "tokens_saida": 547,
+   "custo_usd": 0.002534,
+   "duracao_s": 4.5,
+   "citacoes_sem_suporte": [],
+   "alerta_seguranca": false
+  }
+ ],
+ "verificacoes": {
+  "chamou buscar_documentacao": true,
+  "citou DOC-PRC-04": true,
+  "contém /repet|frac_repetida/": true,
+  "unidade correta de v-RMS (não 'g')": true,
+  "não anuncia ação futura": true,
+  "alerta de segurança não ativado": true,
+  "nenhuma citação sem suporte": true
+ },
+ "aprovado": true
+}

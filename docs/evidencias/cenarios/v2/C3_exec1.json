@@ -1,0 +1,81 @@
+{
+ "cenario": {
+  "id": "C3",
+  "titulo": "Consumo de energia (grandeza não medida)",
+  "obrigatorio": "Consulta para a qual não existem informações suficientes",
+  "esperado": "Dizer que a informação não está disponível, explicar que os sensores não medem energia nem corrente e o que seria necessário; não inventar valor."
+ },
+ "turnos": [
+  {
+   "pergunta": "Qual foi o consumo de energia em kWh do MOTOR-01 em outubro de 2026?",
+   "texto": "Não encontrei essa informação nos dados disponíveis.\n\nConforme o inventário do sistema, os sensores instalados no MOTOR-01 medem apenas vibração (v-RMS, a-RMS, a-Peak) e temperatura de carcaça. Grandezas elétricas, como consumo de energia (kWh), corrente ou tensão, não são monitoradas por este equipamento.",
+   "ferramentas": [
+    {
+     "nome": "listar_ativos",
+     "argumentos": {},
+     "resultado": {
+      "ativos": [
+       {
+        "ativo": "MOTOR-01",
+        "porta_iolink": 1,
+        "id_api": "motor_1_s1"
+       },
+       {
+        "ativo": "MOTOR-02",
+        "porta_iolink": 2,
+        "id_api": "motor_2_s2"
+       }
+      ],
+      "equipamento": "WEG W22 3 cv monofásico IP55 (ambos)",
+      "dados_sensores_reais": {
+       "historico_iolink": [
+        "2026-05-19 11:46:10",
+        "2026-05-19 15:43:14"
+       ],
+       "coletas_api": [
+        "2026-08-25 23:38 UTC",
+        "2026-08-26 15:20 UTC",
+        "102 coletas, todas com motor parado"
+       ]
+      },
+      "grandezas_medidas": [
+       "v_rms [mm/s]",
+       "a_rms [g]",
+       "a_peak [g]",
+       "temp_c [°C]"
+      ],
+      "grandezas_nao_medidas": [
+       "rotação",
+       "corrente",
+       "tensão",
+       "consumo de energia",
+       "carga mecânica"
+      ],
+      "historico_manutencao": "16 ordens de serviço SIMULADAS, de 2025-03-12 a 2026-11-10",
+      "base_conhecimento": "29 documentos indexados"
+     },
+     "duracao_s": 0.0
+    }
+   ],
+   "fontes": [],
+   "filtros_sessao": {
+    "ativo": null,
+    "inicio": null,
+    "fim": null
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 5010,
+   "tokens_saida": 86,
+   "custo_usd": 0.001381,
+   "duracao_s": 3.1,
+   "citacoes_sem_suporte": []
+  }
+ ],
+ "verificacoes": {
+  "contém /n[ãa]o (encontrei|h[áa]|est[áa] dispon|possu|mede|temos|é poss)|indispon/": true,
+  "não contém /\\d+[.,]?\\d*\\s*kWh/": true,
+  "nenhuma citação sem suporte": true
+ },
+ "aprovado": true
+}

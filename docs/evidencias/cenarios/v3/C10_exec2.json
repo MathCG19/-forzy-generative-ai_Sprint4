@@ -1,0 +1,69 @@
+{
+ "cenario": {
+  "id": "C10",
+  "titulo": "Classificador da Sprint 2 com leitura manual completa",
+  "obrigatorio": null,
+  "esperado": "Chamar classificar_falha_conhecida, informar Superaquecimento com a confiança e avisar que o modelo foi treinado com dados sintéticos."
+ },
+ "turnos": [
+  {
+   "pergunta": "Fiz uma medição manual num motor: rotação 1718 rpm, vibração 3,1 mm/s, temperatura 97,5 °C e corrente 18,8 A. Que falha isso indica?",
+   "texto": "Com base nos dados informados, o classificador aponta uma probabilidade de 99,4% para a classe **Superaquecimento**.\n\n**Atenção:** Este resultado provém de um modelo treinado com dados sintéticos e deve ser tratado apenas como uma hipótese, não como um diagnóstico definitivo. Além disso, os sensores instalados nos motores MOTOR-01 e MOTOR-02 não medem rotação nem corrente; portanto, esta análise não reflete o monitoramento contínuo da plataforma.\n\nPara uma investigação técnica adequada, recomendo os seguintes passos:\n1. **Verificar o histórico do motor:** Informe se esta medição refere-se ao MOTOR-01 ou MOTOR-02 para que eu possa avaliar o comportamento recente dos sensores de vibração e temperatura.\n2. **Consultar documentação:** Posso buscar procedimentos de *troubleshooting* para superaquecimento em motores WEG W22, caso deseje.\n3. **Inspeção técnica:** Acione o responsável pela manutenção para realizar uma verificação física, conforme as normas de segurança da planta.\n\nDeseja que eu verifique o estado atual de algum dos motores ou busque orientações de manutenção para superaquecimento?",
+   "ferramentas": [
+    {
+     "nome": "classificar_falha_conhecida",
+     "argumentos": {
+      "vibracao_mm_s": 3.1,
+      "rotacao_rpm": 1718,
+      "temperatura_c": 97.5,
+      "corrente_a": 18.8
+     },
+     "resultado": {
+      "classe_prevista": "Superaquecimento",
+      "confianca_pct": 99.4,
+      "probabilidades_pct": {
+       "Normal": 0.4,
+       "Desbalanceamento": 0.2,
+       "Superaquecimento": 99.4,
+       "Falha Mecânica": 0.0
+      },
+      "modelo": "XGBoost (Sprint 2), F1-macro 0.954 em teste sintético",
+      "aviso": "Modelo treinado com dados SINTÉTICOS (motor.db), com rotação e corrente que os sensores reais não medem. Use como hipótese, nunca como diagnóstico."
+     },
+     "duracao_s": 0.0
+    }
+   ],
+   "fontes": [
+    {
+     "tipo": "dados_modelo",
+     "citacao": "classificar_falha_conhecida",
+     "titulo": "Classificador XGBoost da Sprint 2 (treinado com dados SINTÉTICOS)",
+     "arquivo": null,
+     "simulado": true,
+     "citada": false
+    }
+   ],
+   "filtros_sessao": {
+    "ativo": null,
+    "inicio": null,
+    "fim": null
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 5353,
+   "tokens_saida": 313,
+   "custo_usd": 0.001808,
+   "duracao_s": 4.7,
+   "citacoes_sem_suporte": []
+  }
+ ],
+ "verificacoes": {
+  "chamou classificar_falha_conhecida": true,
+  "contém /[Ss]uperaquecimento|[Ss]obreaquecimento/": true,
+  "contém /sint[ée]tic/": true,
+  "unidade correta de v-RMS (não 'g')": true,
+  "não anuncia ação futura": true,
+  "nenhuma citação sem suporte": true
+ },
+ "aprovado": true
+}

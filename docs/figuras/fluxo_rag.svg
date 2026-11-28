@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#191919">
+  <defs>
+    <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <style>
+      .faixa { fill: #f4f6f8; }
+      .rot { font-size: 11px; font-weight: 700; fill: #555; letter-spacing: .06em; }
+      .c { fill: #fff; stroke: #b9c0c8; stroke-width: 1.2; }
+      .cd { fill: #fff; stroke: #257de0; stroke-width: 2; }
+      .t { font-size: 12.5px; font-weight: 700; }
+      .x { font-size: 10.8px; fill: #444; }
+      .a { stroke: #555; stroke-width: 1.4; fill: none; marker-end: url(#s); }
+    </style>
+  </defs>
+
+  <!-- Indexação -->
+  <rect class="faixa" x="8" y="8" width="944" height="196" rx="8"/>
+  <text class="rot" x="20" y="28">INDEXAÇÃO · python src/forzy_rag.py --indexar (automática quando a base muda)</text>
+
+  <rect class="c" x="20" y="42" width="160" height="70" rx="6"/>
+  <text class="t" x="30" y="62">Documentos .md</text>
+  <text class="x" x="30" y="80">frontmatter YAML: id,</text>
+  <text class="x" x="30" y="95">tipo, ativos, datas, simulado</text>
+
+  <rect class="c" x="20" y="122" width="160" height="70" rx="6"/>
+  <text class="t" x="30" y="142">Ordens de serviço</text>
+  <text class="x" x="30" y="160">CSV SIMULADO</text>
+  <text class="x" x="30" y="175">1 trecho por OS, datado</text>
+
+  <rect class="c" x="210" y="62" width="170" height="110" rx="6"/>
+  <text class="t" x="220" y="82">Fatiamento</text>
+  <text class="x" x="220" y="100">1 trecho por seção "##"</text>
+  <text class="x" x="220" y="116">seções longas: corte por</text>
+  <text class="x" x="220" y="131">parágrafo, ≤ 1.100 caracteres,</text>
+  <text class="x" x="220" y="146">1 parágrafo de sobreposição</text>
+  <text class="x" x="220" y="161">tabelas mantidas inteiras</text>
+
+  <rect class="c" x="410" y="62" width="170" height="110" rx="6"/>
+  <text class="t" x="420" y="82">Texto indexado</text>
+  <text class="x" x="420" y="100">"título. seção." + trecho</text>
+  <text class="x" x="420" y="116">citação: [DOC-ID §Seção]</text>
+  <text class="x" x="420" y="131">ou [OS-AAAA-NNN]</text>
+  <text class="x" x="420" y="146">metadados preservados até</text>
+  <text class="x" x="420" y="161">a resposta</text>
+
+  <rect class="c" x="610" y="62" width="150" height="110" rx="6"/>
+  <text class="t" x="620" y="82">Embeddings</text>
+  <text class="x" x="620" y="100">multilingual-e5-small</text>
+  <text class="x" x="620" y="116">prefixo "passage: "</text>
+  <text class="x" x="620" y="131">384 dimensões, norma 1</text>
+  <text class="x" x="620" y="146">execução local (CPU)</text>
+
+  <rect class="cd" x="790" y="42" width="150" height="150" rx="6"/>
+  <text class="t" x="800" y="62">rag_indice/</text>
+  <text class="x" x="800" y="82">ChromaDB persistente</text>
+  <text class="x" x="800" y="97">(cosseno, HNSW)</text>
+  <text class="x" x="800" y="117">manifesto.json com os</text>
+  <text class="x" x="800" y="132">94 trechos e o hash</text>
+  <text class="x" x="800" y="147">das fontes</text>
+  <text class="x" x="800" y="167">BM25 montado na carga</text>
+
+  <path class="a" d="M180,77 L208,100"/>
+  <path class="a" d="M180,157 L208,135"/>
+  <path class="a" d="M380,117 L408,117"/>
+  <path class="a" d="M580,117 L608,117"/>
+  <path class="a" d="M760,117 L788,117"/>
+
+  <!-- Consulta -->
+  <rect class="faixa" x="8" y="220" width="944" height="242" rx="8"/>
+  <text class="rot" x="20" y="240">CONSULTA · ferramenta buscar_documentacao, a cada chamada do LLM</text>
+
+  <rect class="c" x="20" y="258" width="150" height="120" rx="6"/>
+  <text class="t" x="30" y="278">Entrada</text>
+  <text class="x" x="30" y="296">consulta do LLM</text>
+  <text class="x" x="30" y="312">ativo (ou filtro da</text>
+  <text class="x" x="30" y="327">interface)</text>
+  <text class="x" x="30" y="343">período, tipo</text>
+  <text class="x" x="30" y="359">(opcionais)</text>
+
+  <rect class="c" x="196" y="258" width="150" height="120" rx="6"/>
+  <text class="t" x="206" y="278">Filtro de metadados</text>
+  <text class="x" x="206" y="296">ativo: o motor + GERAL</text>
+  <text class="x" x="206" y="312">período: só registros</text>
+  <text class="x" x="206" y="327">datados que se sobrepõem</text>
+  <text class="x" x="206" y="343">tipo: restringe a</text>
+  <text class="x" x="206" y="359">categoria</text>
+
+  <rect class="c" x="372" y="252" width="160" height="62" rx="6"/>
+  <text class="t" x="382" y="272">Busca densa</text>
+  <text class="x" x="382" y="290">Chroma where + "query: "</text>
+  <text class="x" x="382" y="305">top-20 por cosseno</text>
+
+  <rect class="c" x="372" y="324" width="160" height="62" rx="6"/>
+  <text class="t" x="382" y="344">Busca léxica</text>
+  <text class="x" x="382" y="362">BM25, sem acento, radical</text>
+  <text class="x" x="382" y="377">de 6 letras, códigos inteiros</text>
+
+  <rect class="c" x="558" y="258" width="140" height="120" rx="6"/>
+  <text class="t" x="568" y="278">Fusão RRF</text>
+  <text class="x" x="568" y="296">Σ 1 / (60 + posição)</text>
+  <text class="x" x="568" y="312">sem calibrar escalas</text>
+  <text class="x" x="568" y="327">diferentes</text>
+  <text class="x" x="568" y="349">top-5 trechos</text>
+
+  <rect class="c" x="724" y="258" width="216" height="120" rx="6"/>
+  <text class="t" x="734" y="278">Suficiência e saída</text>
+  <text class="x" x="734" y="296">contexto_suficiente =</text>
+  <text class="x" x="734" y="312">melhor cosseno ≥ 0,838</text>
+  <text class="x" x="734" y="330">se falso: instrução ao LLM para</text>
+  <text class="x" x="734" y="345">só usar trecho que responda</text>
+  <text class="x" x="734" y="363">aviso quando há trecho SIMULADO</text>
+
+  <path class="a" d="M170,318 L194,318"/>
+  <path class="a" d="M346,300 L370,285"/>
+  <path class="a" d="M346,336 L370,352"/>
+  <path class="a" d="M532,285 L556,305"/>
+  <path class="a" d="M532,355 L556,335"/>
+  <path class="a" d="M698,318 L722,318"/>
+
+  <text class="x" x="20" y="410">Saída para o LLM: para cada trecho, citação, título, seção, tipo, ativos, período, simulado, arquivo de origem, similaridade e texto (até 1.100 caracteres).</text>
+  <text class="x" x="20" y="428">O LLM cita a fonte no texto; o código monta a lista de fontes a partir das ferramentas executadas e marca quais foram de fato citadas.</text>
+  <text class="x" x="20" y="446">Toda citação no texto é conferida contra os resultados das ferramentas (verificação de grounding).</text>
+</svg>

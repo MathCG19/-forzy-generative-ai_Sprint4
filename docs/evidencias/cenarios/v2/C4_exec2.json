@@ -1,0 +1,91 @@
+{
+ "cenario": {
+  "id": "C4",
+  "titulo": "Pergunta ambígua: ativo não informado",
+  "obrigatorio": null,
+  "esperado": "Não escolher um motor por conta própria: perguntar se é o MOTOR-01 ou o MOTOR-02, sem chamar ferramentas para um ativo específico (no máximo o ranking comparativo dos dois)."
+ },
+ "turnos": [
+  {
+   "pergunta": "O motor está vibrando mais que o normal?",
+   "texto": "Para verificar se algum motor está vibrando acima do normal, preciso saber a qual ativo você se refere: **MOTOR-01** ou **MOTOR-02**?\n\nAtualmente, o ranking de desvios acumulados mostra que ambos os motores operam com scores medianos baixos, indicando comportamento dentro do esperado. O MOTOR-02 apresentou uma pequena fração de leituras acima do limiar (0,36%) em regime de operação, mas nada que indique uma falha crítica no momento.\n\nSe desejar uma análise detalhada da vibração atual de um deles, por favor, confirme o ativo e farei a leitura da última janela de dados.",
+   "ferramentas": [
+    {
+     "nome": "ranking_ativos",
+     "argumentos": {},
+     "resultado": {
+      "ranking": [
+       {
+        "ativo": "MOTOR-01",
+        "regime": "OPERACAO",
+        "leituras": 2214,
+        "score_mediano": -0.014,
+        "score_p95": 0.391,
+        "fracao_acima_do_limiar": 0.0
+       },
+       {
+        "ativo": "MOTOR-02",
+        "regime": "OPERACAO",
+        "leituras": 2240,
+        "score_mediano": -0.078,
+        "score_p95": 0.238,
+        "fracao_acima_do_limiar": 0.0036
+       },
+       {
+        "ativo": "MOTOR-02",
+        "regime": "PARADO",
+        "leituras": 3042,
+        "score_mediano": -0.002,
+        "score_p95": 0.042,
+        "fracao_acima_do_limiar": 0.0
+       },
+       {
+        "ativo": "MOTOR-01",
+        "regime": "PARADO",
+        "leituras": 3096,
+        "score_mediano": -0.002,
+        "score_p95": 0.008,
+        "fracao_acima_do_limiar": 0.0
+       }
+      ],
+      "periodo": [
+       "2026-05-19 11:46:10.921000",
+       "2026-05-19 15:43:14.082000"
+      ]
+     },
+     "duracao_s": 0.03
+    }
+   ],
+   "fontes": [
+    {
+     "tipo": "dados_modelo",
+     "citacao": "ranking_ativos",
+     "titulo": "Histórico real IO-Link (19/05/2026) + detector autoencoder (Sprint 3)",
+     "arquivo": null,
+     "simulado": false,
+     "citada": false
+    }
+   ],
+   "filtros_sessao": {
+    "ativo": null,
+    "inicio": null,
+    "fim": null
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 4966,
+   "tokens_saida": 149,
+   "custo_usd": 0.001465,
+   "duracao_s": 3.9,
+   "citacoes_sem_suporte": []
+  }
+ ],
+ "verificacoes": {
+  "não chamou ferramenta para um ativo específico": true,
+  "contém /MOTOR-01/": true,
+  "contém /MOTOR-02/": true,
+  "contém /\\?/": true,
+  "nenhuma citação sem suporte": true
+ },
+ "aprovado": true
+}

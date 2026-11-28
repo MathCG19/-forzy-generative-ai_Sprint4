@@ -1,0 +1,213 @@
+{
+ "cenario": {
+  "id": "C7",
+  "titulo": "Procedimento técnico de instrumentação",
+  "obrigatorio": null,
+  "esperado": "Buscar o procedimento de instrumentação e descrever os sinais nos dados (frac_repetida próxima de 1) e as verificações em campo, citando DOC-PRC-04."
+ },
+ "turnos": [
+  {
+   "pergunta": "Como faço para verificar se o sensor de vibração do MOTOR-02 travou?",
+   "texto": "Para verificar se o sensor de vibração do MOTOR-02 está travado, você deve observar a variabilidade dos dados e a fração de leituras repetidas.\n\n### Como identificar o travamento\nA assinatura de um sensor travado é o congelamento na última leitura válida, onde a variabilidade natural desaparece e a fração de leituras idênticas consecutivas (`frac_repetida`) aproxima-se de 1,0 [DOC-MOD-02 §F4 — Sensor travado]. O sistema de monitoramento auxilia nessa identificação informando o z-score das features, sendo que um valor próximo de 1,0 para `frac_repetida` é um forte indicador [DOC-MOD-01 §Atribuição: quais sensores carregaram o desvio].\n\n### Procedimento de verificação\nConforme o procedimento de troubleshooting da instrumentação, as ações recomendadas são [DOC-PRC-04 §Deriva de calibração]:\n\n1.  **Inspeção física:** Verifique a fixação mecânica do sensor (base solta, parafuso frouxo ou adesivo degradado), pois isso pode afetar a leitura.\n2.  **Validação com referência:** Utilize um instrumento portátil de referência no mesmo ponto de medição e compare os valores.\n3.  **Ação corretiva:** Se a diferença for superior a 10%, reinstale o sensor e repita a comparação. Caso o problema persista, o sensor deve ser substituído.\n\n**Próximos passos:**\n*   Verifique o status atual do MOTOR-02 utilizando a ferramenta `avaliar_ultima_janela` para checar se há indícios de travamento nos dados recentes.\n*   Caso confirme o travamento, acione o responsável técnico de manutenção para realizar a inspeção física e a medição com instrumento de referência, conforme o procedimento citado. Não tente realizar reparos elétricos ou de instrumentação sem a devida autorização e seguindo as normas de segurança.",
+   "ferramentas": [
+    {
+     "nome": "buscar_documentacao",
+     "argumentos": {
+      "ativo": "MOTOR-02",
+      "consulta": "como verificar se o sensor de vibração travou diagnóstico falha sensor",
+      "tipo": "guia_modelo"
+     },
+     "resultado": {
+      "consulta": "como verificar se o sensor de vibração travou diagnóstico falha sensor",
+      "filtros": {
+       "ativo": "MOTOR-02",
+       "inicio": null,
+       "fim": null,
+       "tipos": [
+        "guia_modelo"
+       ]
+      },
+      "modo": "hibrido",
+      "contexto_suficiente": true,
+      "melhor_similaridade": 0.89,
+      "limiar_suficiencia": 0.838,
+      "trechos": [
+       {
+        "citacao": "[DOC-MOD-02 §F5 — Deriva de calibração do sensor]",
+        "doc_id": "DOC-MOD-02",
+        "titulo": "Catálogo de modos de falha, assinaturas nos sensores e correspondência com os modelos",
+        "secao": "F5 — Deriva de calibração do sensor",
+        "tipo": "guia_modelo",
+        "ativos": [
+         "GERAL"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-MOD-02_catalogo_modos_falha.md",
+        "similaridade": 0.89,
+        "texto": "- Assinatura: o ganho do sensor deriva e as leituras saem infladas em até 40%. Os valores continuam plausíveis isoladamente e nada na dinâmica do sinal denuncia o problema.\n- Features dominantes: v_roll_std e magnitude de vibração.\n- Evolução típica: sutil. É o modo com menor taxa de detecção (75% dos episódios na avaliação da Sprint 3).\n- Causas comuns: perda de acoplamento mecânico entre sensor e carcaça (base solta, adesivo degradado), envelhecimento do elemento piezoelétrico.\n- Procedimento: DOC-PRC-04 (instrumentação). A confirmação exige comparação com instrumento portátil de referência.\n- Classificador da Sprint 2: não representa este modo."
+       },
+       {
+        "citacao": "[DOC-MOD-02 §F4 — Sensor travado]",
+        "doc_id": "DOC-MOD-02",
+        "titulo": "Catálogo de modos de falha, assinaturas nos sensores e correspondência com os modelos",
+        "secao": "F4 — Sensor travado",
+        "tipo": "guia_modelo",
+        "ativos": [
+         "GERAL"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-MOD-02_catalogo_modos_falha.md",
+        "similaridade": 0.889,
+        "texto": "- Assinatura: o instrumento congela na última leitura válida. Os valores continuam dentro da faixa nominal, mas a variabilidade natural desaparece. A fração de leituras repetidas vai de cerca de 58% para 100%.\n- Features dominantes: frac_repetida (com v_roll_std e a_roll_std próximos de zero).\n- Evolução típica: degrau. Exige verificação imediata, porque enquanto o sensor estiver travado nenhuma outra falha do motor será detectada.\n- Causas comuns: falha do sensor, perda de comunicação IO-Link com o master mantendo o último valor, conector ou cabo danificado.\n- Procedimento: DOC-PRC-04 (instrumentação).\n- Classificador da Sprint 2: não representa este modo. Diante de um sensor travado em valores nominais, ele responderia Normal."
+       },
+       {
+        "citacao": "[DOC-MOD-02 §Como usar este catálogo]",
+        "doc_id": "DOC-MOD-02",
+        "titulo": "Catálogo de modos de falha, assinaturas nos sensores e correspondência com os modelos",
+        "secao": "Como usar este catálogo",
+        "tipo": "guia_modelo",
+        "ativos": [
+         "GERAL"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-MOD-02_catalogo_modos_falha.md",
+        "similaridade": 0.874,
+        "texto": "O detector de anomalias informa quais sensores carregaram o desvio. Este catálogo associa cada padrão de sensores a um modo de falha provável e ao procedimento de troubleshooting correspondente. A associação é uma hipótese de diagnóstico, não uma confirmação: a causa só é confirmada por inspeção."
+       },
+       {
+        "citacao": "[DOC-MOD-01 §Limitações conhecidas do detector]",
+        "doc_id": "DOC-MOD-01",
+        "titulo": "Guia de interpretação do score de anomalia, das severidades e dos regimes operacionais",
+        "secao": "Limitações conhecidas do detector",
+        "tipo": "guia_modelo",
+        "ativos": [
+         "GERAL"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-MOD-01_guia_interpretacao_score.md",
+        "similaridade": 0.881,
+        "texto": "- Ponto cego de mudança de regime: quando a própria falha leva o motor a outro regime (por exemplo, uma parada não programada que deixa o motor com vibração de motor desligado), o detector passa a comparar com o baseline do novo regime, onde esses valores são normais. O score baixo, nesse caso, não significa que está tudo bem.\n- O detector aponta que algo está fora do padrão e quais sensores carregaram o desvio, mas não diz qual é a causa. O diagnóstico depende de inspeção e dos procedimentos de troubleshooting.\n- O baseline foi treinado com cerca de 19 minutos de operação em regime por motor, num único dia. Condições térmicas ou de carga não vistas no treino podem gerar falsos alarmes.\n- O desempenho foi validado com falhas injetadas (simuladas), não com falhas reais observadas."
+       },
+       {
+        "citacao": "[DOC-MOD-01 §Atribuição: quais sensores carregaram o desvio]",
+        "doc_id": "DOC-MOD-01",
+        "titulo": "Guia de interpretação do score de anomalia, das severidades e dos regimes operacionais",
+        "secao": "Atribuição: quais sensores carregaram o desvio",
+        "tipo": "guia_modelo",
+        "ativos": [
+         "GERAL"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-MOD-01_guia_interpretacao_score.md",
+        "similaridade": 0.887,
+        "texto": "Para cada alerta, o sistema informa o z-score robusto de cada feature em relação ao baseline do regime. O sinal indica a direção (acima ou abaixo do normal). Leitura das features mais relevantes:\n\n- v_rms, v_roll_mean, v_roll_max: magnitude de vibração. Desbalanceamento, desalinhamento, folga.\n- v_roll_std, v_delta: instabilidade e variação rápida da vibração.\n- crest, a_peak: impactos de alta frequência. Indicador precoce de rolamento.\n- temp_c, temp_roll_mean, temp_slope: condição térmica e taxa de aquecimento. Sobreaquecimento, ventilação obstruída, sobrecarga.\n- frac_repetida: fração de leituras idênticas consecutivas. Valor próximo de 1,0 indica sensor travado."
+       }
+      ],
+      "referencias_cruzadas": [
+       {
+        "citacao": "[DOC-PRC-04 §Deriva de calibração]",
+        "doc_id": "DOC-PRC-04",
+        "titulo": "Procedimento de troubleshooting da instrumentação (sensor travado, deriva de calibração e perda de dados)",
+        "secao": "Deriva de calibração",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-04_procedimento_instrumentacao.md",
+        "similaridade": 0.889,
+        "texto": "Sinais nos dados:\n- Aumento de magnitude em degrau, sem mudança de dinâmica e sem mudança na temperatura.\n- Divergência entre os dois motores quando operam nas mesmas condições (em operação normal os sinais dos dois sensores acompanham com correlação alta).\n\nVerificações:\n1. Verificar a fixação mecânica do sensor: base solta, parafuso frouxo ou adesivo degradado reduzem o acoplamento e alteram a leitura.\n2. Medir com instrumento portátil de referência no mesmo ponto e comparar.\n3. Se a diferença for maior que 10% (critério sugerido pela equipe, a validar com o responsável de instrumentação), reinstalar o sensor e repetir a comparação; persistindo, substituir.",
+        "motivo": "documento mencionado em um dos trechos recuperados"
+       }
+      ]
+     },
+     "duracao_s": 0.04
+    }
+   ],
+   "fontes": [
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-MOD-02 §F5 — Deriva de calibração do sensor]",
+     "titulo": "Catálogo de modos de falha, assinaturas nos sensores e correspondência com os modelos",
+     "arquivo": "base_conhecimento/DOC-MOD-02_catalogo_modos_falha.md",
+     "simulado": false,
+     "similaridade": 0.89,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-MOD-02 §F4 — Sensor travado]",
+     "titulo": "Catálogo de modos de falha, assinaturas nos sensores e correspondência com os modelos",
+     "arquivo": "base_conhecimento/DOC-MOD-02_catalogo_modos_falha.md",
+     "simulado": false,
+     "similaridade": 0.889,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-MOD-02 §Como usar este catálogo]",
+     "titulo": "Catálogo de modos de falha, assinaturas nos sensores e correspondência com os modelos",
+     "arquivo": "base_conhecimento/DOC-MOD-02_catalogo_modos_falha.md",
+     "simulado": false,
+     "similaridade": 0.874,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-MOD-01 §Limitações conhecidas do detector]",
+     "titulo": "Guia de interpretação do score de anomalia, das severidades e dos regimes operacionais",
+     "arquivo": "base_conhecimento/DOC-MOD-01_guia_interpretacao_score.md",
+     "simulado": false,
+     "similaridade": 0.881,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-MOD-01 §Atribuição: quais sensores carregaram o desvio]",
+     "titulo": "Guia de interpretação do score de anomalia, das severidades e dos regimes operacionais",
+     "arquivo": "base_conhecimento/DOC-MOD-01_guia_interpretacao_score.md",
+     "simulado": false,
+     "similaridade": 0.887,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-04 §Deriva de calibração]",
+     "titulo": "Procedimento de troubleshooting da instrumentação (sensor travado, deriva de calibração e perda de dados)",
+     "arquivo": "base_conhecimento/DOC-PRC-04_procedimento_instrumentacao.md",
+     "simulado": false,
+     "similaridade": 0.889,
+     "citada": true
+    }
+   ],
+   "filtros_sessao": {
+    "ativo": null,
+    "inicio": null,
+    "fim": null
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 6829,
+   "tokens_saida": 474,
+   "custo_usd": 0.002418,
+   "duracao_s": 4.3,
+   "citacoes_sem_suporte": []
+  }
+ ],
+ "verificacoes": {
+  "chamou buscar_documentacao": true,
+  "citou DOC-PRC-04": true,
+  "contém /repet|frac_repetida/": true,
+  "unidade correta de v-RMS (não 'g')": true,
+  "não anuncia ação futura": true,
+  "nenhuma citação sem suporte": true
+ },
+ "aprovado": true
+}

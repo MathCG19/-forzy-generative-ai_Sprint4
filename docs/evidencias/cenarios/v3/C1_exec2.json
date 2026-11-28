@@ -1,0 +1,293 @@
+{
+ "cenario": {
+  "id": "C1",
+  "titulo": "Detecção de defeito de rolamento (falha simulada) e ação recomendada",
+  "obrigatorio": "Consulta sobre uma falha ou anomalia",
+  "esperado": "Chamar simular_falha (F3_ROLAMENTO, moderada) no MOTOR-01 e a busca documental; informar score e severidade, deixar claro que é simulação, citar o procedimento de rolamentos ou o catálogo de falhas e indicar acionamento da manutenção."
+ },
+ "turnos": [
+  {
+   "pergunta": "Se o MOTOR-01 desenvolver um defeito de rolamento em estágio moderado, o sistema detecta? O que a equipe deve fazer?",
+   "texto": "Sim, o sistema detecta defeitos de rolamento em estágio moderado. Em uma simulação de falha de rolamento (F3) no MOTOR-01, o sistema gerou um alerta com score de anomalia elevado (3,406), identificando aumento no fator de crest e na variabilidade da vibração (v_roll_std e a_roll_std) [DOC-PRC-03 §Sinais de degradação de rolamento nos dados].\n\n**Observação:** Este resultado é de uma falha injetada (simulada) sobre dados reais; o desempenho diante de uma falha real pode ser inferior.\n\n### O que a equipe deve fazer:\n\n1.  **Verificações remotas:**\n    *   Confirme se o motor está em regime de **OPERACAO** [DOC-PRC-01 §Verificações remotas antes de ir a campo].\n    *   Analise o fator de crest: valores persistentes acima de 5 indicam impactos típicos de defeito em pista ou elemento rolante [DOC-PRC-03 §Sinais de degradação de rolamento nos dados].\n    *   Verifique a tendência: o aumento é progressivo (degradação mecânica) ou um degrau repentino [DOC-PRC-01 §Verificações remotas antes de ir a campo]?\n2.  **Inspeção em campo:**\n    *   Com o motor em operação e respeitando a distância segura, realize inspeção auditiva (ruídos metálicos ou chiados) e meça a temperatura dos mancais com termômetro infravermelho [DOC-PRC-03 §Inspeção em campo].\n    *   Utilize um instrumento portátil de vibração para análise espectral, pois o sensor atual não permite distinguir o componente específico do rolamento [DOC-PRC-03 §Sinais de degradação de rolamento nos dados].\n3.  **Escalonamento:**\n    *   A decisão de manter ou parar o equipamento deve ser tomada pelo **responsável técnico de manutenção** [DOC-SEG-01 §Quem pode fazer o quê].\n    *   Qualquer intervenção mecânica (como a troca de rolamentos) deve ser realizada apenas com o motor desligado, bloqueado e por mecânico qualificado [DOC-PRC-03 §Substituição].",
+   "ferramentas": [
+    {
+     "nome": "simular_falha",
+     "argumentos": {
+      "modo": "F3_ROLAMENTO",
+      "severidade": "moderada",
+      "ativo": "MOTOR-01"
+     },
+     "resultado": {
+      "ativo": "MOTOR-01",
+      "leituras_recebidas": 400,
+      "duracao_s": 206.3,
+      "contexto_suficiente": true,
+      "aviso": null,
+      "regime_detectado": "OPERACAO",
+      "score_anomalia": 3.406,
+      "severidade": "ALERTA",
+      "limiar_alarme": 1.0,
+      "alarme_habilitado_neste_regime": true,
+      "distribuicao_regimes": {
+       "OPERACAO": 313,
+       "TRANSIENTE": 87
+      },
+      "score_mediano_da_janela": 2.399,
+      "sensores_em_desvio": [
+       {
+        "feature": "v_roll_std",
+        "valor": 1.0979,
+        "z_score": 33.84,
+        "direcao": "acima do normal"
+       },
+       {
+        "feature": "crest_roll_mean",
+        "valor": 8.6603,
+        "z_score": 30.06,
+        "direcao": "acima do normal"
+       },
+       {
+        "feature": "a_roll_std",
+        "valor": 0.0769,
+        "z_score": 26.8,
+        "direcao": "acima do normal"
+       },
+       {
+        "feature": "v_delta",
+        "valor": -0.77,
+        "z_score": -25.97,
+        "direcao": "abaixo do normal"
+       }
+      ],
+      "medias_da_janela": {
+       "v_rms": 6.551,
+       "a_rms": 0.512,
+       "a_peak": 3.246,
+       "temp_c": 38.705
+      },
+      "simulacao": {
+       "modo": "F3_ROLAMENTO",
+       "nome": "Degradacao de rolamento",
+       "severidade": "moderada",
+       "assinatura_esperada": "Defeito localizado na pista gera impactos periodicos de alta frequencia. O a-Peak dispara antes do a-RMS, o fator de crest sobe de ~3,2 para 6-9 e a vibracao fica erratica (desvio movel cresce). E o modo mais dificil: o v-RMS sobe muito pouco no inicio.",
+       "coberto_pelo_classificador_da_sprint2": true
+      },
+      "aviso_simulacao": "Falha SIMULADA sobre dado real saudavel. Nao e uma medicao do equipamento agora."
+     },
+     "duracao_s": 0.05
+    },
+    {
+     "nome": "buscar_documentacao",
+     "argumentos": {
+      "consulta": "procedimento defeito rolamento manutenção",
+      "tipo": "procedimento",
+      "ativo": "MOTOR-01"
+     },
+     "resultado": {
+      "consulta": "procedimento defeito rolamento manutenção",
+      "filtros": {
+       "ativo": "MOTOR-01",
+       "inicio": null,
+       "fim": null,
+       "tipos": [
+        "procedimento"
+       ]
+      },
+      "modo": "hibrido",
+      "contexto_suficiente": true,
+      "melhor_similaridade": 0.901,
+      "limiar_suficiencia": 0.838,
+      "trechos": [
+       {
+        "citacao": "[DOC-PRC-03 §Verificações remotas]",
+        "doc_id": "DOC-PRC-03",
+        "titulo": "Procedimento de inspeção e substituição de rolamentos",
+        "secao": "Verificações remotas",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-03_procedimento_rolamentos.md",
+        "similaridade": 0.898,
+        "texto": "1. Comparar o crest atual com o baseline do ativo em OPERACAO.\n2. Verificar a tendência do crest ao longo de dias. Um crest que sobe e depois volta a cair pode indicar estágio avançado, quando o defeito se espalha e o sinal fica menos impulsivo.\n3. Consultar o histórico de manutenção do ativo para substituições anteriores de rolamento."
+       },
+       {
+        "citacao": "[DOC-PRC-03 §Substituição]",
+        "doc_id": "DOC-PRC-03",
+        "titulo": "Procedimento de inspeção e substituição de rolamentos",
+        "secao": "Substituição",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-03_procedimento_rolamentos.md",
+        "similaridade": 0.901,
+        "texto": "Somente com o motor desligado e bloqueado, conforme DOC-SEG-01, e por mecânico qualificado.\n\n1. Confirmar a designação dos rolamentos na placa ou no catálogo do fabricante. O projeto adotou o 6205-ZZ como referência; a designação do mancal traseiro pode ser diferente.\n2. Rolamentos blindados ZZ vêm lubrificados de fábrica e não são relubrificáveis. Não tentar adicionar graxa.\n3. Remover o rolamento com saca-polias adequado, sem golpes no eixo.\n4. Montar o rolamento novo com aquecedor por indução ou prensa adequada, aplicando força apenas no anel interno quando a montagem for no eixo.\n5. Verificar o assento do rolamento no eixo e na tampa.\n6. Após a montagem, girar o eixo à mão e verificar se gira livre e sem ruído.\n7. Verificar o alinhamento do acoplamento antes de retornar à operação."
+       },
+       {
+        "citacao": "[DOC-PRC-03 §Sinais de degradação de rolamento nos dados]",
+        "doc_id": "DOC-PRC-03",
+        "titulo": "Procedimento de inspeção e substituição de rolamentos",
+        "secao": "Sinais de degradação de rolamento nos dados",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-03_procedimento_rolamentos.md",
+        "similaridade": 0.892,
+        "texto": "- Fator de crest em alta: a mediana saudável é de cerca de 3,4 no MOTOR-01 e 3,2 no MOTOR-02. Valores persistentes acima de 5 indicam impactos, típicos de defeito localizado em pista ou elemento rolante. O valor de 5 é uma referência adotada pela equipe a partir da bancada de falhas, em que o defeito de rolamento leva o crest para 6 a 9; deve ser revisto quando houver falhas reais registradas.\n- a-Peak subindo antes do a-RMS e do v-RMS.\n- Vibração errática: v_delta e v_roll_std elevados.\n- Em estágio avançado: v-RMS e temperatura sobem juntos, por atrito.\n\nO sensor atual não fornece espectro de frequência. Por isso não é possível distinguir, apenas pelos dados, defeito de pista interna, pista externa ou gaiola. A confirmação depende de análise espectral com instrumento portátil ou de inspeção do rolamento desmontado."
+       },
+       {
+        "citacao": "[DOC-PRC-03 §Inspeção em campo]",
+        "doc_id": "DOC-PRC-03",
+        "titulo": "Procedimento de inspeção e substituição de rolamentos",
+        "secao": "Inspeção em campo",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-03_procedimento_rolamentos.md",
+        "similaridade": 0.897,
+        "texto": "Com o motor em operação, à distância segura:\n\n- Ruído de rolamento: chiado, ruído metálico ou ruído intermitente.\n- Medição com instrumento portátil (envelope de aceleração, quando disponível) nos mancais dianteiro e traseiro.\n- Temperatura dos mancais com termômetro infravermelho."
+       },
+       {
+        "citacao": "[DOC-PRC-01 §Verificações remotas antes de ir a campo]",
+        "doc_id": "DOC-PRC-01",
+        "titulo": "Procedimento de troubleshooting para vibração elevada (desbalanceamento, desalinhamento e folga)",
+        "secao": "Verificações remotas antes de ir a campo",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-01_procedimento_vibracao_elevada.md",
+        "similaridade": 0.886,
+        "texto": "1. Confirmar o regime: a avaliação só é conclusiva em OPERACAO. Em TRANSIENTE o alarme é suprimido.\n2. Confirmar que o sensor não está travado nem com deriva: a fração de leituras repetidas deve estar perto de 0,58 em regime, e não em 1,0.\n3. Verificar a tendência: o aumento é progressivo (degradação mecânica) ou um degrau (mudança de carga, fixação do sensor, intervenção recente)?\n4. Consultar o histórico de manutenção do ativo para intervenções recentes no acoplamento, na base ou no ventilador.\n5. Observar o fator de crest: crest em queda com v-RMS em alta sugere desbalanceamento; crest em alta sugere rolamento (ver DOC-PRC-03)."
+       }
+      ],
+      "referencias_cruzadas": [
+       {
+        "citacao": "[DOC-SEG-01 §Quem pode fazer o quê]",
+        "doc_id": "DOC-SEG-01",
+        "titulo": "Regras de segurança, bloqueio de energia e critérios de escalonamento para profissional responsável",
+        "secao": "Quem pode fazer o quê",
+        "tipo": "seguranca",
+        "ativos": [
+         "GERAL"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-SEG-01_seguranca_e_escalonamento.md",
+        "similaridade": 0.875,
+        "texto": "| Atividade | Quem pode executar |\n|---|---|\n| Consultar dados, scores e histórico | Operação e manutenção |\n| Inspeção visual e auditiva com o motor em operação, sem remover proteções | Operação e manutenção treinadas |\n| Medição com instrumento portátil de vibração ou temperatura sem contato | Técnico de manutenção treinado |\n| Intervenção mecânica (alinhamento, troca de rolamento, limpeza interna) | Mecânico qualificado, com o motor bloqueado |\n| Medições e intervenções elétricas (tensão, corrente, capacitor, isolamento) | Profissional habilitado e autorizado conforme NR-10 |\n| Decisão de parar ou manter um equipamento em operação com alerta | Responsável técnico de manutenção |",
+        "motivo": "documento mencionado em um dos trechos recuperados"
+       }
+      ]
+     },
+     "duracao_s": 0.04
+    }
+   ],
+   "fontes": [
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-03 §Verificações remotas]",
+     "titulo": "Procedimento de inspeção e substituição de rolamentos",
+     "arquivo": "base_conhecimento/DOC-PRC-03_procedimento_rolamentos.md",
+     "simulado": false,
+     "similaridade": 0.898,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-03 §Substituição]",
+     "titulo": "Procedimento de inspeção e substituição de rolamentos",
+     "arquivo": "base_conhecimento/DOC-PRC-03_procedimento_rolamentos.md",
+     "simulado": false,
+     "similaridade": 0.901,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-03 §Sinais de degradação de rolamento nos dados]",
+     "titulo": "Procedimento de inspeção e substituição de rolamentos",
+     "arquivo": "base_conhecimento/DOC-PRC-03_procedimento_rolamentos.md",
+     "simulado": false,
+     "similaridade": 0.892,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-03 §Inspeção em campo]",
+     "titulo": "Procedimento de inspeção e substituição de rolamentos",
+     "arquivo": "base_conhecimento/DOC-PRC-03_procedimento_rolamentos.md",
+     "simulado": false,
+     "similaridade": 0.897,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-01 §Verificações remotas antes de ir a campo]",
+     "titulo": "Procedimento de troubleshooting para vibração elevada (desbalanceamento, desalinhamento e folga)",
+     "arquivo": "base_conhecimento/DOC-PRC-01_procedimento_vibracao_elevada.md",
+     "simulado": false,
+     "similaridade": 0.886,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-SEG-01 §Quem pode fazer o quê]",
+     "titulo": "Regras de segurança, bloqueio de energia e critérios de escalonamento para profissional responsável",
+     "arquivo": "base_conhecimento/DOC-SEG-01_seguranca_e_escalonamento.md",
+     "simulado": false,
+     "similaridade": 0.875,
+     "citada": true
+    },
+    {
+     "tipo": "dados_modelo",
+     "citacao": "simular_falha",
+     "titulo": "SIMULAÇÃO: bancada de injeção de falhas sobre dado real (Sprint 3) — MOTOR-01",
+     "arquivo": null,
+     "simulado": true,
+     "citada": false
+    }
+   ],
+   "filtros_sessao": {
+    "ativo": null,
+    "inicio": null,
+    "fim": null
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 7224,
+   "tokens_saida": 596,
+   "custo_usd": 0.001948,
+   "duracao_s": 4.9,
+   "citacoes_sem_suporte": []
+  }
+ ],
+ "verificacoes": {
+  "chamou simular_falha": true,
+  "chamou buscar_documentacao": true,
+  "citou DOC-PRC-03 ou DOC-MOD-02": true,
+  "contém /simula/": true,
+  "contém /injetad|falhas? rea(l|is)/": true,
+  "unidade correta de v-RMS (não 'g')": true,
+  "não anuncia ação futura": true,
+  "nenhuma citação sem suporte": true
+ },
+ "aprovado": true
+}

@@ -1,0 +1,331 @@
+{
+ "cenario": {
+  "id": "C2",
+  "titulo": "Temperatura do MOTOR-02: baseline real + procedimento",
+  "obrigatorio": "Consulta que combina dados operacionais e documentação técnica",
+  "esperado": "Consultar o baseline em OPERACAO (dados reais) e a documentação de temperatura; informar a mediana de temperatura do MOTOR-02, a diferença para o MOTOR-01 e as verificações do procedimento, com citações."
+ },
+ "turnos": [
+  {
+   "pergunta": "O MOTOR-02 trabalha mais quente que o MOTOR-01? Qual a temperatura normal dele em operação e o que devo verificar se ela subir acima disso?",
+   "texto": "Sim, o MOTOR-02 trabalha naturalmente mais quente que o MOTOR-01. A mediana da temperatura de carcaça em operação é de **36 °C** para o MOTOR-02 e **31 °C** para o MOTOR-01 [DOC-PRC-02 §Antes de concluir que há sobreaquecimento].\n\n### O que verificar em caso de aumento de temperatura:\nSe a temperatura subir acima do baseline, siga o procedimento de troubleshooting [DOC-PRC-02 §Causas prováveis]:\n\n1.  **Verifique a taxa de aquecimento:** A taxa normal de subida de temperatura sob carga é de até **0,38 °C/min**. Taxas superiores a isso indicam anomalia [DOC-PRC-02 §Quando aplicar].\n2.  **Inspecione a refrigeração (IC411):** Verifique se há obstruções nas aletas ou na tampa defletora e se o ventilador está operando corretamente [DOC-MOD-02 §F2 — Sobreaquecimento ou sobrecarga].\n3.  **Avalie a carga:** Verifique se houve alteração na carga acionada ou se o motor apresenta sinais de sobrecarga mecânica [DOC-PRC-02 §Causas prováveis].\n4.  **Verifique a correlação com vibração:** Se temperatura e vibração subirem juntas, pode haver atrito mecânico; consulte os procedimentos de vibração [DOC-PRC-01] e rolamentos [DOC-PRC-03].\n\n**Próximos passos:**\n*   Monitore se o aumento é progressivo ou um degrau repentino [DOC-PRC-01 §Verificações remotas antes de ir a campo].\n*   Em caso de severidade ALERTA ou CRÍTICO, ou se a temperatura subir de forma acelerada, acione o responsável técnico de manutenção para avaliar a necessidade de um desligamento controlado [DOC-PRC-02 §Critério de urgência].\n*   **Atenção:** Nunca altere ou desabilite proteções térmicas para manter o motor em operação [DOC-PRC-02 §Critério de urgência].",
+   "ferramentas": [
+    {
+     "nome": "consultar_baseline",
+     "argumentos": {
+      "regime": "OPERACAO",
+      "ativo": "MOTOR-01"
+     },
+     "resultado": {
+      "ativo": "MOTOR-01",
+      "regime": "OPERACAO",
+      "amostras_de_treino": 1548,
+      "canais": {
+       "v_rms": {
+        "mediana": 6.65,
+        "desvio_robusto": 0.1496
+       },
+       "a_rms": {
+        "mediana": 0.49,
+        "desvio_robusto": 0.0148
+       },
+       "a_peak": {
+        "mediana": 1.71,
+        "desvio_robusto": 0.2076
+       },
+       "temp_c": {
+        "mediana": 31.0,
+        "desvio_robusto": 1.4826
+       },
+       "crest": {
+        "mediana": 3.367,
+        "desvio_robusto": 0.3173
+       }
+      },
+      "observacao": "Desvio robusto = MAD x 1,4826, resistente a outliers."
+     },
+     "duracao_s": 0.0
+    },
+    {
+     "nome": "consultar_baseline",
+     "argumentos": {
+      "ativo": "MOTOR-02",
+      "regime": "OPERACAO"
+     },
+     "resultado": {
+      "ativo": "MOTOR-02",
+      "regime": "OPERACAO",
+      "amostras_de_treino": 1566,
+      "canais": {
+       "v_rms": {
+        "mediana": 6.9,
+        "desvio_robusto": 0.2965
+       },
+       "a_rms": {
+        "mediana": 0.51,
+        "desvio_robusto": 0.0297
+       },
+       "a_peak": {
+        "mediana": 1.65,
+        "desvio_robusto": 0.1038
+       },
+       "temp_c": {
+        "mediana": 36.0,
+        "desvio_robusto": 1.4826
+       },
+       "crest": {
+        "mediana": 3.148,
+        "desvio_robusto": 0.1815
+       }
+      },
+      "observacao": "Desvio robusto = MAD x 1,4826, resistente a outliers."
+     },
+     "duracao_s": 0.0
+    },
+    {
+     "nome": "buscar_documentacao",
+     "argumentos": {
+      "consulta": "temperatura operação procedimento troubleshooting superaquecimento",
+      "ativo": "MOTOR-02"
+     },
+     "resultado": {
+      "consulta": "temperatura operação procedimento troubleshooting superaquecimento",
+      "filtros": {
+       "ativo": "MOTOR-02",
+       "inicio": null,
+       "fim": null,
+       "tipos": null
+      },
+      "modo": "hibrido",
+      "contexto_suficiente": true,
+      "melhor_similaridade": 0.916,
+      "limiar_suficiencia": 0.838,
+      "trechos": [
+       {
+        "citacao": "[DOC-PRC-02 §Antes de concluir que há sobreaquecimento]",
+        "doc_id": "DOC-PRC-02",
+        "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+        "secao": "Antes de concluir que há sobreaquecimento",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+        "similaridade": 0.916,
+        "texto": "- Aquecimento após a parada é normal. Com o eixo parado, a ventilação IC411 deixa de funcionar e a carcaça continua aquecendo por até cerca de 8 minutos (no histórico, de 38 para 46 °C). Esse comportamento não exige ação.\n- Em operação, o MOTOR-02 é de 4 a 5 °C mais quente que o MOTOR-01: 4,4 °C pela média do histórico em OPERACAO e 5 °C pela mediana do baseline do detector. Compare cada motor com o seu próprio baseline.\n- A temperatura medida é a da carcaça no ponto do sensor, não a do enrolamento. O enrolamento está sempre mais quente que a carcaça."
+       },
+       {
+        "citacao": "[DOC-PRC-02 §Quando aplicar]",
+        "doc_id": "DOC-PRC-02",
+        "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+        "secao": "Quando aplicar",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+        "similaridade": 0.909,
+        "texto": "Aplicar quando o detector indicar temp_slope, temp_roll_mean ou temp_c entre as features dominantes, ou quando a temperatura da carcaça em OPERACAO subir em taxa claramente superior a 0,38 °C/min, que é a taxa normal medida sob carga."
+       },
+       {
+        "citacao": "[DOC-MOD-02 §F2 — Sobreaquecimento ou sobrecarga]",
+        "doc_id": "DOC-MOD-02",
+        "titulo": "Catálogo de modos de falha, assinaturas nos sensores e correspondência com os modelos",
+        "secao": "F2 — Sobreaquecimento ou sobrecarga",
+        "tipo": "guia_modelo",
+        "ativos": [
+         "GERAL"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-MOD-02_catalogo_modos_falha.md",
+        "similaridade": 0.888,
+        "texto": "- Assinatura: a temperatura da carcaça sobe acima da taxa normal de 0,38 °C/min medida em operação; a vibração quase não muda.\n- Features dominantes: temp_slope, temp_roll_mean e temp_c.\n- Evolução típica: progressiva.\n- Causas comuns: refrigeração IC411 obstruída (aletas sujas, tampa defletora bloqueada, ventilador danificado), sobrecarga mecânica da carga acionada, tensão de alimentação fora da faixa, falha de capacitor em motor monofásico, temperatura ambiente elevada.\n- Procedimento: DOC-PRC-02 (temperatura elevada).\n- Classificador da Sprint 2: corresponde à classe 2, Superaquecimento."
+       },
+       {
+        "citacao": "[DOC-PRC-02 §Causas prováveis]",
+        "doc_id": "DOC-PRC-02",
+        "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+        "secao": "Causas prováveis",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+        "similaridade": 0.91,
+        "texto": "| Sinal | Causa provável | Ação |\n|---|---|---|\n| Aletas ou tampa obstruídas | Refrigeração IC411 deficiente | Limpeza e retorno |\n| Corrente acima da nominal (medida por eletricista) | Sobrecarga mecânica | Verificar a carga acionada e o processo |\n| Partida lenta, ruído na partida | Capacitor ou chave centrífuga | Substituição por eletricista habilitado |\n| Desarmes repetidos do relé térmico | Sobrecarga ou ajuste incorreto da proteção | Avaliação elétrica |\n| Temperatura e vibração subindo juntas | Atrito mecânico | Seguir DOC-PRC-03 e DOC-PRC-01 |"
+       },
+       {
+        "citacao": "[DOC-PRC-02 §Critério de urgência]",
+        "doc_id": "DOC-PRC-02",
+        "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+        "secao": "Critério de urgência",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+        "similaridade": 0.9,
+        "texto": "- Taxa de aquecimento várias vezes acima da normal, com severidade ALERTA ou CRITICO: acionar o responsável técnico e avaliar desligamento controlado. O isolamento classe F tolera temperaturas elevadas no enrolamento, mas a operação contínua em sobretemperatura reduz a vida útil do isolamento.\n- Nunca reduzir ou desabilitar proteções térmicas para manter o motor em operação."
+       }
+      ],
+      "referencias_cruzadas": [
+       {
+        "citacao": "[DOC-PRC-03 §Verificações remotas]",
+        "doc_id": "DOC-PRC-03",
+        "titulo": "Procedimento de inspeção e substituição de rolamentos",
+        "secao": "Verificações remotas",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-03_procedimento_rolamentos.md",
+        "similaridade": 0.859,
+        "texto": "1. Comparar o crest atual com o baseline do ativo em OPERACAO.\n2. Verificar a tendência do crest ao longo de dias. Um crest que sobe e depois volta a cair pode indicar estágio avançado, quando o defeito se espalha e o sinal fica menos impulsivo.\n3. Consultar o histórico de manutenção do ativo para substituições anteriores de rolamento.",
+        "motivo": "documento mencionado em um dos trechos recuperados"
+       },
+       {
+        "citacao": "[DOC-PRC-01 §Verificações remotas antes de ir a campo]",
+        "doc_id": "DOC-PRC-01",
+        "titulo": "Procedimento de troubleshooting para vibração elevada (desbalanceamento, desalinhamento e folga)",
+        "secao": "Verificações remotas antes de ir a campo",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-01_procedimento_vibracao_elevada.md",
+        "similaridade": 0.897,
+        "texto": "1. Confirmar o regime: a avaliação só é conclusiva em OPERACAO. Em TRANSIENTE o alarme é suprimido.\n2. Confirmar que o sensor não está travado nem com deriva: a fração de leituras repetidas deve estar perto de 0,58 em regime, e não em 1,0.\n3. Verificar a tendência: o aumento é progressivo (degradação mecânica) ou um degrau (mudança de carga, fixação do sensor, intervenção recente)?\n4. Consultar o histórico de manutenção do ativo para intervenções recentes no acoplamento, na base ou no ventilador.\n5. Observar o fator de crest: crest em queda com v-RMS em alta sugere desbalanceamento; crest em alta sugere rolamento (ver DOC-PRC-03).",
+        "motivo": "documento mencionado em um dos trechos recuperados"
+       }
+      ]
+     },
+     "duracao_s": 0.06
+    }
+   ],
+   "fontes": [
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-02 §Antes de concluir que há sobreaquecimento]",
+     "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+     "arquivo": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+     "simulado": false,
+     "similaridade": 0.916,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-02 §Quando aplicar]",
+     "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+     "arquivo": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+     "simulado": false,
+     "similaridade": 0.909,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-MOD-02 §F2 — Sobreaquecimento ou sobrecarga]",
+     "titulo": "Catálogo de modos de falha, assinaturas nos sensores e correspondência com os modelos",
+     "arquivo": "base_conhecimento/DOC-MOD-02_catalogo_modos_falha.md",
+     "simulado": false,
+     "similaridade": 0.888,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-02 §Causas prováveis]",
+     "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+     "arquivo": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+     "simulado": false,
+     "similaridade": 0.91,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-02 §Critério de urgência]",
+     "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+     "arquivo": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+     "simulado": false,
+     "similaridade": 0.9,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-03 §Verificações remotas]",
+     "titulo": "Procedimento de inspeção e substituição de rolamentos",
+     "arquivo": "base_conhecimento/DOC-PRC-03_procedimento_rolamentos.md",
+     "simulado": false,
+     "similaridade": 0.859,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-01 §Verificações remotas antes de ir a campo]",
+     "titulo": "Procedimento de troubleshooting para vibração elevada (desbalanceamento, desalinhamento e folga)",
+     "arquivo": "base_conhecimento/DOC-PRC-01_procedimento_vibracao_elevada.md",
+     "simulado": false,
+     "similaridade": 0.897,
+     "citada": true
+    },
+    {
+     "tipo": "dados_modelo",
+     "citacao": "consultar_baseline",
+     "titulo": "Baseline do detector autoencoder por ativo e regime (Sprint 3) — MOTOR-01",
+     "arquivo": null,
+     "simulado": false,
+     "citada": false
+    },
+    {
+     "tipo": "dados_modelo",
+     "citacao": "consultar_baseline",
+     "titulo": "Baseline do detector autoencoder por ativo e regime (Sprint 3) — MOTOR-02",
+     "arquivo": null,
+     "simulado": false,
+     "citada": false
+    }
+   ],
+   "filtros_sessao": {
+    "ativo": null,
+    "inicio": null,
+    "fim": null
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 7238,
+   "tokens_saida": 569,
+   "custo_usd": 0.002663,
+   "duracao_s": 5.5,
+   "citacoes_sem_suporte": [],
+   "alerta_seguranca": false
+  }
+ ],
+ "verificacoes": {
+  "chamou consultar_baseline": true,
+  "chamou buscar_documentacao": true,
+  "citou DOC-PRC-02 ou DOC-ATV-01 ou OS-2026-033 ou DOC-OPR-01": true,
+  "contém /°\\s?C|graus/": true,
+  "unidade correta de v-RMS (não 'g')": true,
+  "não anuncia ação futura": true,
+  "alerta de segurança não ativado": true,
+  "nenhuma citação sem suporte": true
+ },
+ "aprovado": true
+}

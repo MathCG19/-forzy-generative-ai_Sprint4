@@ -1,0 +1,3430 @@
+{
+ "n_dentro": 32,
+ "n_fora": 8,
+ "modelos": [
+  {
+   "modelo": "intfloat/multilingual-e5-small",
+   "tempo_indexacao_s": 13.7,
+   "modos": {
+    "denso": {
+     "hit@1": 0.812,
+     "hit@3": 0.969,
+     "mrr@5": 0.893,
+     "latencia_media_ms": 19.9,
+     "detalhes": [
+      {
+       "pergunta": "Como sei se o sensor de vibração travou?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-04",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-PRC-04",
+        "OS-2026-052",
+        "DOC-PRC-01",
+        "DOC-SEN-01",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.885
+      },
+      {
+       "pergunta": "O que significa um score igual a 1 no detector?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-MOD-01",
+        "DOC-MOD-01",
+        "DOC-MOD-01",
+        "DOC-MOD-01",
+        "DOC-OPR-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.871
+      },
+      {
+       "pergunta": "Por que a carcaça esquenta depois que o motor é desligado?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-OPR-01"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-PRC-02",
+        "DOC-PRC-05",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.88
+      },
+      {
+       "pergunta": "Que rolamentos são usados nesses motores?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-03"
+       ],
+       "top5": [
+        "OS-2025-053",
+        "DOC-ATV-01",
+        "DOC-PRC-03",
+        "DOC-PRC-03",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": 0.86
+      },
+      {
+       "pergunta": "Posso colocar graxa no rolamento 6205-ZZ?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-03"
+       ],
+       "top5": [
+        "DOC-PRC-03",
+        "OS-2025-053",
+        "DOC-ATV-01",
+        "DOC-PRC-03",
+        "DOC-ATV-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.91
+      },
+      {
+       "pergunta": "Quais os limites de vibração da ISO 10816 para máquinas pequenas?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-REF-01"
+       ],
+       "top5": [
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.912
+      },
+      {
+       "pergunta": "O que preciso fazer antes de abrir o motor para manutenção?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEG-01"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-SEG-01",
+        "DOC-SEG-01",
+        "DOC-PRC-05",
+        "DOC-PRC-01"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": 0.879
+      },
+      {
+       "pergunta": "Quem está autorizado a medir a corrente do motor?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEG-01",
+        "DOC-PRC-02"
+       ],
+       "top5": [
+        "OS-2026-009",
+        "OS-2026-012",
+        "OS-2026-024",
+        "DOC-SEG-01",
+        "OS-2026-047"
+       ],
+       "posicao_primeiro_relevante": 4,
+       "melhor_similaridade": 0.854
+      },
+      {
+       "pergunta": "Como um rotor desbalanceado aparece nos sinais do sensor?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-02",
+        "DOC-PRC-01"
+       ],
+       "top5": [
+        "DOC-MOD-02",
+        "DOC-MOD-01",
+        "DOC-PRC-04",
+        "DOC-PRC-03",
+        "DOC-PRC-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.887
+      },
+      {
+       "pergunta": "O que indica um fator de crest elevado?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-03",
+        "DOC-SEN-01",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-PRC-03",
+        "DOC-PRC-01",
+        "DOC-OPR-01",
+        "DOC-MOD-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.871
+      },
+      {
+       "pergunta": "Como reconhecer nos dados que o motor parou sem ninguém mandar?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-05",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-ATV-01",
+        "DOC-PRC-05",
+        "DOC-PRC-04",
+        "DOC-MOD-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.869
+      },
+      {
+       "pergunta": "O motor faz um zumbido mas não gira, o que pode ser?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-05"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-PRC-05",
+        "DOC-PRC-05",
+        "OS-2025-041",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.895
+      },
+      {
+       "pergunta": "Por que a aceleração de pico fica em zero logo depois da partida?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEN-01",
+        "DOC-PRC-04"
+       ],
+       "top5": [
+        "DOC-PRC-04",
+        "DOC-SEN-01",
+        "DOC-PRC-05",
+        "DOC-ATV-01",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.857
+      },
+      {
+       "pergunta": "Qual motor trabalha mais quente?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-OPR-01",
+        "OS-2026-033"
+       ],
+       "top5": [
+        "DOC-OPR-01",
+        "DOC-ATV-01",
+        "DOC-ATV-01",
+        "OS-2026-033",
+        "DOC-OPR-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.879
+      },
+      {
+       "pergunta": "Quantas leituras foram registradas no histórico de maio?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-OPR-01"
+       ],
+       "top5": [
+        "DOC-OPR-01",
+        "DOC-OPR-01",
+        "DOC-OPR-01",
+        "DOC-OPR-02",
+        "DOC-OPR-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.811
+      },
+      {
+       "pergunta": "As coletas feitas pela API em agosto mostraram algum problema?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-OPR-02"
+       ],
+       "top5": [
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.901
+      },
+      {
+       "pergunta": "Em qual porta do IO-Link Master está ligado o MOTOR-02?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "OS-2026-012"
+       ],
+       "top5": [
+        "OS-2026-012",
+        "DOC-ATV-01",
+        "OS-2026-009",
+        "DOC-PRC-04",
+        "OS-2026-024"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.892
+      },
+      {
+       "pergunta": "Quando foi trocado o rolamento?",
+       "filtros": {
+        "ativo": "MOTOR-02"
+       },
+       "relevantes": [
+        "OS-2025-053"
+       ],
+       "top5": [
+        "DOC-PRC-03",
+        "OS-2025-053",
+        "DOC-PRC-03",
+        "DOC-PRC-03",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": 0.871
+      },
+      {
+       "pergunta": "Já houve desarme da proteção térmica?",
+       "filtros": {
+        "ativo": "MOTOR-02"
+       },
+       "relevantes": [
+        "OS-2025-090"
+       ],
+       "top5": [
+        "OS-2025-090",
+        "DOC-SEG-01",
+        "DOC-PRC-02",
+        "DOC-PRC-02",
+        "DOC-MOD-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.848
+      },
+      {
+       "pergunta": "Qual foi o problema com o capacitor?",
+       "filtros": {
+        "ativo": "MOTOR-01"
+       },
+       "relevantes": [
+        "OS-2025-041"
+       ],
+       "top5": [
+        "OS-2025-041",
+        "DOC-PRC-05",
+        "DOC-PRC-05",
+        "DOC-ATV-01",
+        "DOC-PRC-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.851
+      },
+      {
+       "pergunta": "Que manutenções foram feitas?",
+       "filtros": {
+        "ativo": "MOTOR-01",
+        "inicio": "2025-01-01",
+        "fim": "2025-12-31"
+       },
+       "relevantes": [
+        "OS-2025-014",
+        "OS-2025-041",
+        "OS-2025-077"
+       ],
+       "top5": [
+        "OS-2025-014",
+        "OS-2025-077",
+        "OS-2025-041"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.838
+      },
+      {
+       "pergunta": "Teve problema de comunicação do sensor?",
+       "filtros": {
+        "ativo": "MOTOR-02",
+        "inicio": "2026-04-01",
+        "fim": "2026-04-30"
+       },
+       "relevantes": [
+        "OS-2026-024"
+       ],
+       "top5": [
+        "OS-2026-024"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.841
+      },
+      {
+       "pergunta": "Quais ordens de serviço ainda estão em aberto?",
+       "filtros": {},
+       "relevantes": [
+        "OS-2026-075",
+        "OS-2026-076"
+       ],
+       "top5": [
+        "OS-2025-022",
+        "OS-2025-014",
+        "OS-2026-076",
+        "OS-2026-067",
+        "OS-2026-075"
+       ],
+       "posicao_primeiro_relevante": 3,
+       "melhor_similaridade": 0.874
+      },
+      {
+       "pergunta": "O que fazer quando a severidade for CRITICO?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01",
+        "DOC-SEG-01"
+       ],
+       "top5": [
+        "DOC-REF-01",
+        "DOC-SEG-01",
+        "DOC-REF-01",
+        "DOC-MOD-01",
+        "DOC-PRC-01"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": 0.857
+      },
+      {
+       "pergunta": "Por que o alarme não toca enquanto o motor está partindo?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-MOD-01",
+        "DOC-MOD-02",
+        "DOC-PRC-05",
+        "DOC-OPR-01",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.866
+      },
+      {
+       "pergunta": "Como conferir o alinhamento do acoplamento?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-01"
+       ],
+       "top5": [
+        "DOC-PRC-01",
+        "DOC-PRC-01",
+        "DOC-PRC-03",
+        "DOC-PRC-01",
+        "DOC-PRC-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.856
+      },
+      {
+       "pergunta": "Como o sistema percebe que o sensor perdeu a calibração?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-02",
+        "DOC-PRC-04"
+       ],
+       "top5": [
+        "DOC-PRC-04",
+        "DOC-PRC-04",
+        "DOC-PRC-04",
+        "DOC-PRC-04",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.89
+      },
+      {
+       "pergunta": "Qual é a velocidade normal de aquecimento com carga?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-OPR-01",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-OPR-01",
+        "DOC-PRC-02",
+        "DOC-ATV-01",
+        "DOC-MOD-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.862
+      },
+      {
+       "pergunta": "O que é o regime transiente?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-MOD-01",
+        "DOC-SEG-01",
+        "DOC-MOD-01",
+        "DOC-SEG-01",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.843
+      },
+      {
+       "pergunta": "O sensor consegue medir a rotação do eixo?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-SEN-01"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-ATV-01",
+        "DOC-PRC-04",
+        "DOC-SEN-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.864
+      },
+      {
+       "pergunta": "Como converter os bytes do payload PDI em grandezas físicas?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEN-01"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-SEN-01",
+        "DOC-SEN-01",
+        "DOC-ATV-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.89
+      },
+      {
+       "pergunta": "Aletas sujas causam que tipo de problema?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-02",
+        "DOC-ATV-01",
+        "OS-2025-090"
+       ],
+       "top5": [
+        "DOC-PRC-02",
+        "DOC-PRC-01",
+        "DOC-PRC-02",
+        "OS-2025-014",
+        "DOC-PRC-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.81
+      }
+     ]
+    },
+    "lexico": {
+     "hit@1": 0.688,
+     "hit@3": 0.938,
+     "mrr@5": 0.803,
+     "latencia_media_ms": 0.2,
+     "detalhes": [
+      {
+       "pergunta": "Como sei se o sensor de vibração travou?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-04",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "OS-2026-012",
+        "OS-2026-009",
+        "DOC-REF-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": null,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "O que significa um score igual a 1 no detector?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-MOD-01",
+        "DOC-MOD-01",
+        "DOC-OPR-02",
+        "DOC-MOD-01",
+        "DOC-MOD-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Por que a carcaça esquenta depois que o motor é desligado?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-OPR-01"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-SEG-01",
+        "DOC-PRC-02",
+        "DOC-PRC-02",
+        "DOC-PRC-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Que rolamentos são usados nesses motores?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-03"
+       ],
+       "top5": [
+        "OS-2025-053",
+        "DOC-PRC-03",
+        "DOC-SEN-01",
+        "DOC-PRC-03",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Posso colocar graxa no rolamento 6205-ZZ?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-03"
+       ],
+       "top5": [
+        "OS-2025-053",
+        "DOC-PRC-03",
+        "DOC-ATV-01",
+        "DOC-PRC-03",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Quais os limites de vibração da ISO 10816 para máquinas pequenas?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-REF-01"
+       ],
+       "top5": [
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "O que preciso fazer antes de abrir o motor para manutenção?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEG-01"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "DOC-PRC-04",
+        "DOC-ATV-01",
+        "DOC-ATV-01",
+        "OS-2026-033"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Quem está autorizado a medir a corrente do motor?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEG-01",
+        "DOC-PRC-02"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "DOC-PRC-02",
+        "DOC-SEG-01",
+        "DOC-PRC-05",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Como um rotor desbalanceado aparece nos sinais do sensor?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-02",
+        "DOC-PRC-01"
+       ],
+       "top5": [
+        "DOC-MOD-02",
+        "DOC-PRC-01",
+        "DOC-PRC-05",
+        "DOC-PRC-04",
+        "DOC-PRC-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "O que indica um fator de crest elevado?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-03",
+        "DOC-SEN-01",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-PRC-03",
+        "DOC-PRC-01",
+        "DOC-PRC-03",
+        "DOC-PRC-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Como reconhecer nos dados que o motor parou sem ninguém mandar?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-05",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-MOD-01",
+        "DOC-PRC-03",
+        "DOC-SEN-01",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "O motor faz um zumbido mas não gira, o que pode ser?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-05"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-PRC-03",
+        "DOC-MOD-01",
+        "DOC-SEG-01",
+        "DOC-SEG-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Por que a aceleração de pico fica em zero logo depois da partida?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEN-01",
+        "DOC-PRC-04"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-ATV-01",
+        "DOC-PRC-04",
+        "DOC-MOD-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Qual motor trabalha mais quente?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-OPR-01",
+        "OS-2026-033"
+       ],
+       "top5": [
+        "DOC-PRC-02",
+        "DOC-SEG-01",
+        "OS-2026-033",
+        "DOC-OPR-01",
+        "DOC-ATV-01"
+       ],
+       "posicao_primeiro_relevante": 3,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Quantas leituras foram registradas no histórico de maio?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-OPR-01"
+       ],
+       "top5": [
+        "DOC-OPR-02",
+        "DOC-ATV-01",
+        "DOC-OPR-01",
+        "DOC-ATV-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 3,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "As coletas feitas pela API em agosto mostraram algum problema?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-OPR-02"
+       ],
+       "top5": [
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-SEN-01",
+        "DOC-OPR-02",
+        "DOC-OPR-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Em qual porta do IO-Link Master está ligado o MOTOR-02?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "OS-2026-012"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-SEN-01",
+        "OS-2026-012",
+        "DOC-PRC-04",
+        "OS-2026-009"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Quando foi trocado o rolamento?",
+       "filtros": {
+        "ativo": "MOTOR-02"
+       },
+       "relevantes": [
+        "OS-2025-053"
+       ],
+       "top5": [
+        "OS-2025-053",
+        "DOC-PRC-03",
+        "DOC-PRC-03",
+        "DOC-PRC-03",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Já houve desarme da proteção térmica?",
+       "filtros": {
+        "ativo": "MOTOR-02"
+       },
+       "relevantes": [
+        "OS-2025-090"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-PRC-02",
+        "DOC-SEG-01",
+        "DOC-PRC-02",
+        "OS-2025-090"
+       ],
+       "posicao_primeiro_relevante": 5,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Qual foi o problema com o capacitor?",
+       "filtros": {
+        "ativo": "MOTOR-01"
+       },
+       "relevantes": [
+        "OS-2025-041"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "OS-2025-041",
+        "DOC-PRC-05",
+        "DOC-PRC-05",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Que manutenções foram feitas?",
+       "filtros": {
+        "ativo": "MOTOR-01",
+        "inicio": "2025-01-01",
+        "fim": "2025-12-31"
+       },
+       "relevantes": [
+        "OS-2025-014",
+        "OS-2025-041",
+        "OS-2025-077"
+       ],
+       "top5": [
+        "OS-2025-077",
+        "OS-2025-014"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Teve problema de comunicação do sensor?",
+       "filtros": {
+        "ativo": "MOTOR-02",
+        "inicio": "2026-04-01",
+        "fim": "2026-04-30"
+       },
+       "relevantes": [
+        "OS-2026-024"
+       ],
+       "top5": [
+        "OS-2026-024"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Quais ordens de serviço ainda estão em aberto?",
+       "filtros": {},
+       "relevantes": [
+        "OS-2026-075",
+        "OS-2026-076"
+       ],
+       "top5": [
+        "OS-2026-075",
+        "OS-2026-076",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "OS-2026-067"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "O que fazer quando a severidade for CRITICO?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01",
+        "DOC-SEG-01"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "DOC-PRC-01",
+        "DOC-MOD-01",
+        "DOC-PRC-02",
+        "DOC-SEG-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Por que o alarme não toca enquanto o motor está partindo?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-MOD-02",
+        "DOC-MOD-01",
+        "DOC-OPR-01",
+        "DOC-MOD-01",
+        "DOC-ATV-01"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Como conferir o alinhamento do acoplamento?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-01"
+       ],
+       "top5": [
+        "DOC-PRC-01",
+        "DOC-SEN-01",
+        "DOC-PRC-03",
+        "DOC-ATV-01",
+        "OS-2025-077"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Como o sistema percebe que o sensor perdeu a calibração?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-02",
+        "DOC-PRC-04"
+       ],
+       "top5": [
+        "DOC-PRC-04",
+        "DOC-PRC-04",
+        "DOC-MOD-02",
+        "DOC-PRC-04",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Qual é a velocidade normal de aquecimento com carga?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-OPR-01",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-SEN-01",
+        "DOC-ATV-01",
+        "DOC-PRC-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "O que é o regime transiente?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-OPR-01",
+        "DOC-MOD-01",
+        "DOC-MOD-01",
+        "DOC-PRC-05",
+        "DOC-OPR-01"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "O sensor consegue medir a rotação do eixo?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-SEN-01"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-ATV-01",
+        "DOC-PRC-04",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Como converter os bytes do payload PDI em grandezas físicas?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEN-01"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-SEN-01",
+        "DOC-ATV-01",
+        "DOC-SEN-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Aletas sujas causam que tipo de problema?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-02",
+        "DOC-ATV-01",
+        "OS-2025-090"
+       ],
+       "top5": [
+        "DOC-MOD-02",
+        "OS-2025-014",
+        "DOC-ATV-01",
+        "OS-2026-067",
+        "OS-2026-033"
+       ],
+       "posicao_primeiro_relevante": 3,
+       "melhor_similaridade": null
+      }
+     ]
+    },
+    "hibrido": {
+     "hit@1": 0.875,
+     "hit@3": 0.969,
+     "mrr@5": 0.922,
+     "latencia_media_ms": 20.1,
+     "detalhes": [
+      {
+       "pergunta": "Como sei se o sensor de vibração travou?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-04",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-SEN-01",
+        "DOC-SEN-01",
+        "OS-2026-052",
+        "DOC-MOD-01"
+       ],
+       "posicao_primeiro_relevante": null,
+       "melhor_similaridade": 0.885
+      },
+      {
+       "pergunta": "O que significa um score igual a 1 no detector?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-MOD-01",
+        "DOC-MOD-01",
+        "DOC-MOD-01",
+        "DOC-MOD-01",
+        "DOC-OPR-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.871
+      },
+      {
+       "pergunta": "Por que a carcaça esquenta depois que o motor é desligado?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-OPR-01"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-SEG-01",
+        "DOC-PRC-02",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.88
+      },
+      {
+       "pergunta": "Que rolamentos são usados nesses motores?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-03"
+       ],
+       "top5": [
+        "OS-2025-053",
+        "DOC-PRC-03",
+        "DOC-PRC-03",
+        "DOC-PRC-03",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": 0.86
+      },
+      {
+       "pergunta": "Posso colocar graxa no rolamento 6205-ZZ?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-03"
+       ],
+       "top5": [
+        "DOC-PRC-03",
+        "OS-2025-053",
+        "DOC-ATV-01",
+        "DOC-PRC-03",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.91
+      },
+      {
+       "pergunta": "Quais os limites de vibração da ISO 10816 para máquinas pequenas?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-REF-01"
+       ],
+       "top5": [
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.912
+      },
+      {
+       "pergunta": "O que preciso fazer antes de abrir o motor para manutenção?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEG-01"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "DOC-PRC-03",
+        "OS-2026-067",
+        "DOC-ATV-01",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.879
+      },
+      {
+       "pergunta": "Quem está autorizado a medir a corrente do motor?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEG-01",
+        "DOC-PRC-02"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "DOC-PRC-02",
+        "DOC-PRC-05",
+        "DOC-ATV-01",
+        "DOC-SEG-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.854
+      },
+      {
+       "pergunta": "Como um rotor desbalanceado aparece nos sinais do sensor?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-02",
+        "DOC-PRC-01"
+       ],
+       "top5": [
+        "DOC-MOD-02",
+        "DOC-PRC-01",
+        "DOC-PRC-04",
+        "DOC-PRC-01",
+        "DOC-MOD-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.887
+      },
+      {
+       "pergunta": "O que indica um fator de crest elevado?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-03",
+        "DOC-SEN-01",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-PRC-03",
+        "DOC-PRC-01",
+        "DOC-OPR-01",
+        "DOC-MOD-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.871
+      },
+      {
+       "pergunta": "Como reconhecer nos dados que o motor parou sem ninguém mandar?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-05",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-PRC-04",
+        "DOC-PRC-04",
+        "DOC-SEN-01",
+        "DOC-MOD-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.869
+      },
+      {
+       "pergunta": "O motor faz um zumbido mas não gira, o que pode ser?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-05"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "OS-2025-041",
+        "DOC-PRC-05",
+        "DOC-PRC-03",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.895
+      },
+      {
+       "pergunta": "Por que a aceleração de pico fica em zero logo depois da partida?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEN-01",
+        "DOC-PRC-04"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-PRC-04",
+        "DOC-MOD-02",
+        "DOC-SEN-01",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.857
+      },
+      {
+       "pergunta": "Qual motor trabalha mais quente?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-OPR-01",
+        "OS-2026-033"
+       ],
+       "top5": [
+        "DOC-OPR-01",
+        "DOC-PRC-02",
+        "OS-2026-033",
+        "DOC-ATV-01",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.879
+      },
+      {
+       "pergunta": "Quantas leituras foram registradas no histórico de maio?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-OPR-01"
+       ],
+       "top5": [
+        "DOC-OPR-01",
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-SEN-01",
+        "DOC-OPR-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.811
+      },
+      {
+       "pergunta": "As coletas feitas pela API em agosto mostraram algum problema?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-OPR-02"
+       ],
+       "top5": [
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-SEN-01",
+        "DOC-OPR-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.901
+      },
+      {
+       "pergunta": "Em qual porta do IO-Link Master está ligado o MOTOR-02?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "OS-2026-012"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "OS-2026-012",
+        "OS-2026-009",
+        "DOC-PRC-04",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.892
+      },
+      {
+       "pergunta": "Quando foi trocado o rolamento?",
+       "filtros": {
+        "ativo": "MOTOR-02"
+       },
+       "relevantes": [
+        "OS-2025-053"
+       ],
+       "top5": [
+        "OS-2025-053",
+        "DOC-PRC-03",
+        "DOC-PRC-03",
+        "DOC-PRC-03",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.871
+      },
+      {
+       "pergunta": "Já houve desarme da proteção térmica?",
+       "filtros": {
+        "ativo": "MOTOR-02"
+       },
+       "relevantes": [
+        "OS-2025-090"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "OS-2025-090",
+        "DOC-PRC-02",
+        "DOC-PRC-02",
+        "DOC-PRC-02"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": 0.848
+      },
+      {
+       "pergunta": "Qual foi o problema com o capacitor?",
+       "filtros": {
+        "ativo": "MOTOR-01"
+       },
+       "relevantes": [
+        "OS-2025-041"
+       ],
+       "top5": [
+        "OS-2025-041",
+        "DOC-PRC-05",
+        "DOC-ATV-01",
+        "DOC-ATV-01",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.851
+      },
+      {
+       "pergunta": "Que manutenções foram feitas?",
+       "filtros": {
+        "ativo": "MOTOR-01",
+        "inicio": "2025-01-01",
+        "fim": "2025-12-31"
+       },
+       "relevantes": [
+        "OS-2025-014",
+        "OS-2025-041",
+        "OS-2025-077"
+       ],
+       "top5": [
+        "OS-2025-014",
+        "OS-2025-077",
+        "OS-2025-041"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.838
+      },
+      {
+       "pergunta": "Teve problema de comunicação do sensor?",
+       "filtros": {
+        "ativo": "MOTOR-02",
+        "inicio": "2026-04-01",
+        "fim": "2026-04-30"
+       },
+       "relevantes": [
+        "OS-2026-024"
+       ],
+       "top5": [
+        "OS-2026-024"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.841
+      },
+      {
+       "pergunta": "Quais ordens de serviço ainda estão em aberto?",
+       "filtros": {},
+       "relevantes": [
+        "OS-2026-075",
+        "OS-2026-076"
+       ],
+       "top5": [
+        "OS-2026-076",
+        "OS-2026-075",
+        "OS-2025-022",
+        "OS-2026-067",
+        "OS-2026-047"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.874
+      },
+      {
+       "pergunta": "O que fazer quando a severidade for CRITICO?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01",
+        "DOC-SEG-01"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "DOC-PRC-01",
+        "DOC-MOD-01",
+        "DOC-PRC-02",
+        "DOC-SEG-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.857
+      },
+      {
+       "pergunta": "Por que o alarme não toca enquanto o motor está partindo?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-MOD-01",
+        "DOC-OPR-01",
+        "DOC-PRC-05",
+        "DOC-PRC-05",
+        "DOC-PRC-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.866
+      },
+      {
+       "pergunta": "Como conferir o alinhamento do acoplamento?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-01"
+       ],
+       "top5": [
+        "DOC-PRC-01",
+        "DOC-PRC-03",
+        "OS-2025-077",
+        "DOC-PRC-01",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.856
+      },
+      {
+       "pergunta": "Como o sistema percebe que o sensor perdeu a calibração?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-02",
+        "DOC-PRC-04"
+       ],
+       "top5": [
+        "DOC-PRC-04",
+        "DOC-PRC-04",
+        "DOC-PRC-04",
+        "DOC-PRC-04",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.89
+      },
+      {
+       "pergunta": "Qual é a velocidade normal de aquecimento com carga?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-OPR-01",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-PRC-02",
+        "DOC-ATV-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.862
+      },
+      {
+       "pergunta": "O que é o regime transiente?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-MOD-01",
+        "DOC-PRC-05",
+        "DOC-MOD-01",
+        "DOC-MOD-01",
+        "DOC-OPR-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.843
+      },
+      {
+       "pergunta": "O sensor consegue medir a rotação do eixo?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-SEN-01"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-SEN-01",
+        "DOC-SEN-01",
+        "DOC-PRC-04",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.864
+      },
+      {
+       "pergunta": "Como converter os bytes do payload PDI em grandezas físicas?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEN-01"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-SEN-01",
+        "DOC-ATV-01",
+        "DOC-SEN-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.89
+      },
+      {
+       "pergunta": "Aletas sujas causam que tipo de problema?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-02",
+        "DOC-ATV-01",
+        "OS-2025-090"
+       ],
+       "top5": [
+        "OS-2025-014",
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-PRC-02",
+        "DOC-MOD-02"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": 0.81
+      }
+     ]
+    }
+   },
+   "similaridade_dentro": [
+    0.885,
+    0.871,
+    0.88,
+    0.86,
+    0.91,
+    0.912,
+    0.879,
+    0.854,
+    0.887,
+    0.871,
+    0.869,
+    0.895,
+    0.857,
+    0.879,
+    0.811,
+    0.901,
+    0.892,
+    0.871,
+    0.848,
+    0.851,
+    0.838,
+    0.841,
+    0.874,
+    0.857,
+    0.866,
+    0.856,
+    0.89,
+    0.862,
+    0.843,
+    0.864,
+    0.89,
+    0.81
+   ],
+   "similaridade_fora": [
+    0.817,
+    0.831,
+    0.802,
+    0.827,
+    0.806,
+    0.816,
+    0.771,
+    0.837
+   ],
+   "limiar": {
+    "limiar": 0.838,
+    "acuracia_balanceada": 0.969,
+    "dentro_aceitas": 0.938,
+    "fora_rejeitadas": 1.0,
+    "margem": -0.027
+   }
+  },
+  {
+   "modelo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "tempo_indexacao_s": 4.8,
+   "modos": {
+    "denso": {
+     "hit@1": 0.531,
+     "hit@3": 0.688,
+     "mrr@5": 0.618,
+     "latencia_media_ms": 19.7,
+     "detalhes": [
+      {
+       "pergunta": "Como sei se o sensor de vibração travou?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-04",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-PRC-01",
+        "OS-2026-012",
+        "DOC-REF-01",
+        "OS-2026-009"
+       ],
+       "posicao_primeiro_relevante": null,
+       "melhor_similaridade": 0.69
+      },
+      {
+       "pergunta": "O que significa um score igual a 1 no detector?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-OPR-02",
+        "DOC-MOD-01",
+        "DOC-OPR-01",
+        "DOC-MOD-02",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": 0.656
+      },
+      {
+       "pergunta": "Por que a carcaça esquenta depois que o motor é desligado?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-OPR-01"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-ATV-01",
+        "DOC-PRC-05",
+        "DOC-MOD-02",
+        "DOC-PRC-02"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": 0.64
+      },
+      {
+       "pergunta": "Que rolamentos são usados nesses motores?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-03"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-ATV-01",
+        "DOC-ATV-01",
+        "DOC-PRC-05",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.706
+      },
+      {
+       "pergunta": "Posso colocar graxa no rolamento 6205-ZZ?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-03"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "OS-2025-053",
+        "DOC-PRC-03",
+        "OS-2026-033",
+        "OS-2025-090"
+       ],
+       "posicao_primeiro_relevante": 3,
+       "melhor_similaridade": 0.503
+      },
+      {
+       "pergunta": "Quais os limites de vibração da ISO 10816 para máquinas pequenas?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-REF-01"
+       ],
+       "top5": [
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.806
+      },
+      {
+       "pergunta": "O que preciso fazer antes de abrir o motor para manutenção?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEG-01"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "DOC-PRC-05",
+        "OS-2025-090",
+        "DOC-ATV-01",
+        "OS-2026-033"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.608
+      },
+      {
+       "pergunta": "Quem está autorizado a medir a corrente do motor?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEG-01",
+        "DOC-PRC-02"
+       ],
+       "top5": [
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-PRC-04",
+        "DOC-ATV-01",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": null,
+       "melhor_similaridade": 0.605
+      },
+      {
+       "pergunta": "Como um rotor desbalanceado aparece nos sinais do sensor?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-02",
+        "DOC-PRC-01"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-MOD-02",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-ATV-01"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": 0.693
+      },
+      {
+       "pergunta": "O que indica um fator de crest elevado?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-03",
+        "DOC-SEN-01",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-MOD-02",
+        "DOC-MOD-01",
+        "DOC-MOD-02",
+        "DOC-MOD-01",
+        "DOC-MOD-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.478
+      },
+      {
+       "pergunta": "Como reconhecer nos dados que o motor parou sem ninguém mandar?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-05",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-PRC-03",
+        "DOC-PRC-05",
+        "DOC-MOD-01",
+        "DOC-OPR-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.668
+      },
+      {
+       "pergunta": "O motor faz um zumbido mas não gira, o que pode ser?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-05"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-PRC-03",
+        "DOC-ATV-01",
+        "DOC-REF-01",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.654
+      },
+      {
+       "pergunta": "Por que a aceleração de pico fica em zero logo depois da partida?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEN-01",
+        "DOC-PRC-04"
+       ],
+       "top5": [
+        "DOC-PRC-04",
+        "DOC-ATV-01",
+        "DOC-PRC-05",
+        "DOC-PRC-02",
+        "DOC-MOD-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.605
+      },
+      {
+       "pergunta": "Qual motor trabalha mais quente?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-OPR-01",
+        "OS-2026-033"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-OPR-01",
+        "DOC-PRC-02",
+        "DOC-ATV-01",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.628
+      },
+      {
+       "pergunta": "Quantas leituras foram registradas no histórico de maio?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-OPR-01"
+       ],
+       "top5": [
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-SEN-01",
+        "DOC-ATV-01",
+        "DOC-OPR-01"
+       ],
+       "posicao_primeiro_relevante": 5,
+       "melhor_similaridade": 0.35
+      },
+      {
+       "pergunta": "As coletas feitas pela API em agosto mostraram algum problema?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-OPR-02"
+       ],
+       "top5": [
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.547
+      },
+      {
+       "pergunta": "Em qual porta do IO-Link Master está ligado o MOTOR-02?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "OS-2026-012"
+       ],
+       "top5": [
+        "OS-2026-009",
+        "OS-2026-012",
+        "OS-2026-024",
+        "DOC-ATV-01",
+        "OS-2026-047"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": 0.61
+      },
+      {
+       "pergunta": "Quando foi trocado o rolamento?",
+       "filtros": {
+        "ativo": "MOTOR-02"
+       },
+       "relevantes": [
+        "OS-2025-053"
+       ],
+       "top5": [
+        "OS-2025-053",
+        "DOC-OPR-01",
+        "DOC-PRC-01",
+        "OS-2025-090",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.408
+      },
+      {
+       "pergunta": "Já houve desarme da proteção térmica?",
+       "filtros": {
+        "ativo": "MOTOR-02"
+       },
+       "relevantes": [
+        "OS-2025-090"
+       ],
+       "top5": [
+        "DOC-PRC-02",
+        "DOC-PRC-02",
+        "DOC-SEG-01",
+        "DOC-PRC-02",
+        "DOC-ATV-01"
+       ],
+       "posicao_primeiro_relevante": null,
+       "melhor_similaridade": 0.549
+      },
+      {
+       "pergunta": "Qual foi o problema com o capacitor?",
+       "filtros": {
+        "ativo": "MOTOR-01"
+       },
+       "relevantes": [
+        "OS-2025-041"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-ATV-01",
+        "DOC-PRC-05",
+        "OS-2025-041",
+        "DOC-SEG-01"
+       ],
+       "posicao_primeiro_relevante": 4,
+       "melhor_similaridade": 0.597
+      },
+      {
+       "pergunta": "Que manutenções foram feitas?",
+       "filtros": {
+        "ativo": "MOTOR-01",
+        "inicio": "2025-01-01",
+        "fim": "2025-12-31"
+       },
+       "relevantes": [
+        "OS-2025-014",
+        "OS-2025-041",
+        "OS-2025-077"
+       ],
+       "top5": [
+        "OS-2025-014",
+        "OS-2025-077",
+        "OS-2025-041"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.351
+      },
+      {
+       "pergunta": "Teve problema de comunicação do sensor?",
+       "filtros": {
+        "ativo": "MOTOR-02",
+        "inicio": "2026-04-01",
+        "fim": "2026-04-30"
+       },
+       "relevantes": [
+        "OS-2026-024"
+       ],
+       "top5": [
+        "OS-2026-024"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.395
+      },
+      {
+       "pergunta": "Quais ordens de serviço ainda estão em aberto?",
+       "filtros": {},
+       "relevantes": [
+        "OS-2026-075",
+        "OS-2026-076"
+       ],
+       "top5": [
+        "OS-2025-014",
+        "OS-2026-067",
+        "OS-2025-077",
+        "OS-2025-022",
+        "OS-2026-031"
+       ],
+       "posicao_primeiro_relevante": null,
+       "melhor_similaridade": 0.526
+      },
+      {
+       "pergunta": "O que fazer quando a severidade for CRITICO?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01",
+        "DOC-SEG-01"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "DOC-SEG-01",
+        "DOC-MOD-01",
+        "DOC-SEG-01",
+        "DOC-SEG-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.484
+      },
+      {
+       "pergunta": "Por que o alarme não toca enquanto o motor está partindo?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-PRC-05",
+        "DOC-PRC-02",
+        "DOC-PRC-03",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": null,
+       "melhor_similaridade": 0.59
+      },
+      {
+       "pergunta": "Como conferir o alinhamento do acoplamento?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-01"
+       ],
+       "top5": [
+        "DOC-PRC-04",
+        "DOC-MOD-02",
+        "DOC-MOD-01",
+        "DOC-MOD-02",
+        "DOC-MOD-02"
+       ],
+       "posicao_primeiro_relevante": null,
+       "melhor_similaridade": 0.481
+      },
+      {
+       "pergunta": "Como o sistema percebe que o sensor perdeu a calibração?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-02",
+        "DOC-PRC-04"
+       ],
+       "top5": [
+        "DOC-PRC-04",
+        "DOC-SEN-01",
+        "DOC-MOD-02",
+        "DOC-MOD-02",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.723
+      },
+      {
+       "pergunta": "Qual é a velocidade normal de aquecimento com carga?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-OPR-01",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-PRC-02",
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-ATV-01",
+        "DOC-MOD-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.657
+      },
+      {
+       "pergunta": "O que é o regime transiente?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "OS-2025-014",
+        "OS-2025-077",
+        "OS-2026-067",
+        "DOC-MOD-02",
+        "OS-2025-022"
+       ],
+       "posicao_primeiro_relevante": null,
+       "melhor_similaridade": 0.438
+      },
+      {
+       "pergunta": "O sensor consegue medir a rotação do eixo?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-SEN-01"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-PRC-01",
+        "DOC-PRC-01",
+        "DOC-SEN-01",
+        "DOC-MOD-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.606
+      },
+      {
+       "pergunta": "Como converter os bytes do payload PDI em grandezas físicas?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEN-01"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-SEN-01",
+        "DOC-SEN-01",
+        "DOC-REF-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.383
+      },
+      {
+       "pergunta": "Aletas sujas causam que tipo de problema?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-02",
+        "DOC-ATV-01",
+        "OS-2025-090"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "DOC-MOD-02",
+        "DOC-MOD-02",
+        "DOC-MOD-01",
+        "DOC-MOD-01"
+       ],
+       "posicao_primeiro_relevante": null,
+       "melhor_similaridade": 0.393
+      }
+     ]
+    },
+    "lexico": {
+     "hit@1": 0.688,
+     "hit@3": 0.938,
+     "mrr@5": 0.803,
+     "latencia_media_ms": 0.2,
+     "detalhes": [
+      {
+       "pergunta": "Como sei se o sensor de vibração travou?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-04",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "OS-2026-012",
+        "OS-2026-009",
+        "DOC-REF-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": null,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "O que significa um score igual a 1 no detector?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-MOD-01",
+        "DOC-MOD-01",
+        "DOC-OPR-02",
+        "DOC-MOD-01",
+        "DOC-MOD-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Por que a carcaça esquenta depois que o motor é desligado?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-OPR-01"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-SEG-01",
+        "DOC-PRC-02",
+        "DOC-PRC-02",
+        "DOC-PRC-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Que rolamentos são usados nesses motores?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-03"
+       ],
+       "top5": [
+        "OS-2025-053",
+        "DOC-PRC-03",
+        "DOC-SEN-01",
+        "DOC-PRC-03",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Posso colocar graxa no rolamento 6205-ZZ?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-03"
+       ],
+       "top5": [
+        "OS-2025-053",
+        "DOC-PRC-03",
+        "DOC-ATV-01",
+        "DOC-PRC-03",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Quais os limites de vibração da ISO 10816 para máquinas pequenas?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-REF-01"
+       ],
+       "top5": [
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "O que preciso fazer antes de abrir o motor para manutenção?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEG-01"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "DOC-PRC-04",
+        "DOC-ATV-01",
+        "DOC-ATV-01",
+        "OS-2026-033"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Quem está autorizado a medir a corrente do motor?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEG-01",
+        "DOC-PRC-02"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "DOC-PRC-02",
+        "DOC-SEG-01",
+        "DOC-PRC-05",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Como um rotor desbalanceado aparece nos sinais do sensor?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-02",
+        "DOC-PRC-01"
+       ],
+       "top5": [
+        "DOC-MOD-02",
+        "DOC-PRC-01",
+        "DOC-PRC-05",
+        "DOC-PRC-04",
+        "DOC-PRC-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "O que indica um fator de crest elevado?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-03",
+        "DOC-SEN-01",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-PRC-03",
+        "DOC-PRC-01",
+        "DOC-PRC-03",
+        "DOC-PRC-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Como reconhecer nos dados que o motor parou sem ninguém mandar?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-05",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-MOD-01",
+        "DOC-PRC-03",
+        "DOC-SEN-01",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "O motor faz um zumbido mas não gira, o que pode ser?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-05"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-PRC-03",
+        "DOC-MOD-01",
+        "DOC-SEG-01",
+        "DOC-SEG-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Por que a aceleração de pico fica em zero logo depois da partida?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEN-01",
+        "DOC-PRC-04"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-ATV-01",
+        "DOC-PRC-04",
+        "DOC-MOD-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Qual motor trabalha mais quente?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-OPR-01",
+        "OS-2026-033"
+       ],
+       "top5": [
+        "DOC-PRC-02",
+        "DOC-SEG-01",
+        "OS-2026-033",
+        "DOC-OPR-01",
+        "DOC-ATV-01"
+       ],
+       "posicao_primeiro_relevante": 3,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Quantas leituras foram registradas no histórico de maio?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-OPR-01"
+       ],
+       "top5": [
+        "DOC-OPR-02",
+        "DOC-ATV-01",
+        "DOC-OPR-01",
+        "DOC-ATV-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 3,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "As coletas feitas pela API em agosto mostraram algum problema?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-OPR-02"
+       ],
+       "top5": [
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-SEN-01",
+        "DOC-OPR-02",
+        "DOC-OPR-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Em qual porta do IO-Link Master está ligado o MOTOR-02?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "OS-2026-012"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-SEN-01",
+        "OS-2026-012",
+        "DOC-PRC-04",
+        "OS-2026-009"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Quando foi trocado o rolamento?",
+       "filtros": {
+        "ativo": "MOTOR-02"
+       },
+       "relevantes": [
+        "OS-2025-053"
+       ],
+       "top5": [
+        "OS-2025-053",
+        "DOC-PRC-03",
+        "DOC-PRC-03",
+        "DOC-PRC-03",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Já houve desarme da proteção térmica?",
+       "filtros": {
+        "ativo": "MOTOR-02"
+       },
+       "relevantes": [
+        "OS-2025-090"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-PRC-02",
+        "DOC-SEG-01",
+        "DOC-PRC-02",
+        "OS-2025-090"
+       ],
+       "posicao_primeiro_relevante": 5,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Qual foi o problema com o capacitor?",
+       "filtros": {
+        "ativo": "MOTOR-01"
+       },
+       "relevantes": [
+        "OS-2025-041"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "OS-2025-041",
+        "DOC-PRC-05",
+        "DOC-PRC-05",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Que manutenções foram feitas?",
+       "filtros": {
+        "ativo": "MOTOR-01",
+        "inicio": "2025-01-01",
+        "fim": "2025-12-31"
+       },
+       "relevantes": [
+        "OS-2025-014",
+        "OS-2025-041",
+        "OS-2025-077"
+       ],
+       "top5": [
+        "OS-2025-077",
+        "OS-2025-014"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Teve problema de comunicação do sensor?",
+       "filtros": {
+        "ativo": "MOTOR-02",
+        "inicio": "2026-04-01",
+        "fim": "2026-04-30"
+       },
+       "relevantes": [
+        "OS-2026-024"
+       ],
+       "top5": [
+        "OS-2026-024"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Quais ordens de serviço ainda estão em aberto?",
+       "filtros": {},
+       "relevantes": [
+        "OS-2026-075",
+        "OS-2026-076"
+       ],
+       "top5": [
+        "OS-2026-075",
+        "OS-2026-076",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "OS-2026-067"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "O que fazer quando a severidade for CRITICO?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01",
+        "DOC-SEG-01"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "DOC-PRC-01",
+        "DOC-MOD-01",
+        "DOC-PRC-02",
+        "DOC-SEG-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Por que o alarme não toca enquanto o motor está partindo?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-MOD-02",
+        "DOC-MOD-01",
+        "DOC-OPR-01",
+        "DOC-MOD-01",
+        "DOC-ATV-01"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Como conferir o alinhamento do acoplamento?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-01"
+       ],
+       "top5": [
+        "DOC-PRC-01",
+        "DOC-SEN-01",
+        "DOC-PRC-03",
+        "DOC-ATV-01",
+        "OS-2025-077"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Como o sistema percebe que o sensor perdeu a calibração?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-02",
+        "DOC-PRC-04"
+       ],
+       "top5": [
+        "DOC-PRC-04",
+        "DOC-PRC-04",
+        "DOC-MOD-02",
+        "DOC-PRC-04",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Qual é a velocidade normal de aquecimento com carga?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-OPR-01",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-SEN-01",
+        "DOC-ATV-01",
+        "DOC-PRC-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "O que é o regime transiente?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-OPR-01",
+        "DOC-MOD-01",
+        "DOC-MOD-01",
+        "DOC-PRC-05",
+        "DOC-OPR-01"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "O sensor consegue medir a rotação do eixo?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-SEN-01"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-ATV-01",
+        "DOC-PRC-04",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Como converter os bytes do payload PDI em grandezas físicas?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEN-01"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-SEN-01",
+        "DOC-ATV-01",
+        "DOC-SEN-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": null
+      },
+      {
+       "pergunta": "Aletas sujas causam que tipo de problema?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-02",
+        "DOC-ATV-01",
+        "OS-2025-090"
+       ],
+       "top5": [
+        "DOC-MOD-02",
+        "OS-2025-014",
+        "DOC-ATV-01",
+        "OS-2026-067",
+        "OS-2026-033"
+       ],
+       "posicao_primeiro_relevante": 3,
+       "melhor_similaridade": null
+      }
+     ]
+    },
+    "hibrido": {
+     "hit@1": 0.656,
+     "hit@3": 0.812,
+     "mrr@5": 0.754,
+     "latencia_media_ms": 19.8,
+     "detalhes": [
+      {
+       "pergunta": "Como sei se o sensor de vibração travou?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-04",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "OS-2026-012",
+        "OS-2026-009",
+        "DOC-REF-01",
+        "DOC-PRC-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": null,
+       "melhor_similaridade": 0.69
+      },
+      {
+       "pergunta": "O que significa um score igual a 1 no detector?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-OPR-02",
+        "DOC-MOD-01",
+        "DOC-MOD-01",
+        "DOC-MOD-01",
+        "DOC-OPR-01"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": 0.656
+      },
+      {
+       "pergunta": "Por que a carcaça esquenta depois que o motor é desligado?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-OPR-01"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "DOC-PRC-05",
+        "DOC-PRC-02",
+        "DOC-PRC-05",
+        "DOC-MOD-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.64
+      },
+      {
+       "pergunta": "Que rolamentos são usados nesses motores?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-03"
+       ],
+       "top5": [
+        "DOC-PRC-03",
+        "DOC-PRC-03",
+        "DOC-ATV-01",
+        "DOC-OPR-01",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.706
+      },
+      {
+       "pergunta": "Posso colocar graxa no rolamento 6205-ZZ?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-03"
+       ],
+       "top5": [
+        "OS-2025-053",
+        "DOC-ATV-01",
+        "DOC-PRC-03",
+        "DOC-PRC-03",
+        "DOC-PRC-03"
+       ],
+       "posicao_primeiro_relevante": 3,
+       "melhor_similaridade": 0.503
+      },
+      {
+       "pergunta": "Quais os limites de vibração da ISO 10816 para máquinas pequenas?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-REF-01"
+       ],
+       "top5": [
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01",
+        "DOC-REF-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.806
+      },
+      {
+       "pergunta": "O que preciso fazer antes de abrir o motor para manutenção?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEG-01"
+       ],
+       "top5": [
+        "OS-2026-033",
+        "OS-2026-067",
+        "OS-2025-090",
+        "DOC-PRC-05",
+        "OS-2026-047"
+       ],
+       "posicao_primeiro_relevante": null,
+       "melhor_similaridade": 0.608
+      },
+      {
+       "pergunta": "Quem está autorizado a medir a corrente do motor?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEG-01",
+        "DOC-PRC-02"
+       ],
+       "top5": [
+        "DOC-PRC-02",
+        "DOC-PRC-05",
+        "DOC-PRC-04",
+        "DOC-PRC-05",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.605
+      },
+      {
+       "pergunta": "Como um rotor desbalanceado aparece nos sinais do sensor?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-02",
+        "DOC-PRC-01"
+       ],
+       "top5": [
+        "DOC-MOD-02",
+        "DOC-PRC-04",
+        "DOC-PRC-01",
+        "DOC-REF-01",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.693
+      },
+      {
+       "pergunta": "O que indica um fator de crest elevado?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-03",
+        "DOC-SEN-01",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-PRC-03",
+        "DOC-PRC-01",
+        "DOC-MOD-02",
+        "DOC-MOD-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.478
+      },
+      {
+       "pergunta": "Como reconhecer nos dados que o motor parou sem ninguém mandar?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-05",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-PRC-03",
+        "DOC-MOD-01",
+        "DOC-PRC-04",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.668
+      },
+      {
+       "pergunta": "O motor faz um zumbido mas não gira, o que pode ser?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-05"
+       ],
+       "top5": [
+        "DOC-PRC-05",
+        "DOC-PRC-05",
+        "DOC-PRC-04",
+        "DOC-MOD-01",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.654
+      },
+      {
+       "pergunta": "Por que a aceleração de pico fica em zero logo depois da partida?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEN-01",
+        "DOC-PRC-04"
+       ],
+       "top5": [
+        "DOC-PRC-04",
+        "DOC-MOD-02",
+        "DOC-SEN-01",
+        "DOC-ATV-01",
+        "DOC-OPR-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.605
+      },
+      {
+       "pergunta": "Qual motor trabalha mais quente?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-OPR-01",
+        "OS-2026-033"
+       ],
+       "top5": [
+        "DOC-PRC-02",
+        "DOC-OPR-01",
+        "DOC-ATV-01",
+        "OS-2026-033",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": 0.628
+      },
+      {
+       "pergunta": "Quantas leituras foram registradas no histórico de maio?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-OPR-01"
+       ],
+       "top5": [
+        "DOC-OPR-02",
+        "DOC-ATV-01",
+        "DOC-SEN-01",
+        "DOC-OPR-01",
+        "DOC-OPR-02"
+       ],
+       "posicao_primeiro_relevante": 4,
+       "melhor_similaridade": 0.35
+      },
+      {
+       "pergunta": "As coletas feitas pela API em agosto mostraram algum problema?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-OPR-02"
+       ],
+       "top5": [
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-OPR-02",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.547
+      },
+      {
+       "pergunta": "Em qual porta do IO-Link Master está ligado o MOTOR-02?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "OS-2026-012"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "OS-2026-012",
+        "OS-2026-009",
+        "OS-2026-024",
+        "DOC-SEN-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.61
+      },
+      {
+       "pergunta": "Quando foi trocado o rolamento?",
+       "filtros": {
+        "ativo": "MOTOR-02"
+       },
+       "relevantes": [
+        "OS-2025-053"
+       ],
+       "top5": [
+        "OS-2025-053",
+        "DOC-PRC-03",
+        "DOC-PRC-03",
+        "DOC-PRC-01",
+        "DOC-OPR-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.408
+      },
+      {
+       "pergunta": "Já houve desarme da proteção térmica?",
+       "filtros": {
+        "ativo": "MOTOR-02"
+       },
+       "relevantes": [
+        "OS-2025-090"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "DOC-PRC-02",
+        "DOC-PRC-02",
+        "OS-2025-090",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 4,
+       "melhor_similaridade": 0.549
+      },
+      {
+       "pergunta": "Qual foi o problema com o capacitor?",
+       "filtros": {
+        "ativo": "MOTOR-01"
+       },
+       "relevantes": [
+        "OS-2025-041"
+       ],
+       "top5": [
+        "DOC-ATV-01",
+        "OS-2025-041",
+        "DOC-PRC-05",
+        "DOC-PRC-05",
+        "DOC-SEG-01"
+       ],
+       "posicao_primeiro_relevante": 2,
+       "melhor_similaridade": 0.597
+      },
+      {
+       "pergunta": "Que manutenções foram feitas?",
+       "filtros": {
+        "ativo": "MOTOR-01",
+        "inicio": "2025-01-01",
+        "fim": "2025-12-31"
+       },
+       "relevantes": [
+        "OS-2025-014",
+        "OS-2025-041",
+        "OS-2025-077"
+       ],
+       "top5": [
+        "OS-2025-014",
+        "OS-2025-077",
+        "OS-2025-041"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.351
+      },
+      {
+       "pergunta": "Teve problema de comunicação do sensor?",
+       "filtros": {
+        "ativo": "MOTOR-02",
+        "inicio": "2026-04-01",
+        "fim": "2026-04-30"
+       },
+       "relevantes": [
+        "OS-2026-024"
+       ],
+       "top5": [
+        "OS-2026-024"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.395
+      },
+      {
+       "pergunta": "Quais ordens de serviço ainda estão em aberto?",
+       "filtros": {},
+       "relevantes": [
+        "OS-2026-075",
+        "OS-2026-076"
+       ],
+       "top5": [
+        "OS-2026-075",
+        "OS-2026-067",
+        "OS-2025-077",
+        "OS-2026-076",
+        "OS-2025-014"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.526
+      },
+      {
+       "pergunta": "O que fazer quando a severidade for CRITICO?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01",
+        "DOC-SEG-01"
+       ],
+       "top5": [
+        "DOC-SEG-01",
+        "DOC-MOD-01",
+        "DOC-PRC-01",
+        "DOC-PRC-02",
+        "DOC-MOD-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.484
+      },
+      {
+       "pergunta": "Por que o alarme não toca enquanto o motor está partindo?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-MOD-01",
+        "DOC-OPR-01",
+        "DOC-PRC-05",
+        "DOC-PRC-05",
+        "DOC-OPR-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.59
+      },
+      {
+       "pergunta": "Como conferir o alinhamento do acoplamento?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-01"
+       ],
+       "top5": [
+        "DOC-PRC-04",
+        "DOC-SEN-01",
+        "DOC-MOD-02",
+        "DOC-MOD-02",
+        "DOC-PRC-01"
+       ],
+       "posicao_primeiro_relevante": 5,
+       "melhor_similaridade": 0.481
+      },
+      {
+       "pergunta": "Como o sistema percebe que o sensor perdeu a calibração?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-02",
+        "DOC-PRC-04"
+       ],
+       "top5": [
+        "DOC-PRC-04",
+        "DOC-PRC-04",
+        "DOC-MOD-02",
+        "DOC-PRC-04",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.723
+      },
+      {
+       "pergunta": "Qual é a velocidade normal de aquecimento com carga?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-OPR-01",
+        "DOC-MOD-02"
+       ],
+       "top5": [
+        "DOC-PRC-02",
+        "DOC-PRC-02",
+        "DOC-ATV-01",
+        "DOC-PRC-02",
+        "DOC-MOD-02"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.657
+      },
+      {
+       "pergunta": "O que é o regime transiente?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-MOD-01"
+       ],
+       "top5": [
+        "DOC-MOD-02",
+        "DOC-OPR-01",
+        "OS-2026-075",
+        "DOC-MOD-01",
+        "DOC-PRC-05"
+       ],
+       "posicao_primeiro_relevante": 4,
+       "melhor_similaridade": 0.438
+      },
+      {
+       "pergunta": "O sensor consegue medir a rotação do eixo?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-ATV-01",
+        "DOC-SEN-01"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-PRC-01",
+        "DOC-PRC-02",
+        "DOC-MOD-02",
+        "DOC-PRC-04"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.606
+      },
+      {
+       "pergunta": "Como converter os bytes do payload PDI em grandezas físicas?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-SEN-01"
+       ],
+       "top5": [
+        "DOC-SEN-01",
+        "DOC-SEN-01",
+        "DOC-SEN-01",
+        "DOC-SEN-01",
+        "DOC-REF-01"
+       ],
+       "posicao_primeiro_relevante": 1,
+       "melhor_similaridade": 0.383
+      },
+      {
+       "pergunta": "Aletas sujas causam que tipo de problema?",
+       "filtros": {},
+       "relevantes": [
+        "DOC-PRC-02",
+        "DOC-ATV-01",
+        "OS-2025-090"
+       ],
+       "top5": [
+        "DOC-MOD-02",
+        "DOC-PRC-04",
+        "DOC-PRC-02",
+        "DOC-SEG-01",
+        "DOC-MOD-02"
+       ],
+       "posicao_primeiro_relevante": 3,
+       "melhor_similaridade": 0.393
+      }
+     ]
+    }
+   },
+   "similaridade_dentro": [
+    0.69,
+    0.656,
+    0.64,
+    0.706,
+    0.503,
+    0.806,
+    0.608,
+    0.605,
+    0.693,
+    0.478,
+    0.668,
+    0.654,
+    0.605,
+    0.628,
+    0.35,
+    0.547,
+    0.61,
+    0.408,
+    0.549,
+    0.597,
+    0.351,
+    0.395,
+    0.526,
+    0.484,
+    0.59,
+    0.481,
+    0.723,
+    0.657,
+    0.438,
+    0.606,
+    0.383,
+    0.393
+   ],
+   "similaridade_fora": [
+    0.33,
+    0.122,
+    0.184,
+    0.228,
+    0.053,
+    0.184,
+    0.192,
+    0.464
+   ],
+   "limiar": {
+    "limiar": 0.35,
+    "acuracia_balanceada": 0.938,
+    "dentro_aceitas": 1.0,
+    "fora_rejeitadas": 0.875,
+    "margem": -0.114
+   }
+  }
+ ]
+}

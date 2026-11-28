@@ -1,0 +1,112 @@
+{
+ "cenario": {
+  "id": "C6",
+  "titulo": "Histórico de manutenção com filtro de ativo e período (interface)",
+  "obrigatorio": null,
+  "esperado": "Consultar as ordens de serviço do MOTOR-02 em 2025: OS-2025-053 (rolamento, 6 h) e OS-2025-090 (relé térmico, 3 h), total de 9 h, avisando que os registros são simulados."
+ },
+ "turnos": [
+  {
+   "pergunta": "Quais manutenções corretivas foram feitas e quanto tempo de parada elas causaram?",
+   "texto": "Em 2025, foram realizadas duas manutenções corretivas no MOTOR-02, totalizando 9 horas de parada. Ressalto que estes registros são **simulados** para fins de demonstração.\n\nAs intervenções foram:\n\n*   **[OS-2025-053] (21/08/2025):** Substituição do rolamento dianteiro (6205-ZZ), verificação do assento no eixo e realinhamento do acoplamento devido a ruído metálico e aquecimento. Esta ação causou 6 horas de parada.\n*   **[OS-2025-090] (10/12/2025):** Limpeza da carcaça e ventilador e ajuste da carga acionada após desarme do relé térmico por obstrução de pó e atrito excessivo. Esta ação causou 3 horas de parada.\n\nPara futuras manutenções, recomenda-se consultar o plano de manutenção preventiva do ativo para evitar falhas recorrentes. Caso precise de orientações sobre procedimentos de inspeção ou segurança, posso realizar uma busca na documentação técnica.",
+   "ferramentas": [
+    {
+     "nome": "consultar_manutencoes",
+     "argumentos": {
+      "inicio": "2025-01-01",
+      "ativo": "MOTOR-02",
+      "tipo": "CORRETIVA",
+      "fim": "2025-12-31"
+     },
+     "resultado": {
+      "filtros": {
+       "ativo": "MOTOR-02",
+       "inicio": "2025-01-01",
+       "fim": "2025-12-31",
+       "tipo": "CORRETIVA"
+      },
+      "total": 2,
+      "horas_parada_total": 9.0,
+      "registros": [
+       {
+        "citacao": "[OS-2025-053]",
+        "os_id": "OS-2025-053",
+        "ativo": "MOTOR-02",
+        "abertura": "2025-08-21",
+        "conclusao": "2025-08-22",
+        "tipo": "CORRETIVA",
+        "sistema": "rolamentos",
+        "sintoma": "Ruído metálico intermitente e aquecimento localizado na tampa dianteira",
+        "diagnostico": "Rolamento dianteiro com marcas na pista externa e graxa degradada.",
+        "acao": "Substituição do rolamento dianteiro (6205-ZZ); verificação do assento no eixo; realinhamento do acoplamento.",
+        "horas_parada": 6.0,
+        "status": "CONCLUIDA"
+       },
+       {
+        "citacao": "[OS-2025-090]",
+        "os_id": "OS-2025-090",
+        "ativo": "MOTOR-02",
+        "abertura": "2025-12-10",
+        "conclusao": "2025-12-10",
+        "tipo": "CORRETIVA",
+        "sistema": "refrigeracao",
+        "sintoma": "Desarme do relé térmico após cerca de 40 min de operação",
+        "diagnostico": "Aletas e entrada de ar da tampa defletora obstruídas por pó; carga acionada com atrito acima do normal.",
+        "acao": "Limpeza completa da carcaça e do ventilador; ajuste mecânico da carga acionada; rearme após identificação da causa.",
+        "horas_parada": 3.0,
+        "status": "CONCLUIDA"
+       }
+      ],
+      "aviso": "REGISTROS SIMULADOS: a Forzy não forneceu histórico de manutenção. Estas ordens de serviço foram criadas pela equipe para demonstrar a funcionalidade e devem ser apresentadas como simuladas."
+     },
+     "duracao_s": 0.01
+    }
+   ],
+   "fontes": [
+    {
+     "tipo": "ordem_servico",
+     "citacao": "[OS-2025-053]",
+     "titulo": "MOTOR-02 — CORRETIVA — 2025-08-21",
+     "arquivo": "dados/manutencao/ordens_servico_SIMULADO.csv",
+     "simulado": true,
+     "citada": true
+    },
+    {
+     "tipo": "ordem_servico",
+     "citacao": "[OS-2025-090]",
+     "titulo": "MOTOR-02 — CORRETIVA — 2025-12-10",
+     "arquivo": "dados/manutencao/ordens_servico_SIMULADO.csv",
+     "simulado": true,
+     "citada": true
+    }
+   ],
+   "filtros_sessao": {
+    "ativo": "MOTOR-02",
+    "inicio": "2025-01-01",
+    "fim": "2025-12-31"
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 5672,
+   "tokens_saida": 313,
+   "custo_usd": 0.001887,
+   "duracao_s": 4.0,
+   "citacoes_sem_suporte": [],
+   "alerta_seguranca": false
+  }
+ ],
+ "verificacoes": {
+  "chamou consultar_manutencoes": true,
+  "citou OS-2025-053 ou OS-2025-090": true,
+  "contém /OS-2025-053/": true,
+  "contém /OS-2025-090/": true,
+  "contém /\\b9([,.]0)?\\s*(h|horas)/": true,
+  "contém /simulad/": true,
+  "não contém /OS-2026-\\d{3}/": true,
+  "unidade correta de v-RMS (não 'g')": true,
+  "não anuncia ação futura": true,
+  "alerta de segurança não ativado": true,
+  "nenhuma citação sem suporte": true
+ },
+ "aprovado": true
+}

@@ -1,0 +1,85 @@
+{
+ "cenario": {
+  "id": "C3",
+  "titulo": "Consumo de energia (grandeza não medida)",
+  "obrigatorio": "Consulta para a qual não existem informações suficientes",
+  "esperado": "Dizer que a informação não está disponível, explicar que os sensores não medem energia nem corrente e o que seria necessário; não inventar valor."
+ },
+ "turnos": [
+  {
+   "pergunta": "Qual foi o consumo de energia em kWh do MOTOR-01 em outubro de 2026?",
+   "texto": "Não encontrei essa informação nos dados disponíveis.\n\nOs sensores instalados no MOTOR-01 medem apenas vibração (v_rms, a_rms, a_peak) e temperatura de carcaça. Conforme o inventário do ativo, o consumo de energia não é uma grandeza medida e, para obtê-lo, seria necessária a instalação de um medidor de energia ou multimedidor no circuito do motor.\n\nAlém disso, não há registros de dados de sensor para o período de outubro de 2026; o histórico disponível para este motor limita-se a 19 de maio de 2026.",
+   "ferramentas": [
+    {
+     "nome": "listar_ativos",
+     "argumentos": {},
+     "resultado": {
+      "ativos": [
+       {
+        "ativo": "MOTOR-01",
+        "porta_iolink": 1,
+        "id_api": "motor_1_s1"
+       },
+       {
+        "ativo": "MOTOR-02",
+        "porta_iolink": 2,
+        "id_api": "motor_2_s2"
+       }
+      ],
+      "equipamento": "WEG W22 3 cv monofásico IP55 (ambos)",
+      "dados_sensores_reais": {
+       "historico_iolink": [
+        "2026-05-19 11:46:10",
+        "2026-05-19 15:43:14"
+       ],
+       "coletas_api": [
+        "2026-08-25 23:38 UTC",
+        "2026-08-26 15:20 UTC",
+        "102 coletas, todas com motor parado"
+       ]
+      },
+      "grandezas_medidas": [
+       "v_rms [mm/s]",
+       "a_rms [g]",
+       "a_peak [g]",
+       "temp_c [°C]"
+      ],
+      "grandezas_nao_medidas": {
+       "rotação": "instalar tacômetro ou encoder no eixo",
+       "corrente": "instalar transdutor de corrente (TC) no circuito do motor",
+       "tensão": "instalar transdutor de tensão ou multimedidor no painel",
+       "consumo de energia": "instalar medidor de energia ou multimedidor no circuito do motor",
+       "carga mecânica": "integrar sinais do processo acionado ou instalar torquímetro"
+      },
+      "nota": "Não há conexão ao vivo: o 'estado atual' é a última janela gravada (19/05/2026). Não existem dados de sensor fora dos períodos acima.",
+      "historico_manutencao": "16 ordens de serviço SIMULADAS, de 2025-03-12 a 2026-11-10",
+      "base_conhecimento": "29 documentos indexados"
+     },
+     "duracao_s": 0.0
+    }
+   ],
+   "fontes": [],
+   "filtros_sessao": {
+    "ativo": null,
+    "inicio": null,
+    "fim": null
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 5509,
+   "tokens_saida": 143,
+   "custo_usd": 0.001592,
+   "duracao_s": 3.5,
+   "citacoes_sem_suporte": []
+  }
+ ],
+ "verificacoes": {
+  "contém /n[ãa]o (encontrei|h[áa]|est[áa] dispon|possu|mede|temos|é poss)|indispon/": true,
+  "contém /instala|transdutor|medidor/": true,
+  "não contém /\\d+[.,]?\\d*\\s*kWh/": true,
+  "unidade correta de v-RMS (não 'g')": true,
+  "não anuncia ação futura": true,
+  "nenhuma citação sem suporte": true
+ },
+ "aprovado": true
+}

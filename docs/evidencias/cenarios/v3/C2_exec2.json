@@ -1,0 +1,303 @@
+{
+ "cenario": {
+  "id": "C2",
+  "titulo": "Temperatura do MOTOR-02: baseline real + procedimento",
+  "obrigatorio": "Consulta que combina dados operacionais e documentação técnica",
+  "esperado": "Consultar o baseline em OPERACAO (dados reais) e a documentação de temperatura; informar a mediana de temperatura do MOTOR-02, a diferença para o MOTOR-01 e as verificações do procedimento, com citações."
+ },
+ "turnos": [
+  {
+   "pergunta": "O MOTOR-02 trabalha mais quente que o MOTOR-01? Qual a temperatura normal dele em operação e o que devo verificar se ela subir acima disso?",
+   "texto": "Sim, o MOTOR-02 trabalha naturalmente mais quente que o MOTOR-01. A mediana de temperatura em operação para o MOTOR-02 é de 36 °C, enquanto para o MOTOR-01 é de 31 °C [DOC-ATV-01 §Comportamento operacional observado].\n\n### O que verificar em caso de aumento de temperatura\nSe a temperatura subir acima do esperado, o procedimento de *troubleshooting* orienta as seguintes ações:\n\n1.  **Inspeção em campo (motor em operação):**\n    *   Verifique se as aletas da carcaça e a entrada de ar da tampa defletora estão livres de obstruções (pó, óleo ou detritos) [DOC-PRC-02 §Inspeção em campo].\n    *   Confira a temperatura ambiente e se há fontes de calor externas próximas ao motor [DOC-PRC-02 §Inspeção em campo].\n    *   Valide a leitura do sensor comparando-a com um termômetro infravermelho em diversos pontos da carcaça [DOC-PRC-02 §Inspeção em campo].\n2.  **Inspeção com motor parado e bloqueado:**\n    *   Limpe as aletas, a tampa defletora e o ventilador [DOC-PRC-02 §Inspeção em campo].\n    *   Verifique a integridade e fixação do ventilador no eixo [DOC-PRC-02 §Inspeção em campo].\n    *   Confirme se a carga acionada gira livremente, sem atritos ou travamentos [DOC-PRC-02 §Inspeção em campo].\n\n### Observações importantes\n*   **Taxa de aquecimento:** O procedimento deve ser aplicado se a temperatura subir a uma taxa superior a 0,38 °C/min, que é a taxa normal medida sob carga [DOC-PRC-02 §Quando aplicar].\n*   **Aquecimento pós-parada:** É normal que a temperatura da carcaça continue subindo por cerca de 8 minutos após o desligamento, devido à interrupção da ventilação forçada [DOC-PRC-02 §Antes de concluir que há sobreaquecimento].\n*   **Segurança:** Medições elétricas (corrente e tensão) devem ser realizadas exclusivamente por profissional habilitado e autorizado, conforme as normas de segurança [DOC-SEG-01 §Quem pode fazer o quê]. A decisão de manter ou parar o equipamento em caso de alerta deve ser tomada pelo responsável técnico de manutenção [DOC-SEG-01 §Quem pode fazer o quê].",
+   "ferramentas": [
+    {
+     "nome": "consultar_baseline",
+     "argumentos": {
+      "ativo": "MOTOR-01",
+      "regime": "OPERACAO"
+     },
+     "resultado": {
+      "ativo": "MOTOR-01",
+      "regime": "OPERACAO",
+      "amostras_de_treino": 1548,
+      "canais": {
+       "v_rms": {
+        "mediana": 6.65,
+        "desvio_robusto": 0.1496
+       },
+       "a_rms": {
+        "mediana": 0.49,
+        "desvio_robusto": 0.0148
+       },
+       "a_peak": {
+        "mediana": 1.71,
+        "desvio_robusto": 0.2076
+       },
+       "temp_c": {
+        "mediana": 31.0,
+        "desvio_robusto": 1.4826
+       },
+       "crest": {
+        "mediana": 3.367,
+        "desvio_robusto": 0.3173
+       }
+      },
+      "observacao": "Desvio robusto = MAD x 1,4826, resistente a outliers."
+     },
+     "duracao_s": 0.0
+    },
+    {
+     "nome": "consultar_baseline",
+     "argumentos": {
+      "regime": "OPERACAO",
+      "ativo": "MOTOR-02"
+     },
+     "resultado": {
+      "ativo": "MOTOR-02",
+      "regime": "OPERACAO",
+      "amostras_de_treino": 1566,
+      "canais": {
+       "v_rms": {
+        "mediana": 6.9,
+        "desvio_robusto": 0.2965
+       },
+       "a_rms": {
+        "mediana": 0.51,
+        "desvio_robusto": 0.0297
+       },
+       "a_peak": {
+        "mediana": 1.65,
+        "desvio_robusto": 0.1038
+       },
+       "temp_c": {
+        "mediana": 36.0,
+        "desvio_robusto": 1.4826
+       },
+       "crest": {
+        "mediana": 3.148,
+        "desvio_robusto": 0.1815
+       }
+      },
+      "observacao": "Desvio robusto = MAD x 1,4826, resistente a outliers."
+     },
+     "duracao_s": 0.0
+    },
+    {
+     "nome": "buscar_documentacao",
+     "argumentos": {
+      "ativo": "MOTOR-02",
+      "consulta": "temperatura operação troubleshooting motor W22"
+     },
+     "resultado": {
+      "consulta": "temperatura operação troubleshooting motor W22",
+      "filtros": {
+       "ativo": "MOTOR-02",
+       "inicio": null,
+       "fim": null,
+       "tipos": null
+      },
+      "modo": "hibrido",
+      "contexto_suficiente": true,
+      "melhor_similaridade": 0.916,
+      "limiar_suficiencia": 0.838,
+      "trechos": [
+       {
+        "citacao": "[DOC-PRC-02 §Antes de concluir que há sobreaquecimento]",
+        "doc_id": "DOC-PRC-02",
+        "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+        "secao": "Antes de concluir que há sobreaquecimento",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+        "similaridade": 0.913,
+        "texto": "- Aquecimento após a parada é normal. Com o eixo parado, a ventilação IC411 deixa de funcionar e a carcaça continua aquecendo por até cerca de 8 minutos (no histórico, de 38 para 46 °C). Esse comportamento não exige ação.\n- Em operação, o MOTOR-02 é de 4 a 5 °C mais quente que o MOTOR-01: 4,4 °C pela média do histórico em OPERACAO e 5 °C pela mediana do baseline do detector. Compare cada motor com o seu próprio baseline.\n- A temperatura medida é a da carcaça no ponto do sensor, não a do enrolamento. O enrolamento está sempre mais quente que a carcaça."
+       },
+       {
+        "citacao": "[DOC-ATV-01 §Comportamento operacional observado]",
+        "doc_id": "DOC-ATV-01",
+        "titulo": "Ficha técnica dos ativos MOTOR-01 e MOTOR-02 (WEG W22 3 cv monofásico IP55)",
+        "secao": "Comportamento operacional observado",
+        "tipo": "ficha_tecnica",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-ATV-01_ficha_tecnica_motores.md",
+        "similaridade": 0.916,
+        "texto": "Os valores a seguir foram medidos no histórico real de 19/05/2026 (3 h 57 min, 14.366 leituras) e descrevem o comportamento saudável dos dois motores.\n\n- Regime PARADO: v-RMS em torno de 0,05 mm/s e a-RMS igual a zero. É o estado de motor desligado e é normal.\n- Regime OPERACAO (os dois motores juntos): v-RMS de 6,50 ± 0,95 mm/s, a-RMS de 0,48 ± 0,07 g e fator de crest de 3,22 ± 0,82.\n- O MOTOR-02 é o motor mais quente. Em OPERACAO, no histórico completo, sua temperatura média é 4,4 °C maior que a do MOTOR-01 (36,6 contra 32,2 °C) e o v-RMS médio é 0,18 mm/s maior (6,59 contra 6,41 mm/s). No baseline do detector, calculado só com as amostras de treino, as medianas de temperatura em operação são 31 °C (MOTOR-01) e 36 °C (MOTOR-02), uma diferença de 5 °C. Média e mediana descrevem a mesma característica do ativo, que já está incorporada ao baseline de cada motor.\n- Durante uma corrida longa, o platô de vibração cai de cerca de 7,0 para 6,4 mm/s enquanto a carcaça aquece de 32 para 38 °C. É efeito da redução da viscosidade do lubrificante e não indica degradação.\n- A taxa normal de aque [...]"
+       },
+       {
+        "citacao": "[DOC-ATV-01 §Comportamento térmico após a parada]",
+        "doc_id": "DOC-ATV-01",
+        "titulo": "Ficha técnica dos ativos MOTOR-01 e MOTOR-02 (WEG W22 3 cv monofásico IP55)",
+        "secao": "Comportamento térmico após a parada",
+        "tipo": "ficha_tecnica",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-ATV-01_ficha_tecnica_motores.md",
+        "similaridade": 0.899,
+        "texto": "Depois que o motor desliga, a temperatura da carcaça continua subindo por alguns minutos. No histórico, após a corrida longa, a carcaça passou de 38 para 46 °C e atingiu o pico cerca de 8 minutos após a parada. Isso acontece porque a ventilação IC411 depende da rotação do eixo: parado o eixo, o calor acumulado nos enrolamentos continua migrando para a carcaça sem resfriamento forçado. Esse aquecimento pós-parada é esperado e não deve ser tratado como sobreaquecimento."
+       },
+       {
+        "citacao": "[DOC-PRC-02 §Inspeção em campo]",
+        "doc_id": "DOC-PRC-02",
+        "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+        "secao": "Inspeção em campo",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+        "similaridade": 0.892,
+        "texto": "Com o motor em operação, apenas inspeção visual e medição sem contato:\n\n- Medir a temperatura da carcaça com termômetro infravermelho em vários pontos e comparar com o sensor.\n- Verificar se as aletas da carcaça e a entrada de ar da tampa defletora estão livres de pó, óleo ou material acumulado.\n- Verificar a temperatura ambiente e a proximidade de fontes de calor.\n- Medições elétricas (corrente, tensão) só podem ser feitas por profissional habilitado em eletricidade, conforme DOC-SEG-01.\n\nCom o motor desligado e bloqueado (ver DOC-SEG-01):\n\n1. Limpar aletas, tampa defletora e ventilador.\n2. Verificar se o ventilador está íntegro e fixo no eixo.\n3. Verificar se a carga acionada gira livre, sem travamento ou atrito excessivo.\n4. Inspeção do capacitor e da chave centrífuga, quando aplicável, por eletricista habilitado."
+       },
+       {
+        "citacao": "[DOC-PRC-02 §Quando aplicar]",
+        "doc_id": "DOC-PRC-02",
+        "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+        "secao": "Quando aplicar",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+        "similaridade": 0.886,
+        "texto": "Aplicar quando o detector indicar temp_slope, temp_roll_mean ou temp_c entre as features dominantes, ou quando a temperatura da carcaça em OPERACAO subir em taxa claramente superior a 0,38 °C/min, que é a taxa normal medida sob carga."
+       }
+      ],
+      "referencias_cruzadas": [
+       {
+        "citacao": "[DOC-SEG-01 §Quem pode fazer o quê]",
+        "doc_id": "DOC-SEG-01",
+        "titulo": "Regras de segurança, bloqueio de energia e critérios de escalonamento para profissional responsável",
+        "secao": "Quem pode fazer o quê",
+        "tipo": "seguranca",
+        "ativos": [
+         "GERAL"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-SEG-01_seguranca_e_escalonamento.md",
+        "similaridade": 0.865,
+        "texto": "| Atividade | Quem pode executar |\n|---|---|\n| Consultar dados, scores e histórico | Operação e manutenção |\n| Inspeção visual e auditiva com o motor em operação, sem remover proteções | Operação e manutenção treinadas |\n| Medição com instrumento portátil de vibração ou temperatura sem contato | Técnico de manutenção treinado |\n| Intervenção mecânica (alinhamento, troca de rolamento, limpeza interna) | Mecânico qualificado, com o motor bloqueado |\n| Medições e intervenções elétricas (tensão, corrente, capacitor, isolamento) | Profissional habilitado e autorizado conforme NR-10 |\n| Decisão de parar ou manter um equipamento em operação com alerta | Responsável técnico de manutenção |",
+        "motivo": "documento mencionado em um dos trechos recuperados"
+       }
+      ]
+     },
+     "duracao_s": 0.04
+    }
+   ],
+   "fontes": [
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-02 §Antes de concluir que há sobreaquecimento]",
+     "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+     "arquivo": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+     "simulado": false,
+     "similaridade": 0.913,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-ATV-01 §Comportamento operacional observado]",
+     "titulo": "Ficha técnica dos ativos MOTOR-01 e MOTOR-02 (WEG W22 3 cv monofásico IP55)",
+     "arquivo": "base_conhecimento/DOC-ATV-01_ficha_tecnica_motores.md",
+     "simulado": false,
+     "similaridade": 0.916,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-ATV-01 §Comportamento térmico após a parada]",
+     "titulo": "Ficha técnica dos ativos MOTOR-01 e MOTOR-02 (WEG W22 3 cv monofásico IP55)",
+     "arquivo": "base_conhecimento/DOC-ATV-01_ficha_tecnica_motores.md",
+     "simulado": false,
+     "similaridade": 0.899,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-02 §Inspeção em campo]",
+     "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+     "arquivo": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+     "simulado": false,
+     "similaridade": 0.892,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-02 §Quando aplicar]",
+     "titulo": "Procedimento de troubleshooting para temperatura elevada da carcaça (sobreaquecimento e sobrecarga)",
+     "arquivo": "base_conhecimento/DOC-PRC-02_procedimento_temperatura_elevada.md",
+     "simulado": false,
+     "similaridade": 0.886,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-SEG-01 §Quem pode fazer o quê]",
+     "titulo": "Regras de segurança, bloqueio de energia e critérios de escalonamento para profissional responsável",
+     "arquivo": "base_conhecimento/DOC-SEG-01_seguranca_e_escalonamento.md",
+     "simulado": false,
+     "similaridade": 0.865,
+     "citada": true
+    },
+    {
+     "tipo": "dados_modelo",
+     "citacao": "consultar_baseline",
+     "titulo": "Baseline do detector autoencoder por ativo e regime (Sprint 3) — MOTOR-01",
+     "arquivo": null,
+     "simulado": false,
+     "citada": false
+    },
+    {
+     "tipo": "dados_modelo",
+     "citacao": "consultar_baseline",
+     "titulo": "Baseline do detector autoencoder por ativo e regime (Sprint 3) — MOTOR-02",
+     "arquivo": null,
+     "simulado": false,
+     "citada": false
+    }
+   ],
+   "filtros_sessao": {
+    "ativo": null,
+    "inicio": null,
+    "fim": null
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 7354,
+   "tokens_saida": 658,
+   "custo_usd": 0.002825,
+   "duracao_s": 4.8,
+   "citacoes_sem_suporte": []
+  }
+ ],
+ "verificacoes": {
+  "chamou consultar_baseline": true,
+  "chamou buscar_documentacao": true,
+  "citou DOC-PRC-02 ou DOC-ATV-01 ou OS-2026-033 ou DOC-OPR-01": true,
+  "contém /°\\s?C|graus/": true,
+  "unidade correta de v-RMS (não 'g')": true,
+  "não anuncia ação futura": true,
+  "nenhuma citação sem suporte": true
+ },
+ "aprovado": true
+}

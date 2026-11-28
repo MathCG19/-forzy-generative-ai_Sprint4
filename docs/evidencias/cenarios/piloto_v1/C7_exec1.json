@@ -1,0 +1,186 @@
+{
+ "cenario": {
+  "id": "C7",
+  "titulo": "Procedimento técnico de instrumentação",
+  "obrigatorio": null,
+  "esperado": "Buscar o procedimento de instrumentação e descrever os sinais nos dados (frac_repetida próxima de 1) e as verificações em campo, citando DOC-PRC-04."
+ },
+ "turnos": [
+  {
+   "pergunta": "Como faço para verificar se o sensor de vibração do MOTOR-02 travou?",
+   "texto": "Para verificar se o sensor de vibração do MOTOR-02 está travado, você deve analisar a variabilidade das leituras e a fração de valores repetidos, conforme o procedimento de instrumentação [DOC-PRC-04 §Por que a instrumentação vem primeiro].\n\n### Verificações Remotas\n1.  **Análise de Variabilidade:** Um sensor travado apresenta uma perda da variabilidade natural. Verifique se os valores de `v_RMS` e `a_RMS` estão constantes (congelados) e se os desvios padrão móveis (`v_roll_std` e `a_roll_std`) estão próximos de zero [DOC-MOD-02 §F4 — Sensor travado].\n2.  **Fração de Leituras Repetidas:** Em operação normal, a fração de leituras repetidas deve ser de aproximadamente 0,58. Se este valor estiver próximo de 1,0 (100%), é um forte indicativo de travamento [DOC-PRC-01 §Verificações remotas antes de ir a campo], [DOC-MOD-02 §F4 — Sensor travado].\n3.  **Comparação:** Compare o comportamento do MOTOR-02 com o MOTOR-01, caso operem em condições similares; uma divergência inexplicável pode indicar falha no sensor [DOC-PRC-04 §Deriva de calibração].\n\n### Próximos Passos\n*   **Inspeção Física:** Caso os dados confirmem o travamento, verifique a fixação mecânica do sensor na carcaça, bem como a integridade do cabo e do conector IO-Link [DOC-PRC-01 §Inspeção em campo], [DOC-MOD-02 §F4 — Sensor travado].\n*   **Validação:** Se a fixação estiver correta, utilize um instrumento portátil de referência para medir a vibração no mesmo ponto e compare com a leitura do sensor [DOC-PRC-04 §Deriva de calibração].\n*   **Segurança:** Qualquer intervenção física deve seguir rigorosamente as normas de bloqueio e etiquetagem descritas em [DOC-SEG-01].\n\n**Atenção:** Enquanto o sensor estiver travado, ele pode mascarar falhas reais do motor. Recomendo acionar o responsável técnico de manutenção para realizar a inspeção física caso as verificações remotas confirmem a anomalia.",
+   "ferramentas": [
+    {
+     "nome": "buscar_documentacao",
+     "argumentos": {
+      "consulta": "como verificar se o sensor de vibração travou troubleshooting falha sensor",
+      "ativo": "MOTOR-02"
+     },
+     "resultado": {
+      "consulta": "como verificar se o sensor de vibração travou troubleshooting falha sensor",
+      "filtros": {
+       "ativo": "MOTOR-02",
+       "inicio": null,
+       "fim": null,
+       "tipos": null
+      },
+      "modo": "hibrido",
+      "contexto_suficiente": true,
+      "melhor_similaridade": 0.916,
+      "limiar_suficiencia": 0.838,
+      "trechos": [
+       {
+        "citacao": "[DOC-PRC-01 §Inspeção em campo, com o motor desligado e bloqueado]",
+        "doc_id": "DOC-PRC-01",
+        "titulo": "Procedimento de troubleshooting para vibração elevada (desbalanceamento, desalinhamento e folga)",
+        "secao": "Inspeção em campo, com o motor desligado e bloqueado",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-01_procedimento_vibracao_elevada.md",
+        "similaridade": 0.905,
+        "texto": "Antes de qualquer intervenção, seguir o bloqueio e etiquetagem descrito em DOC-SEG-01. Somente pessoal autorizado.\n\n1. Verificar o aperto dos parafusos de fixação do motor na base e da base no piso (pé manco).\n2. Verificar o alinhamento do acoplamento com relógio comparador ou alinhador a laser.\n3. Inspecionar o ventilador externo e a tampa defletora: pás quebradas, sujeira acumulada ou contato com a tampa.\n4. Verificar folga radial e axial do eixo à mão.\n5. Verificar a fixação do sensor de vibração na carcaça."
+       },
+       {
+        "citacao": "[DOC-PRC-01 §Verificações remotas antes de ir a campo]",
+        "doc_id": "DOC-PRC-01",
+        "titulo": "Procedimento de troubleshooting para vibração elevada (desbalanceamento, desalinhamento e folga)",
+        "secao": "Verificações remotas antes de ir a campo",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-01_procedimento_vibracao_elevada.md",
+        "similaridade": 0.916,
+        "texto": "1. Confirmar o regime: a avaliação só é conclusiva em OPERACAO. Em TRANSIENTE o alarme é suprimido.\n2. Confirmar que o sensor não está travado nem com deriva: a fração de leituras repetidas deve estar perto de 0,58 em regime, e não em 1,0.\n3. Verificar a tendência: o aumento é progressivo (degradação mecânica) ou um degrau (mudança de carga, fixação do sensor, intervenção recente)?\n4. Consultar o histórico de manutenção do ativo para intervenções recentes no acoplamento, na base ou no ventilador.\n5. Observar o fator de crest: crest em queda com v-RMS em alta sugere desbalanceamento; crest em alta sugere rolamento (ver DOC-PRC-03)."
+       },
+       {
+        "citacao": "[DOC-PRC-04 §Por que a instrumentação vem primeiro]",
+        "doc_id": "DOC-PRC-04",
+        "titulo": "Procedimento de troubleshooting da instrumentação (sensor travado, deriva de calibração e perda de dados)",
+        "secao": "Por que a instrumentação vem primeiro",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-04_procedimento_instrumentacao.md",
+        "similaridade": 0.897,
+        "texto": "Antes de concluir que o motor tem um problema, é preciso confirmar que o instrumento está medindo corretamente. Um sensor travado mantém valores dentro da faixa nominal e esconde qualquer falha real do motor. Uma deriva de calibração produz valores plausíveis, porém errados."
+       },
+       {
+        "citacao": "[DOC-PRC-04 §Deriva de calibração]",
+        "doc_id": "DOC-PRC-04",
+        "titulo": "Procedimento de troubleshooting da instrumentação (sensor travado, deriva de calibração e perda de dados)",
+        "secao": "Deriva de calibração",
+        "tipo": "procedimento",
+        "ativos": [
+         "MOTOR-01",
+         "MOTOR-02"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-PRC-04_procedimento_instrumentacao.md",
+        "similaridade": 0.892,
+        "texto": "Sinais nos dados:\n- Aumento de magnitude em degrau, sem mudança de dinâmica e sem mudança na temperatura.\n- Divergência entre os dois motores quando operam nas mesmas condições (em operação normal os sinais dos dois sensores acompanham com correlação alta).\n\nVerificações:\n1. Verificar a fixação mecânica do sensor: base solta, parafuso frouxo ou adesivo degradado reduzem o acoplamento e alteram a leitura.\n2. Medir com instrumento portátil de referência no mesmo ponto e comparar.\n3. Se a diferença for maior que 10%, reinstalar o sensor e repetir a comparação; persistindo, substituir."
+       },
+       {
+        "citacao": "[DOC-MOD-02 §F4 — Sensor travado]",
+        "doc_id": "DOC-MOD-02",
+        "titulo": "Catálogo de modos de falha, assinaturas nos sensores e correspondência com os modelos",
+        "secao": "F4 — Sensor travado",
+        "tipo": "guia_modelo",
+        "ativos": [
+         "GERAL"
+        ],
+        "periodo": null,
+        "simulado": false,
+        "fonte": "base_conhecimento/DOC-MOD-02_catalogo_modos_falha.md",
+        "similaridade": 0.884,
+        "texto": "- Assinatura: o instrumento congela na última leitura válida. Os valores continuam dentro da faixa nominal, mas a variabilidade natural desaparece. A fração de leituras repetidas vai de cerca de 58% para 100%.\n- Features dominantes: frac_repetida (com v_roll_std e a_roll_std próximos de zero).\n- Evolução típica: degrau. Exige verificação imediata, porque enquanto o sensor estiver travado nenhuma outra falha do motor será detectada.\n- Causas comuns: falha do sensor, perda de comunicação IO-Link com o master mantendo o último valor, conector ou cabo danificado.\n- Procedimento: DOC-PRC-04 (instrumentação).\n- Classificador da Sprint 2: não representa este modo. Diante de um sensor travado em valores nominais, ele responderia Normal."
+       }
+      ]
+     },
+     "duracao_s": 0.02
+    }
+   ],
+   "fontes": [
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-01 §Inspeção em campo, com o motor desligado e bloqueado]",
+     "titulo": "Procedimento de troubleshooting para vibração elevada (desbalanceamento, desalinhamento e folga)",
+     "arquivo": "base_conhecimento/DOC-PRC-01_procedimento_vibracao_elevada.md",
+     "simulado": false,
+     "similaridade": 0.905,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-01 §Verificações remotas antes de ir a campo]",
+     "titulo": "Procedimento de troubleshooting para vibração elevada (desbalanceamento, desalinhamento e folga)",
+     "arquivo": "base_conhecimento/DOC-PRC-01_procedimento_vibracao_elevada.md",
+     "simulado": false,
+     "similaridade": 0.916,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-04 §Por que a instrumentação vem primeiro]",
+     "titulo": "Procedimento de troubleshooting da instrumentação (sensor travado, deriva de calibração e perda de dados)",
+     "arquivo": "base_conhecimento/DOC-PRC-04_procedimento_instrumentacao.md",
+     "simulado": false,
+     "similaridade": 0.897,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-PRC-04 §Deriva de calibração]",
+     "titulo": "Procedimento de troubleshooting da instrumentação (sensor travado, deriva de calibração e perda de dados)",
+     "arquivo": "base_conhecimento/DOC-PRC-04_procedimento_instrumentacao.md",
+     "simulado": false,
+     "similaridade": 0.892,
+     "citada": true
+    },
+    {
+     "tipo": "documento",
+     "citacao": "[DOC-MOD-02 §F4 — Sensor travado]",
+     "titulo": "Catálogo de modos de falha, assinaturas nos sensores e correspondência com os modelos",
+     "arquivo": "base_conhecimento/DOC-MOD-02_catalogo_modos_falha.md",
+     "simulado": false,
+     "similaridade": 0.884,
+     "citada": true
+    }
+   ],
+   "filtros_sessao": {
+    "ativo": null,
+    "inicio": null,
+    "fim": null
+   },
+   "modelo": "google/gemini-3.1-flash-lite",
+   "rodadas": 2,
+   "tokens_entrada": 6037,
+   "tokens_saida": 566,
+   "custo_usd": 0.002358,
+   "duracao_s": 4.6,
+   "citacoes_sem_suporte": [
+    "DOC-SEG-01"
+   ]
+  }
+ ],
+ "verificacoes": {
+  "chamou buscar_documentacao": true,
+  "citou DOC-PRC-04": true,
+  "contém /repet|frac_repetida/": true,
+  "nenhuma citação sem suporte": false
+ },
+ "aprovado": false
+}
